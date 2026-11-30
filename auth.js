@@ -31,11 +31,14 @@
         },
       };
     }
-    // Keep the login card up with a note until the app has loaded (it's a big file)
+    // Show the quiet loading screen (not the login card) until the app has loaded (it's a big file)
     const screen = document.getElementById('auth');
-    if (screen) screen.querySelector('.auth-body').innerHTML = '<p class="auth-note">Opening your businesses...</p>';
+    if (screen) {
+      screen.classList.add('checking');
+      screen.querySelector('.auth-splash-text').textContent = 'Opening your businesses...';
+    }
     const script = document.createElement('script');
-    script.src = 'app.js?v=7'; // the same number as in index.html
+    script.src = 'app.js?v=8'; // the same number as in index.html
     script.onload = function () { if (screen) screen.remove(); };
     document.body.appendChild(script);
   }
@@ -70,9 +73,13 @@
 
   document.getElementById('setup').hidden = true;
   const screen = document.createElement('div');
-  screen.className = 'auth';
+  // It starts as a quiet loading screen ("checking") while Firebase finds out who is
+  // logged in. The login card only shows if nobody is, so it doesn't flash on every reload.
+  screen.className = 'auth checking';
   screen.id = 'auth';
   screen.innerHTML =
+    '<div class="auth-splash" role="status"><div class="logo"><span class="logo-word">Biz Studio</span>' + STAR + '</div>' +
+      '<span class="auth-spinner" aria-hidden="true"></span><p class="auth-splash-text">Loading...</p></div>' +
     '<div class="auth-shell">' +
       '<aside class="auth-side">' +
         '<div class="logo"><span class="logo-word">Biz Studio</span>' + STAR + '</div>' +
@@ -139,6 +146,7 @@
 
   // Log in or Sign up
   function showLogin(mode, email) {
+    screen.classList.remove('checking');
     const signUp = mode === 'signup';
     body.innerHTML = `
       <span class="auth-badge">${LOCK}</span>
@@ -245,6 +253,7 @@
 
   // Couldn't load Firebase (no internet, or it's blocked)
   function showOffline() {
+    screen.classList.remove('checking');
     body.innerHTML = '<h1 class="auth-title">Can\'t connect</h1><p class="auth-note">Logging in needs the internet. Check your connection, then try again.</p><button class="btn auth-go" type="button">Try again</button>';
     body.querySelector('button').addEventListener('click', function () { location.reload(); });
   }
