@@ -4043,3 +4043,16 @@ button.menu-edit-row:hover { background: var(--soft); }
   .auth-title { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .auth-shell { animation: none; } .auth-go { transition: none; } }
+
+/* Add a section: a few big suggestions first, the rest behind More options */
+.add-quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.add-quick-card { padding: 18px; }
+.add-quick-card b { font-size: 17px; }
+.add-blank { border-style: dashed; background: transparent; }
+.add-blank .pg-kind-icon { background: var(--page); color: var(--ink); }
+.add-more-btn { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px; }
+.add-more-btn svg { width: 16px; height: 16px; transform: rotate(90deg); transition: transform 0.15s ease; }
+.add-more-btn[aria-expanded="true"] svg { transform: rotate(-90deg); }
+.add-more { margin-top: 12px; padding-top: 16px; border-top: 1px dashed var(--line); }
+@media (max-width: 560px) { .add-quick { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .add-more-btn svg { transition: none; } }
