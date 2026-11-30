@@ -20,6 +20,8 @@
     if (user) {
       window.bizAuth = {
         email: user.email,
+        // People who use "Continue with Google" have no Biz Studio password to change
+        hasPassword: (user.providerData || []).some(function (p) { return p && p.providerId === 'password'; }),
         logOut: function () {
           return auth.signOut().then(function () { location.reload(); });
         },
@@ -32,7 +34,7 @@
     const screen = document.getElementById('auth');
     if (screen) screen.querySelector('.auth-body').innerHTML = '<p class="auth-note">Opening your businesses...</p>';
     const script = document.createElement('script');
-    script.src = 'app.js?v=4'; // the same number as in index.html
+    script.src = 'app.js?v=5'; // the same number as in index.html
     script.onload = function () { if (screen) screen.remove(); };
     document.body.appendChild(script);
   }
@@ -49,6 +51,13 @@
   }
   const STAR = '<svg class="logo-star" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l3 7 7 1-5 5 1.5 8L12 18l-6.5 4L7 14 2 9l7-1z"/></svg>';
   const EYE = svg(20, '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>');
+  // Google's "G", in its own colors (for the Continue with Google button)
+  const GOOGLE = '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">' +
+    '<path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/>' +
+    '<path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/>' +
+    '<path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/>' +
+    '<path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/>' +
+    '</svg>';
   const MAIL = svg(28, '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>');
   const LOCK = svg(28, '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>');
   // The welcome side: what Biz Studio helps with
@@ -97,7 +106,10 @@
       'auth/too-many-requests': 'Too many tries. Wait a few minutes, then try again.',
       'auth/network-request-failed': 'Couldn\'t connect. Check your internet and try again.',
       'auth/unauthorized-domain': 'This website isn\'t allowed to log in yet. Add it under Authorized domains in Firebase.',
-      'auth/operation-not-allowed': 'Email and password sign-in isn\'t turned on in Firebase yet.',
+      'auth/operation-not-allowed': 'This way of signing in isn\'t turned on in Firebase yet.',
+      'auth/popup-blocked': 'Your browser blocked the Google window. Allow pop-ups for this site, then try again.',
+      'auth/account-exists-with-different-credential': 'This email already has a Biz Studio password. Log in with your email and password instead.',
+      'auth/operation-not-supported-in-this-environment': 'Google sign-in doesn\'t work in this preview. Open the site in a normal browser.',
     };
     return words[code] || 'Something went wrong. Try again.';
   }
@@ -132,6 +144,9 @@
       <span class="auth-badge">${LOCK}</span>
       <h1 class="auth-title"></h1>
       <p class="auth-note"></p>
+      <button type="button" class="auth-google">${GOOGLE}<span>Continue with Google</span></button>
+      <p class="error auth-google-error" role="alert"></p>
+      <p class="auth-or"><span>or use your email</span></p>
       <form class="auth-form" novalidate>
         <label class="label" for="auth-email">Email</label>
         <input class="input" id="auth-email" type="email" autocomplete="email" required>
@@ -146,7 +161,7 @@
     `;
     body.querySelector('.auth-title').textContent = signUp ? 'Make your account' : 'Welcome back';
     body.querySelector('.auth-note').textContent = signUp
-      ? 'We\'ll email you a link to make sure the email is yours.'
+      ? 'The quickest way is with Google. With an email, we\'ll send you a link to make sure it\'s yours.'
       : 'Log in to open your businesses.';
     body.querySelector('.auth-go').textContent = signUp ? 'Make my account' : 'Log in';
     body.querySelector('.auth-switch span').textContent = signUp ? 'Already have an account?' : 'New here?';
@@ -162,6 +177,25 @@
     const go = body.querySelector('.auth-go');
     emailBox.value = email || '';
     (email ? pass : emailBox).focus();
+
+    // Continue with Google: a Google window opens, they pick their account, done.
+    // Google already checked the email, so there's nothing to verify.
+    const google = body.querySelector('.auth-google');
+    const googleError = body.querySelector('.auth-google-error');
+    google.addEventListener('click', function () {
+      googleError.textContent = '';
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      google.disabled = true;
+      auth.signInWithPopup(provider).catch(function (err) {
+        google.disabled = false;
+        const code = err && err.code;
+        if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return; // they closed it
+        // Pop-ups blocked: go to Google in this tab instead, and come back signed in
+        if (code === 'auth/popup-blocked') { auth.signInWithRedirect(provider).catch(function (e) { googleError.textContent = problemText(e); }); return; }
+        googleError.textContent = problemText(err);
+      });
+    });
 
     body.querySelector('.auth-switch button').addEventListener('click', function () {
       showLogin(signUp ? 'login' : 'signup', emailBox.value.trim());
@@ -284,6 +318,11 @@
   ready.then(function () {
     if (!firebase.apps.length) firebase.initializeApp(config);
     auth = firebase.auth();
+    // Coming back from Google in this tab (when pop-ups were blocked): show any problem
+    auth.getRedirectResult().catch(function (err) {
+      const box = document.querySelector('.auth-google-error');
+      if (box) box.textContent = problemText(err);
+    });
     auth.onAuthStateChanged(function (user) {
       if (started) return;
       if (!user) showLogin('login');

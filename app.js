@@ -9560,12 +9560,13 @@ function accountRows(holder) {
       title: 'Your account',
       saveLabel: 'Log out',
       html: '<p class="window-help">Logged in as <b data-own-words></b></p>' +
-        '<button type="button" class="btn secondary with-icon" id="acct-pass">' + icon('sliders') + '<span>Change password</span></button>' +
+        (window.bizAuth.hasPassword ? '<button type="button" class="btn secondary with-icon" id="acct-pass">' + icon('sliders') + '<span>Change password</span></button>' : '<p class="window-help">You sign in with Google.</p>') +
         '<p class="window-help acct-sent" role="status"></p>' +
         '<p class="window-help">Your businesses are saved on this computer. Logging out keeps them here for next time.</p>',
       fill: function (box) {
         box.querySelector('b').textContent = window.bizAuth.email;
         const sent = box.querySelector('.acct-sent');
+        if (!window.bizAuth.hasPassword) return;
         box.querySelector('#acct-pass').addEventListener('click', function () {
           sent.textContent = '';
           window.bizAuth.resetPassword().then(function () {
