@@ -4005,6 +4005,19 @@ button.menu-edit-row:hover { background: var(--soft); }
 .auth-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; }
 .auth-row .link-btn { margin: 0; }
 
+/* The quiet loading screen while it checks who is logged in */
+.auth-splash { display: none; flex-direction: column; align-items: center; gap: 18px; color: var(--muted); }
+.auth.checking .auth-splash { display: flex; }
+.auth.checking .auth-shell { display: none; }
+.auth-splash-text { margin: 0; font-weight: 600; }
+.auth-spinner {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 3px solid var(--line); border-top-color: var(--ink);
+  animation: auth-spin 0.8s linear infinite;
+}
+@keyframes auth-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .auth-spinner { animation-duration: 2.4s; } }
+
 /* Continue with Google, and the "or use your email" line under it */
 .auth-google {
   width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px;
