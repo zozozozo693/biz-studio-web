@@ -1,7 +1,8 @@
 // =========================================
 // LOGGING IN
-// People make an account with their email and a password, then click the link
-// Firebase emails them to prove the email is theirs. Only then does the app open.
+// Two ways in, and both open the app right away:
+//   Continue with Google: Google already knows the email is theirs.
+//   Email and password: no email to wait for; the password keeps the account private.
 // Each account keeps its own businesses (see BIZ_USER in app.js).
 //
 // If firebase-config.js has no settings yet, the app opens without a login.
@@ -34,7 +35,7 @@
     const screen = document.getElementById('auth');
     if (screen) screen.querySelector('.auth-body').innerHTML = '<p class="auth-note">Opening your businesses...</p>';
     const script = document.createElement('script');
-    script.src = 'app.js?v=5'; // the same number as in index.html
+    script.src = 'app.js?v=6'; // the same number as in index.html
     script.onload = function () { if (screen) screen.remove(); };
     document.body.appendChild(script);
   }
@@ -58,7 +59,6 @@
     '<path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/>' +
     '<path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/>' +
     '</svg>';
-  const MAIL = svg(28, '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>');
   const LOCK = svg(28, '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>');
   // The welcome side: what Biz Studio helps with
   const PERKS = [
@@ -161,7 +161,7 @@
     `;
     body.querySelector('.auth-title').textContent = signUp ? 'Make your account' : 'Welcome back';
     body.querySelector('.auth-note').textContent = signUp
-      ? 'The quickest way is with Google. With an email, we\'ll send you a link to make sure it\'s yours.'
+      ? 'Use your Google account, or make a password for Biz Studio.'
       : 'Log in to open your businesses.';
     body.querySelector('.auth-go').textContent = signUp ? 'Make my account' : 'Log in';
     body.querySelector('.auth-switch span').textContent = signUp ? 'Already have an account?' : 'New here?';
@@ -228,13 +228,11 @@
         if (pass.value.length < 8) { error.textContent = 'Pick a longer password (at least 8 letters, numbers or symbols).'; pass.focus(); return; }
         if (pass.value !== pass2.value) { error.textContent = 'The two passwords don\'t match.'; pass2.focus(); return; }
         busy(go, true, 'Making your account...');
-        auth.createUserWithEmailAndPassword(address, pass.value)
-          .then(function (result) { return result.user.sendEmailVerification(); })
-          .catch(function (err) {
-            error.textContent = problemText(err);
-            busy(go, false, 'Make my account');
-          });
-        // onAuthStateChanged shows the "check your email" screen
+        auth.createUserWithEmailAndPassword(address, pass.value).catch(function (err) {
+          error.textContent = problemText(err);
+          busy(go, false, 'Make my account');
+        });
+        // onAuthStateChanged opens the app
       } else {
         busy(go, true, 'Logging in...');
         auth.signInWithEmailAndPassword(address, pass.value).catch(function (err) {
@@ -243,55 +241,6 @@
         });
       }
     });
-  }
-
-  // Waiting for them to click the link in their email
-  function showVerify(user) {
-    body.innerHTML = `
-      <span class="auth-badge sky">${MAIL}</span>
-      <h1 class="auth-title">Check your email</h1>
-      <p class="auth-note">We sent a link to <b></b>. Click it to prove the email is yours, then come back here.</p>
-      <p class="auth-note small">Can't find it? Look in your spam or junk folder.</p>
-      <p class="error" role="alert"></p>
-      <p class="auth-ok" role="status"></p>
-      <button class="btn auth-go" type="button">I clicked the link</button>
-      <div class="auth-row">
-        <button type="button" class="link-btn auth-again">Send the email again</button>
-        <button type="button" class="link-btn auth-other">Use a different account</button>
-      </div>
-    `;
-    body.querySelector('.auth-note b').textContent = user.email;
-    const error = body.querySelector('.error');
-    const ok = body.querySelector('.auth-ok');
-    const go = body.querySelector('.auth-go');
-
-    go.addEventListener('click', function () {
-      error.textContent = '';
-      ok.textContent = '';
-      busy(go, true, 'Checking...');
-      user.reload().then(function () {
-        if (auth.currentUser && auth.currentUser.emailVerified) {
-          startApp(auth.currentUser);
-        } else {
-          error.textContent = 'Your email isn\'t verified yet. Click the link in the email, then try again.';
-          busy(go, false, 'I clicked the link');
-        }
-      }).catch(function (e) {
-        error.textContent = problemText(e);
-        busy(go, false, 'I clicked the link');
-      });
-    });
-    body.querySelector('.auth-again').addEventListener('click', function () {
-      error.textContent = '';
-      ok.textContent = '';
-      user.sendEmailVerification().then(function () {
-        ok.textContent = 'Sent! Check your email.';
-      }).catch(function (e) { error.textContent = problemText(e); });
-    });
-    body.querySelector('.auth-other').addEventListener('click', function () {
-      auth.signOut();
-    });
-    go.focus();
   }
 
   // Couldn't load Firebase (no internet, or it's blocked)
@@ -326,7 +275,6 @@
     auth.onAuthStateChanged(function (user) {
       if (started) return;
       if (!user) showLogin('login');
-      else if (!user.emailVerified) showVerify(user);
       else startApp(user);
     });
   }).catch(showOffline);
