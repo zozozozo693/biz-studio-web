@@ -518,7 +518,11 @@ h1, h2, h3 {
 .goal-icon svg { width: 21px; height: 21px; }
 .goal-card[aria-checked="true"] .goal-icon { background: var(--surface); }
 
-.goal-text { flex: 1; line-height: 1.3; }
+.goal-text { flex: 1; line-height: 1.3; display: flex; flex-direction: column; gap: 3px; }
+.goal-text b { font-size: 16px; }
+.goal-text small { color: var(--muted); font-size: 14px; font-weight: 500; line-height: 1.35; }
+.goal-grid .goal-card { padding: 16px; align-items: flex-start; }
+.goal-grid .goal-check { margin-top: 4px; }
 
 /* The round check on the right of each goal */
 .goal-check {

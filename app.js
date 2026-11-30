@@ -418,42 +418,40 @@ function applyLook() {
 // "tip"   = shown on the My Day screen.
 // Labels and tips can use the business's words (w).
 // =========================================
+// Four goals. Each one puts some pages first in the menu and adds a tip on My Day.
+//   label: the big words on the card, text: the small line under it
 const GOALS = [
-  { id: 'forget', color: 'sky', icon: 'clock',
-    label: (w) => 'I forget ' + w.orders.toLowerCase() + ' or due dates',
-    focus: ['calendar', 'orders', 'todo'],
-    tip: (w) => 'Check your calendar each morning. You will get extra reminders before ' + w.orders.toLowerCase() + ' are due.' },
-  { id: 'pricing', color: 'mint', icon: 'tag',
-    label: "I don't know how to price my work",
+  { id: 'organized', color: 'sky', icon: 'calendar',
+    label: (w) => 'Stay on top of ' + w.orders.toLowerCase(),
+    text: 'Never miss a due date and always know what to do next',
+    focus: ['calendar', 'orders', 'todo', 'customers'],
+    tip: (w) => 'Check your calendar each morning. Your to-do list puts the most urgent ' + w.orders.toLowerCase() + ' first.' },
+  { id: 'money', color: 'mint', icon: 'tag',
+    label: 'Price my work and track money',
+    text: 'Charge fair prices and see what you really make',
     focus: ['pricing', 'bookkeeping'],
-    tip: (w) => 'Add what you pay for ' + w.supplies.toLowerCase() + ' in Pricing and profit, and Biz Studio will suggest fair prices.' },
+    tip: (w) => 'Add what you pay for ' + w.supplies.toLowerCase() + ' in Pricing and profit to get fair prices. Bookkeeping shows your real profit.' },
   { id: 'supplies', color: 'pink', icon: 'cart', needs: 'checklist',
-    label: (w) => 'I run out of ' + w.supplies.toLowerCase(),
+    label: (w) => 'Never run out of ' + w.supplies.toLowerCase(),
+    text: 'Know what to buy before your busy days',
     focus: ['checklist', 'products'],
     tip: (w) => 'Look at your ' + w.supplies.toLowerCase() + ' list a few days before busy days so you can shop ahead.' },
   { id: 'grow', color: 'lilac', icon: 'sprout',
-    label: 'I want to grow my business',
+    label: 'Grow my business',
+    text: 'Find places to sell and look professional',
     focus: ['finder', 'customers', 'printables'],
-    tip: 'Use Search to find local markets and events where you can sell.' },
-  { id: 'time', color: 'butter', icon: 'check',
-    label: "I don't have enough time",
-    focus: ['todo', 'calendar'],
-    tip: 'Your to-do list puts the most urgent work first, so you always know what to do next.' },
-  { id: 'organize', color: 'peach', icon: 'folder',
-    label: 'My info is all over the place',
-    focus: ['orders', 'customers'],
-    tip: (w) => usesOrders()
-      ? 'Keep every one of your ' + w.orders.toLowerCase() + ' and ' + w.customers.toLowerCase() + ' here instead of in texts and notes.'
-      : 'Keep your ' + w.customers.toLowerCase() + ', to-dos and events here instead of in texts and notes.' },
-  { id: 'money', color: 'mint', icon: 'book',
-    label: 'I want to track my money',
-    focus: ['bookkeeping', 'pricing'],
-    tip: 'Bookkeeping adds up what comes in and what goes out, so you can see your real profit.' },
-  { id: 'pro', color: 'lilac', icon: 'printer',
-    label: 'I want my business to look professional',
-    focus: ['printables'],
-    tip: (w) => 'Make receipts, menus and price lists from your ' + w.products.toLowerCase() + ' in a few clicks.' },
+    tip: 'Use Search to find local markets and events, and make receipts and menus that look professional.' },
 ];
+// Goals from before there were four, and the one each became
+const OLD_GOALS = { forget: 'organized', time: 'organized', organize: 'organized', pricing: 'money', pro: 'grow' };
+function upgradeGoals(list) {
+  const ids = [];
+  (list || []).forEach(function (id) {
+    const now = OLD_GOALS[id] || id;
+    if (findGoal(now) && !ids.includes(now)) ids.push(now);
+  });
+  return ids;
+}
 
 function findGoal(id) {
   return GOALS.find(function (g) { return g.id === id; });
@@ -912,6 +910,15 @@ const EXTRA_TEXT = {
   "Leash": ["Correa", "Laisse", "牵引绳", "Dây dắt", "목줄", "Tali", "Поводок", "リード", "Guia", "Leine", "Guinzaglio", "Tali anjing", "Повідець", "पट्टा"],
   "Water bowl": ["Plato de agua", "Gamelle d'eau", "水碗", "Bát nước", "물그릇", "Mangkok ng tubig", "Миска для воды", "水入れ", "Pote de água", "Wassernapf", "Ciotola dell'acqua", "Mangkuk air", "Миска для води", "पानी का कटोरा"],
   "Recipe": ["Receta", "Recette", "食谱", "Công thức", "레시피", "Recipe", "Рецепт", "レシピ", "Receita", "Rezept", "Ricetta", "Resep", "Рецепт", "रेसिपी"],
+  "Stay on top of {o}": ["Estar al día con {o}", "Garder le contrôle de {o}", "掌握好{o}", "Theo kịp {o}", "{o} 놓치지 않기", "Hindi mahuli sa {o}", "Держать {o} под контролем", "{o}をしっかり管理", "Ficar em dia com {o}", "{o} im Griff behalten", "Restare al passo con {o}", "Tetap mengikuti {o}", "Тримати {o} під контролем", "{o} पर नज़र रखें"],
+  "Never miss a due date and always know what to do next": ["No olvides ninguna fecha y sabe siempre qué sigue", "Ne ratez aucune échéance et sachez toujours quoi faire ensuite", "不错过截止日期，随时知道下一步做什么", "Không lỡ hạn nào và luôn biết việc tiếp theo", "마감일을 놓치지 않고 다음 할 일을 항상 알아요", "Huwag makaligta ng deadline at laging alam ang susunod", "Не пропускайте сроки и всегда знайте, что дальше", "締め切りを逃さず、次にやることがいつもわかる", "Não perca prazos e saiba sempre o que fazer a seguir", "Keine Frist verpassen und immer wissen, was als Nächstes kommt", "Non perdere scadenze e sai sempre cosa fare dopo", "Tidak melewatkan tenggat dan selalu tahu langkah berikutnya", "Не пропускайте строків і завжди знайте, що далі", "कोई तारीख न छूटे और हमेशा पता रहे आगे क्या करना है"],
+  "Price my work and track money": ["Ponerle precio a mi trabajo y llevar mis cuentas", "Fixer mes prix et suivre mon argent", "给作品定价并记账", "Định giá và theo dõi tiền", "가격 정하고 돈 관리하기", "Presyuhan ang gawa ko at bantayan ang pera", "Назначать цены и следить за деньгами", "値段を決めてお金を管理", "Definir preços e controlar o dinheiro", "Preise festlegen und Geld im Blick behalten", "Dare un prezzo al mio lavoro e tenere i conti", "Menentukan harga dan mencatat uang", "Призначати ціни й стежити за грошима", "दाम तय करें और पैसों का हिसाब रखें"],
+  "Charge fair prices and see what you really make": ["Cobra precios justos y ve cuánto ganas de verdad", "Facturez des prix justes et voyez ce que vous gagnez vraiment", "定出合理价格，看清真实收入", "Định giá hợp lý và biết mình thật sự kiếm được bao nhiêu", "적정 가격을 받고 실제로 얼마 버는지 확인해요", "Maningil nang tama at makita ang tunay mong kita", "Ставьте честные цены и видите реальный заработок", "適正な値段にして、本当の稼ぎがわかる", "Cobre preços justos e veja quanto realmente ganha", "Faire Preise verlangen und sehen, was du wirklich verdienst", "Prezzi giusti e vedi quanto guadagni davvero", "Pasang harga yang adil dan lihat penghasilan sebenarnya", "Ставте чесні ціни й бачте реальний заробіток", "सही दाम लें और देखें असल में कितना कमाते हैं"],
+  "Never run out of {s}": ["Que nunca se acaben {s}", "Ne jamais manquer de {s}", "{s}永远不断货", "Không bao giờ hết {s}", "{s} 떨어지지 않게 하기", "Hindi maubusan ng {s}", "Никогда не оставаться без {s}", "{s}を切らさない", "Nunca ficar sem {s}", "Nie wieder ohne {s}", "Non restare mai senza {s}", "Tidak pernah kehabisan {s}", "Ніколи не лишатися без {s}", "{s} कभी ख़त्म न हों"],
+  "Know what to buy before your busy days": ["Sabe qué comprar antes de los días con mucho trabajo", "Sachez quoi acheter avant les jours chargés", "忙之前就知道要买什么", "Biết cần mua gì trước những ngày bận", "바쁜 날 전에 살 것을 알아요", "Alamin ang bibilhin bago ang mga abalang araw", "Знайте, что купить перед загруженными днями", "忙しい日の前に買う物がわかる", "Saiba o que comprar antes dos dias cheios", "Wissen, was du vor vollen Tagen kaufen musst", "Sapere cosa comprare prima dei giorni pieni", "Tahu apa yang dibeli sebelum hari sibuk", "Знайте, що купити перед завантаженими днями", "व्यस्त दिनों से पहले पता हो क्या ख़रीदना है"],
+  "Grow my business": ["Hacer crecer mi negocio", "Développer mon entreprise", "发展我的生意", "Phát triển việc kinh doanh", "사업 키우기", "Palaguin ang negosyo ko", "Развивать мой бизнес", "ビジネスを伸ばす", "Fazer meu negócio crescer", "Mein Geschäft wachsen lassen", "Far crescere la mia attività", "Mengembangkan usahaku", "Розвивати мій бізнес", "अपना व्यवसाय बढ़ाएँ"],
+  "Find places to sell and look professional": ["Encuentra dónde vender y luce profesional", "Trouvez où vendre et ayez l'air pro", "找到销售的地方，看起来更专业", "Tìm nơi bán hàng và trông chuyên nghiệp", "팔 곳을 찾고 전문적으로 보여요", "Maghanap ng mabebentahan at magmukhang propesyonal", "Находите, где продавать, и выглядите профессионально", "売る場所を見つけて、プロらしく見せる", "Encontre onde vender e pareça profissional", "Orte zum Verkaufen finden und professionell wirken", "Trova dove vendere e sembra professionale", "Temukan tempat berjualan dan tampil profesional", "Знаходьте, де продавати, і виглядайте професійно", "बेचने की जगहें ढूँढें और प्रोफ़ेशनल दिखें"],
+  "Pick one or more. Biz Studio puts those pages first and gives you tips.": ["Elige una o más. Biz Studio pone esas páginas primero y te da consejos.", "Choisissez-en un ou plusieurs. Biz Studio met ces pages en premier et vous donne des conseils.", "选一个或多个。Biz Studio 会把这些页面放在前面并给你建议。", "Chọn một hoặc nhiều. Biz Studio sẽ đưa các trang đó lên đầu và gợi ý cho bạn.", "하나 이상 고르세요. Biz Studio가 그 페이지를 먼저 보여 주고 팁을 드려요.", "Pumili ng isa o higit pa. Uunahin ng Biz Studio ang mga page na iyon at bibigyan ka ng tips.", "Выберите одно или несколько. Biz Studio покажет эти страницы первыми и даст советы.", "1つ以上選んでください。Biz Studioがそのページを先に表示し、ヒントを出します。", "Escolha um ou mais. O Biz Studio coloca essas páginas primeiro e dá dicas.", "Wähle eins oder mehr. Biz Studio zeigt diese Seiten zuerst und gibt dir Tipps.", "Scegline uno o più. Biz Studio mette prima quelle pagine e ti dà consigli.", "Pilih satu atau lebih. Biz Studio menaruh halaman itu di depan dan memberi tips.", "Оберіть одне чи кілька. Biz Studio покаже ці сторінки першими й дасть поради.", "एक या ज़्यादा चुनें। Biz Studio वे पेज पहले दिखाएगा और सुझाव देगा।"],
   "Add a section": ["Agregar una sección", "Ajouter une section", "添加栏目", "Thêm mục", "섹션 추가", "Magdagdag ng section", "Добавить раздел", "セクションを追加", "Adicionar seção", "Bereich hinzufügen", "Aggiungi una sezione", "Tambah bagian", "Додати розділ", "सेक्शन जोड़ें"],
   "From Biz Studio": ["De Biz Studio", "De Biz Studio", "来自 Biz Studio", "Từ Biz Studio", "Biz Studio에서", "Mula sa Biz Studio", "Из Biz Studio", "Biz Studio から", "Do Biz Studio", "Aus Biz Studio", "Da Biz Studio", "Dari Biz Studio", "З Biz Studio", "Biz Studio से"],
   "Pages that aren't in your menu yet. Tap one to add it.": ["Páginas que aún no están en tu menú. Toca una para agregarla.", "Les pages qui ne sont pas encore dans votre menu. Touchez-en une pour l'ajouter.", "还不在菜单里的页面。点一下就能添加。", "Các trang chưa có trong menu. Chạm vào để thêm.", "아직 메뉴에 없는 페이지예요. 눌러서 추가하세요.", "Mga page na wala pa sa menu mo. I-tap para idagdag.", "Страницы, которых ещё нет в меню. Нажмите, чтобы добавить.", "まだメニューにないページです。タップして追加。", "Páginas que ainda não estão no seu menu. Toque para adicionar.", "Seiten, die noch nicht in deinem Menü sind. Tippe zum Hinzufügen.", "Pagine non ancora nel tuo menu. Tocca per aggiungerla.", "Halaman yang belum ada di menu. Ketuk untuk menambah.", "Сторінки, яких ще немає в меню. Натисніть, щоб додати.", "जो पेज अभी मेन्यू में नहीं हैं। जोड़ने के लिए टैप करें।"],
@@ -1470,6 +1477,7 @@ function loadProfile() {
     const saved = JSON.parse(store.getItem(SAVE_KEY));
     if (saved && saved.businessName) {
       Object.assign(profile, saved);
+      profile.goals = upgradeGoals(profile.goals);
       wordsEditedByOwner = true; // keep the words they saved
       return true;
     }
@@ -2199,7 +2207,7 @@ function showLookPreview() {
 function showGoalsPage() {
   formArea().innerHTML = `
     <h1>What do you want help with?</h1>
-    <p class="help">Pick as many as you like. Biz Studio puts these first and gives you tips for them.</p>
+    <p class="help">Pick one or more. Biz Studio puts those pages first and gives you tips.</p>
 
     <div class="goal-grid" id="goal-grid" role="group" aria-label="Goals"></div>
 
@@ -2222,9 +2230,10 @@ function showGoalsPage() {
     card.setAttribute('role', 'checkbox');
     card.innerHTML =
       '<span class="goal-icon">' + icon(goal.icon) + '</span>' +
-      '<span class="goal-text"></span>' +
+      '<span class="goal-text"><b></b><small></small></span>' +
       '<span class="goal-check">' + icon('check') + '</span>';
-    card.querySelector('.goal-text').textContent = say(goal.label);
+    card.querySelector('.goal-text b').textContent = say(goal.label);
+    card.querySelector('.goal-text small').textContent = say(goal.text);
 
     card.addEventListener('click', function () {
       if (profile.goals.includes(goal.id)) {
