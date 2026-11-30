@@ -35,7 +35,7 @@
     const screen = document.getElementById('auth');
     if (screen) screen.querySelector('.auth-body').innerHTML = '<p class="auth-note">Opening your businesses...</p>';
     const script = document.createElement('script');
-    script.src = 'app.js?v=6'; // the same number as in index.html
+    script.src = 'app.js?v=7'; // the same number as in index.html
     script.onload = function () { if (screen) screen.remove(); };
     document.body.appendChild(script);
   }
