@@ -936,6 +936,9 @@ const EXTRA_TEXT = {
   "Like saving {m} for a new mixer": ["Como ahorrar {m} para una batidora nueva", "Comme économiser {m} pour un nouveau batteur", "比如为新搅拌机存{m}", "Như tiết kiệm {m} mua máy trộn mới", "새 믹서를 위해 {m} 모으기처럼", "Gaya ng pag-ipon ng {m} para sa bagong mixer", "Например, накопить {m} на новый миксер", "新しいミキサーのために{m}貯めるなど", "Como juntar {m} para uma batedeira nova", "Zum Beispiel {m} für einen neuen Mixer sparen", "Come risparmiare {m} per una planetaria nuova", "Seperti menabung {m} untuk mixer baru", "Наприклад, зібрати {m} на новий міксер", "जैसे नए मिक्सर के लिए {m} बचाना"],
   "Like selling {n} cakes": ["Como vender {n} pasteles", "Comme vendre {n} gâteaux", "比如卖出{n}个蛋糕", "Như bán {n} chiếc bánh", "케이크 {n}개 팔기처럼", "Gaya ng pagbenta ng {n} cake", "Например, продать {n} тортов", "ケーキを{n}個売るなど", "Como vender {n} bolos", "Zum Beispiel {n} Kuchen verkaufen", "Come vendere {n} torte", "Seperti menjual {n} kue", "Наприклад, продати {n} тортів", "जैसे {n} केक बेचना"],
   "Like Vendors or Ideas": ["Como Proveedores o Ideas", "Comme Fournisseurs ou Idées", "比如供应商或点子", "Như Nhà cung cấp hay Ý tưởng", "예: 거래처, 아이디어", "Gaya ng Supplier o Ideya", "Например, Поставщики или Идеи", "例: 仕入れ先、アイデア", "Como Fornecedores ou Ideias", "Zum Beispiel Lieferanten oder Ideen", "Come Fornitori o Idee", "Seperti Pemasok atau Ide", "Наприклад, Постачальники або Ідеї", "जैसे वेंडर या आइडिया"],
+  "Remove from menu": ["Quitar del menú", "Retirer du menu", "从菜单中移除", "Xóa khỏi menu", "메뉴에서 빼기", "Alisin sa menu", "Убрать из меню", "メニューから外す", "Remover do menu", "Aus dem Menü entfernen", "Rimuovi dal menu", "Hapus dari menu", "Прибрати з меню", "मेन्यू से हटाएँ"],
+  "Delete page": ["Borrar página", "Supprimer la page", "删除页面", "Xóa trang", "페이지 삭제", "Burahin ang page", "Удалить страницу", "ページを削除", "Excluir página", "Seite löschen", "Elimina pagina", "Hapus halaman", "Видалити сторінку", "पेज मिटाएँ"],
+  "Open": ["Abrir", "Ouvrir", "打开", "Mở", "열기", "Buksan", "Открыть", "開く", "Abrir", "Öffnen", "Apri", "Buka", "Відкрити", "खोलें"],
   "Add a section": ["Agregar una sección", "Ajouter une section", "添加栏目", "Thêm mục", "섹션 추가", "Magdagdag ng section", "Добавить раздел", "セクションを追加", "Adicionar seção", "Bereich hinzufügen", "Aggiungi una sezione", "Tambah bagian", "Додати розділ", "सेक्शन जोड़ें"],
   "From Biz Studio": ["De Biz Studio", "De Biz Studio", "来自 Biz Studio", "Từ Biz Studio", "Biz Studio에서", "Mula sa Biz Studio", "Из Biz Studio", "Biz Studio から", "Do Biz Studio", "Aus Biz Studio", "Da Biz Studio", "Dari Biz Studio", "З Biz Studio", "Biz Studio से"],
   "Pages that aren't in your menu yet. Tap one to add it.": ["Páginas que aún no están en tu menú. Toca una para agregarla.", "Les pages qui ne sont pas encore dans votre menu. Touchez-en une pour l'ajouter.", "还不在菜单里的页面。点一下就能添加。", "Các trang chưa có trong menu. Chạm vào để thêm.", "아직 메뉴에 없는 페이지예요. 눌러서 추가하세요.", "Mga page na wala pa sa menu mo. I-tap para idagdag.", "Страницы, которых ещё нет в меню. Нажмите, чтобы добавить.", "まだメニューにないページです。タップして追加。", "Páginas que ainda não estão no seu menu. Toque para adicionar.", "Seiten, die noch nicht in deinem Menü sind. Tippe zum Hinzufügen.", "Pagine non ancora nel tuo menu. Tocca per aggiungerla.", "Halaman yang belum ada di menu. Ketuk untuk menambah.", "Сторінки, яких ще немає в меню. Натисніть, щоб додати.", "जो पेज अभी मेन्यू में नहीं हैं। जोड़ने के लिए टैप करें।"],
@@ -2361,7 +2364,71 @@ function makeMenuButton(section) {
     showMenu();
     showPage();
   });
+  // Right-click (or the menu key) for quick options, like Delete page
+  if (section.id !== 'myday' && section.id !== 'settings') {
+    button.addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+      const box = button.getBoundingClientRect();
+      // From the keyboard there's no mouse spot, so open it next to the button
+      const fromKeys = e.clientX === 0 && e.clientY === 0;
+      showMenuOptions(section, fromKeys ? box.right - 8 : e.clientX, fromKeys ? box.top + 8 : e.clientY);
+    });
+  }
   return button;
+}
+
+// The little right-click menu for a page in the menu
+function showMenuOptions(section, x, y) {
+  closeMenuOptions();
+  const own = findUserPage(section.id);
+  const pop = document.createElement('div');
+  pop.className = 'ctx-menu';
+  pop.setAttribute('role', 'menu');
+  const items = [
+    { icon: 'popout', text: 'Open', go: function () { currentSection = section.id; showMenu(); showPage(); } },
+    own ? { icon: 'sliders', text: 'Edit page', go: function () { editUserPage(own); } } : null,
+    { icon: 'trash', text: own ? 'Delete page' : 'Remove from menu', danger: true, go: function () { removePage(section.id); } },
+  ].filter(Boolean);
+  items.forEach(function (item) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'menuitem');
+    b.className = 'ctx-item' + (item.danger ? ' danger' : '');
+    b.innerHTML = icon(item.icon) + '<span></span>';
+    b.querySelector('span').textContent = item.text;
+    b.addEventListener('click', function () { closeMenuOptions(); item.go(); });
+    pop.appendChild(b);
+  });
+  document.body.appendChild(pop);
+  // Keep it on the screen
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  pop.style.left = Math.max(8, Math.min(x, window.innerWidth - w - 8)) + 'px';
+  pop.style.top = Math.max(8, Math.min(y, window.innerHeight - h - 8)) + 'px';
+  pop.querySelector('button').focus();
+  // Arrow keys move between options; Escape or a click elsewhere closes it
+  pop.addEventListener('keydown', function (e) {
+    const all = Array.from(pop.querySelectorAll('button'));
+    const i = all.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); all[(i + 1) % all.length].focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); all[(i - 1 + all.length) % all.length].focus(); }
+    if (e.key === 'Escape') { closeMenuOptions(); }
+  });
+  setTimeout(function () {
+    document.addEventListener('pointerdown', outsideMenuOptions, true);
+    window.addEventListener('resize', closeMenuOptions);
+    window.addEventListener('scroll', closeMenuOptions, true);
+  }, 0);
+}
+function outsideMenuOptions(e) {
+  const pop = document.querySelector('.ctx-menu');
+  if (pop && !pop.contains(e.target)) closeMenuOptions();
+}
+function closeMenuOptions() {
+  const pop = document.querySelector('.ctx-menu');
+  if (pop) pop.remove();
+  document.removeEventListener('pointerdown', outsideMenuOptions, true);
+  window.removeEventListener('resize', closeMenuOptions);
+  window.removeEventListener('scroll', closeMenuOptions, true);
 }
 
 // The menu groups for this owner: My Day, then "Picked for you" (their goals),
