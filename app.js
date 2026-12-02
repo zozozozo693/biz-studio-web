@@ -939,6 +939,8 @@ const EXTRA_TEXT = {
   "Remove from menu": ["Quitar del menú", "Retirer du menu", "从菜单中移除", "Xóa khỏi menu", "메뉴에서 빼기", "Alisin sa menu", "Убрать из меню", "メニューから外す", "Remover do menu", "Aus dem Menü entfernen", "Rimuovi dal menu", "Hapus dari menu", "Прибрати з меню", "मेन्यू से हटाएँ"],
   "Delete page": ["Borrar página", "Supprimer la page", "删除页面", "Xóa trang", "페이지 삭제", "Burahin ang page", "Удалить страницу", "ページを削除", "Excluir página", "Seite löschen", "Elimina pagina", "Hapus halaman", "Видалити сторінку", "पेज मिटाएँ"],
   "Open": ["Abrir", "Ouvrir", "打开", "Mở", "열기", "Buksan", "Открыть", "開く", "Abrir", "Öffnen", "Apri", "Buka", "Відкрити", "खोलें"],
+  "Open menu": ["Abrir menú", "Ouvrir le menu", "打开菜单", "Mở menu", "메뉴 열기", "Buksan ang menu", "Открыть меню", "メニューを開く", "Abrir menu", "Menü öffnen", "Apri menu", "Buka menu", "Відкрити меню", "मेन्यू खोलें"],
+  "Close menu": ["Cerrar menú", "Fermer le menu", "关闭菜单", "Đóng menu", "메뉴 닫기", "Isara ang menu", "Закрыть меню", "メニューを閉じる", "Fechar menu", "Menü schließen", "Chiudi menu", "Tutup menu", "Закрити меню", "मेन्यू बंद करें"],
   "Add a section": ["Agregar una sección", "Ajouter une section", "添加栏目", "Thêm mục", "섹션 추가", "Magdagdag ng section", "Добавить раздел", "セクションを追加", "Adicionar seção", "Bereich hinzufügen", "Aggiungi una sezione", "Tambah bagian", "Додати розділ", "सेक्शन जोड़ें"],
   "From Biz Studio": ["De Biz Studio", "De Biz Studio", "来自 Biz Studio", "Từ Biz Studio", "Biz Studio에서", "Mula sa Biz Studio", "Из Biz Studio", "Biz Studio から", "Do Biz Studio", "Aus Biz Studio", "Da Biz Studio", "Dari Biz Studio", "З Biz Studio", "Biz Studio से"],
   "Pages that aren't in your menu yet. Tap one to add it.": ["Páginas que aún no están en tu menú. Toca una para agregarla.", "Les pages qui ne sont pas encore dans votre menu. Touchez-en une pour l'ajouter.", "还不在菜单里的页面。点一下就能添加。", "Các trang chưa có trong menu. Chạm vào để thêm.", "아직 메뉴에 없는 페이지예요. 눌러서 추가하세요.", "Mga page na wala pa sa menu mo. I-tap para idagdag.", "Страницы, которых ещё нет в меню. Нажмите, чтобы добавить.", "まだメニューにないページです。タップして追加。", "Páginas que ainda não estão no seu menu. Toque para adicionar.", "Seiten, die noch nicht in deinem Menü sind. Tippe zum Hinzufügen.", "Pagine non ancora nel tuo menu. Tocca per aggiungerla.", "Halaman yang belum ada di menu. Ketuk untuk menambah.", "Сторінки, яких ще немає в меню. Натисніть, щоб додати.", "जो पेज अभी मेन्यू में नहीं हैं। जोड़ने के लिए टैप करें।"],
@@ -2354,6 +2356,7 @@ function makeMenuButton(section) {
   button.addEventListener('click', function (e) {
     // A press and hold just opened the options, so this tap doesn't also open the page
     if (button.dataset.held) { delete button.dataset.held; e.preventDefault(); return; }
+    closeMobileMenu();
     currentSection = section.id;
     orderView = null; // always open Orders on the list
     customerView = null; // and Customers on the list
@@ -2427,7 +2430,7 @@ function showMenuOptions(section, x, y) {
     b.className = 'ctx-item' + (item.danger ? ' danger' : '');
     b.innerHTML = icon(item.icon) + '<span></span>';
     b.querySelector('span').textContent = item.text;
-    b.addEventListener('click', function () { closeMenuOptions(); item.go(); });
+    b.addEventListener('click', function () { closeMenuOptions(); closeMobileMenu(); item.go(); });
     pop.appendChild(b);
   });
   document.body.appendChild(pop);
@@ -2461,6 +2464,42 @@ function closeMenuOptions() {
   window.removeEventListener('resize', closeMenuOptions);
   window.removeEventListener('scroll', closeMenuOptions, true);
 }
+
+// =========================================
+// PHONES: the menu slides in from the left
+// On small screens the menu is tucked away behind the ☰ button in the top bar.
+// =========================================
+const PHONE_SCREEN = window.matchMedia('(max-width: 760px)');
+function openMobileMenu() {
+  const app = document.getElementById('app');
+  app.classList.add('menu-open');
+  document.getElementById('menu-backdrop').hidden = false;
+  document.getElementById('menu-toggle').setAttribute('aria-expanded', 'true');
+  document.getElementById('menu-toggle').setAttribute('aria-label', 'Close menu');
+  const active = document.querySelector('#menu .nav-item.active') || document.querySelector('#menu .nav-item');
+  if (active) active.focus({ preventScroll: true });
+}
+function closeMobileMenu() {
+  const app = document.getElementById('app');
+  if (!app.classList.contains('menu-open')) return;
+  app.classList.remove('menu-open');
+  document.getElementById('menu-backdrop').hidden = true;
+  document.getElementById('menu-toggle').setAttribute('aria-expanded', 'false');
+  document.getElementById('menu-toggle').setAttribute('aria-label', 'Open menu');
+}
+document.getElementById('menu-toggle').addEventListener('click', function () {
+  if (document.getElementById('app').classList.contains('menu-open')) closeMobileMenu();
+  else openMobileMenu();
+});
+document.getElementById('menu-backdrop').addEventListener('click', closeMobileMenu);
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && document.getElementById('app').classList.contains('menu-open')) {
+    closeMobileMenu();
+    document.getElementById('menu-toggle').focus();
+  }
+});
+// Turning a tablet sideways (or making the window wider) puts the menu back on the side
+PHONE_SCREEN.addEventListener('change', function () { if (!PHONE_SCREEN.matches) closeMobileMenu(); });
 
 // The menu groups for this owner: My Day, then "Picked for you" (their goals),
 // then the normal groups without the sections that moved up
@@ -2610,7 +2649,7 @@ function showMenu() {
   const addPage = document.createElement('button');
   addPage.className = 'nav-add-page';
   addPage.innerHTML = icon('plus') + '<span>Add a section</span>';
-  addPage.addEventListener('click', addSection);
+  addPage.addEventListener('click', function () { closeMobileMenu(); addSection(); });
   menu.appendChild(addPage);
 
   const bottom = document.createElement('div');
@@ -2676,6 +2715,10 @@ function showPage() {
   `;
   page.querySelector('h1').textContent = title;
   page.querySelector('.page-head p').textContent = subtitle;
+  // The top bar on phones shows the business name on My Day, and the page name elsewhere
+  const mobileTitle = document.getElementById('mobile-title');
+  mobileTitle.textContent = section.id === 'myday' ? profile.businessName : title;
+  if (section.own || section.id === 'myday') mobileTitle.dataset.ownWords = ''; else delete mobileTitle.dataset.ownWords;
 
   // On My Day, show their picture next to the greeting
   if (section.id === 'myday') {

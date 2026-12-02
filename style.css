@@ -1735,7 +1735,7 @@ p.label { margin-top: 0; }
 .day-add { width: 100%; justify-content: center; }
 
 @media (max-width: 1100px) {
-  .calendar-layout { grid-template-columns: 1fr; }
+  .calendar-layout { grid-template-columns: minmax(0, 1fr); }
   .day-panel { position: static; }
 }
 @media (max-width: 860px) {
@@ -2522,7 +2522,7 @@ p.label { margin-top: 0; }
 .day-columns .tips-title { margin-top: 18px; }
 
 @media (max-width: 1100px) {
-  .supplies-layout, .print-layout { grid-template-columns: 1fr; }
+  .supplies-layout, .print-layout { grid-template-columns: minmax(0, 1fr); }
   .money-tiles, .day-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
@@ -4109,3 +4109,69 @@ button.menu-edit-row:hover { background: var(--soft); }
 .nav-item { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .nav-item.holding { transform: scale(0.97); transition: transform 0.5s ease; }
 @media (prefers-reduced-motion: reduce) { .nav-item.holding { transform: none; } }
+
+/* =========================================
+   PHONES AND TABLETS
+   ========================================= */
+.mobile-bar, .menu-backdrop { display: none; }
+
+/* Tablets: keep the menu on the side, a bit narrower */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .sidebar { width: 220px; }
+  .content { padding: 28px 28px 120px; }
+}
+
+/* Phones: menu slides in from the left, pages use the whole width */
+@media (max-width: 760px) {
+  .app { display: block; height: auto; min-height: 100vh; min-height: 100dvh; }
+  .mobile-bar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: center; gap: 10px;
+    padding: calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(8px + env(safe-area-inset-left));
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .menu-toggle {
+    display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0;
+    border: none; border-radius: 12px; background: none; color: var(--ink); cursor: pointer;
+  }
+  .menu-toggle:active { background: var(--page); }
+  .menu-toggle:focus-visible { outline: 2px solid var(--ink); }
+  .mobile-title { flex: 1; min-width: 0; font-weight: 700; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .sidebar {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 70;
+    width: min(300px, 85vw);
+    padding: calc(20px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+    transform: translateX(-105%);
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+    box-shadow: 0 0 40px rgba(20, 22, 40, 0.2);
+    visibility: hidden;
+  }
+  .app.menu-open .sidebar { transform: none; visibility: visible; transition: transform 0.25s ease, visibility 0s; }
+  .menu-backdrop { display: block; position: fixed; inset: 0; z-index: 65; background: rgba(20, 22, 40, 0.4); }
+  .menu-backdrop[hidden] { display: none; }
+  /* Bigger menu rows, easier to tap */
+  .nav-item { padding: 9px 8px; }
+
+  .content {
+    overflow: visible;
+    padding: 18px calc(16px + env(safe-area-inset-right)) calc(120px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+    min-height: calc(100dvh - 61px);
+  }
+  .page-head h1 { font-size: 26px; }
+  .toast { bottom: calc(16px + env(safe-area-inset-bottom)); max-width: calc(100vw - 24px); }
+  .pip { bottom: calc(12px + env(safe-area-inset-bottom)); right: calc(12px + env(safe-area-inset-right)); }
+
+  /* iPhones zoom in when you tap a box with small text; 16px stops that */
+  input, select, textarea { font-size: 16px; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
+
+/* Boxes inside the page layouts may shrink on narrow screens (instead of pushing the page wider) */
+.calendar-layout > *, .supplies-layout > *, .print-layout > *, .print-controls > *, .shop-box, .have-box { min-width: 0; }
+.print-controls .pick-button, .print-controls .print-btn { max-width: 100%; }
+
+/* Undo messages stay on top of the phone menu */
+.toast { z-index: 90; }
