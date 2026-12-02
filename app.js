@@ -114,6 +114,7 @@ const ICONS = {
   cart: '<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2 3h3l2.5 12h11l2-8H6"/>',
   flag: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4.5L17 13H5"/>',
   grip: '<circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/>',
+  send: '<path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4z"/>',
   bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   tick: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/>',
@@ -968,6 +969,52 @@ const EXTRA_TEXT = {
   "Rearrange menu": ["Reordenar menú", "Réorganiser le menu", "调整菜单顺序", "Sắp xếp lại menu", "메뉴 순서 바꾸기", "Ayusin ang menu", "Изменить порядок меню", "メニューを並べ替え", "Reorganizar menu", "Menü neu anordnen", "Riordina il menu", "Atur ulang menu", "Змінити порядок меню", "मेन्यू का क्रम बदलें"],
   "Drag to rearrange": ["Arrastra para reordenar", "Faites glisser pour réorganiser", "拖动调整顺序", "Kéo để sắp xếp", "끌어서 순서 바꾸기", "I-drag para ayusin", "Перетащите, чтобы изменить порядок", "ドラッグして並べ替え", "Arraste para reorganizar", "Zum Anordnen ziehen", "Trascina per riordinare", "Seret untuk mengatur", "Перетягніть, щоб змінити порядок", "क्रम बदलने के लिए खींचें"],
   "Menu saved": ["Menú guardado", "Menu enregistré", "菜单已保存", "Đã lưu menu", "메뉴 저장됨", "Na-save ang menu", "Меню сохранено", "メニューを保存しました", "Menu salvo", "Menü gespeichert", "Menu salvato", "Menu disimpan", "Меню збережено", "मेन्यू सेव हुआ"],
+  "Ask a question or search everything in your app": ["Haz una pregunta o busca en toda tu app", "Posez une question ou cherchez dans toute l'app", "提问或搜索应用里的所有内容", "Đặt câu hỏi hoặc tìm mọi thứ trong ứng dụng", "질문하거나 앱 전체를 검색하세요", "Magtanong o maghanap sa buong app", "Задайте вопрос или ищите по всему приложению", "質問するか、アプリ内を検索", "Faça uma pergunta ou pesquise em todo o app", "Stell eine Frage oder durchsuche die ganze App", "Fai una domanda o cerca in tutta l'app", "Ajukan pertanyaan atau cari di seluruh aplikasi", "Поставте питання або шукайте в усьому застосунку", "सवाल पूछें या पूरे ऐप में खोजें"],
+  "Ask a question or search": ["Haz una pregunta o busca", "Posez une question ou cherchez", "提问或搜索", "Hỏi hoặc tìm kiếm", "질문 또는 검색", "Magtanong o maghanap", "Спросите или найдите", "質問または検索", "Pergunte ou pesquise", "Frage stellen oder suchen", "Chiedi o cerca", "Tanya atau cari", "Запитайте або знайдіть", "पूछें या खोजें"],
+  "Send": ["Enviar", "Envoyer", "发送", "Gửi", "보내기", "Ipadala", "Отправить", "送信", "Enviar", "Senden", "Invia", "Kirim", "Надіслати", "भेजें"],
+  "Chat": ["Chat", "Discussion", "聊天", "Trò chuyện", "채팅", "Chat", "Чат", "チャット", "Chat", "Chat", "Chat", "Obrolan", "Чат", "चैट"],
+  "Hi! Ask me about your money, prices or what's due, or type anything to search.": ["¡Hola! Pregúntame por tu dinero, tus precios o lo que vence, o escribe algo para buscar.", "Bonjour ! Posez-moi des questions sur votre argent, vos prix ou vos échéances, ou tapez quelque chose pour chercher.", "你好！可以问我收入、价格或要交的订单，也可以输入任何内容来搜索。", "Chào bạn! Hãy hỏi về tiền, giá cả hoặc việc sắp đến hạn, hoặc gõ gì đó để tìm.", "안녕하세요! 돈, 가격, 마감에 대해 물어보거나 아무거나 입력해 검색하세요.", "Hi! Itanong sa akin ang pera, presyo o mga due, o mag-type para maghanap.", "Привет! Спросите о деньгах, ценах или сроках или введите что угодно для поиска.", "こんにちは！お金、値段、締め切りについて聞くか、何か入力して検索してください。", "Oi! Pergunte sobre seu dinheiro, preços ou prazos, ou digite algo para pesquisar.", "Hallo! Frag mich nach Geld, Preisen oder Fristen oder tippe etwas zum Suchen.", "Ciao! Chiedimi di soldi, prezzi o scadenze, oppure scrivi qualcosa da cercare.", "Hai! Tanyakan soal uang, harga, atau tenggat, atau ketik apa saja untuk mencari.", "Привіт! Запитайте про гроші, ціни чи терміни або введіть будь-що для пошуку.", "नमस्ते! पैसे, दाम या ड्यू चीज़ों के बारे में पूछें, या खोजने के लिए कुछ भी लिखें।"],
+  "You're welcome!": ["¡De nada!", "Avec plaisir !", "不客气！", "Không có gì!", "천만에요!", "Walang anuman!", "Пожалуйста!", "どういたしまして！", "De nada!", "Gern geschehen!", "Prego!", "Sama-sama!", "Будь ласка!", "कोई बात नहीं!"],
+  "You can ask me things like these:": ["Puedes preguntarme cosas como estas:", "Vous pouvez me demander par exemple :", "你可以这样问我：", "Bạn có thể hỏi những điều như:", "이런 걸 물어볼 수 있어요:", "Puwede mo akong tanungin ng ganito:", "Можно спросить, например:", "こんなことを聞けます：", "Você pode me perguntar coisas como:", "Du kannst mich zum Beispiel fragen:", "Puoi chiedermi cose come:", "Kamu bisa bertanya seperti ini:", "Можна запитати, наприклад:", "आप मुझसे ऐसे सवाल पूछ सकते हैं:"],
+  "How much did I make this month?": ["¿Cuánto gané este mes?", "Combien ai-je gagné ce mois-ci ?", "这个月我赚了多少？", "Tháng này tôi kiếm được bao nhiêu?", "이번 달에 얼마 벌었어?", "Magkano ang kinita ko ngayong buwan?", "Сколько я заработала в этом месяце?", "今月いくら稼いだ？", "Quanto ganhei este mês?", "Wie viel habe ich diesen Monat verdient?", "Quanto ho guadagnato questo mese?", "Berapa penghasilanku bulan ini?", "Скільки я заробила цього місяця?", "इस महीने मैंने कितना कमाया?"],
+  "What should I charge?": ["¿Cuánto debería cobrar?", "Combien devrais-je facturer ?", "我该定什么价？", "Tôi nên tính giá bao nhiêu?", "얼마를 받아야 할까?", "Magkano dapat ang singil ko?", "Сколько мне брать?", "いくらにすればいい？", "Quanto devo cobrar?", "Was sollte ich verlangen?", "Quanto dovrei far pagare?", "Berapa harga yang pantas?", "Скільки мені брати?", "मुझे कितना लेना चाहिए?"],
+  "Who hasn't paid me?": ["¿Quién no me ha pagado?", "Qui ne m'a pas payé ?", "谁还没付钱？", "Ai chưa trả tiền tôi?", "누가 아직 돈을 안 냈어?", "Sino ang hindi pa nagbabayad?", "Кто мне не заплатил?", "誰がまだ払っていない？", "Quem não me pagou?", "Wer hat noch nicht bezahlt?", "Chi non mi ha pagato?", "Siapa yang belum bayar?", "Хто мені не заплатив?", "किसने पैसे नहीं दिए?"],
+  "What's due this week?": ["¿Qué vence esta semana?", "Qu'est-ce qui est dû cette semaine ?", "这周有什么要交？", "Tuần này có gì đến hạn?", "이번 주 마감은 뭐야?", "Ano ang due ngayong linggo?", "Что нужно сдать на этой неделе?", "今週の締め切りは？", "O que vence esta semana?", "Was ist diese Woche fällig?", "Cosa scade questa settimana?", "Apa yang jatuh tempo minggu ini?", "Що треба здати цього тижня?", "इस हफ़्ते क्या ड्यू है?"],
+  "What are my best sellers?": ["¿Qué es lo que más vendo?", "Quelles sont mes meilleures ventes ?", "我卖得最好的是什么？", "Món nào bán chạy nhất?", "제일 잘 팔리는 건 뭐야?", "Ano ang pinakamabenta ko?", "Что продаётся лучше всего?", "一番売れているのは？", "O que eu mais vendo?", "Was verkauft sich am besten?", "Cosa vendo di più?", "Apa yang paling laris?", "Що продається найкраще?", "मेरी सबसे ज़्यादा बिकने वाली चीज़ें?"],
+  "Give me a suggestion": ["Dame una sugerencia", "Donne-moi une idée", "给我一个建议", "Gợi ý cho tôi", "추천해 줘", "Bigyan mo ako ng mungkahi", "Дай совет", "おすすめを教えて", "Me dê uma sugestão", "Gib mir einen Tipp", "Dammi un suggerimento", "Beri aku saran", "Дай пораду", "कोई सुझाव दें"],
+  "Add what goes into each thing you sell and what you pay for supplies, and I'll work out fair prices.": ["Agrega lo que lleva cada cosa que vendes y lo que pagas por los materiales, y calcularé precios justos.", "Ajoutez ce qui entre dans chaque produit et ce que vous payez vos fournitures, et je calculerai des prix justes.", "添加每样商品用了什么、材料花了多少钱，我来算出合理的价格。", "Thêm nguyên liệu của từng món và giá bạn mua, tôi sẽ tính giá hợp lý.", "파는 것마다 들어가는 재료와 재료비를 추가하면 적정 가격을 계산해 드려요.", "Idagdag ang laman ng bawat paninda at ang bayad sa supplies, at kukuwentahin ko ang tamang presyo.", "Добавьте, что входит в каждый товар и сколько стоят материалы, и я посчитаю честные цены.", "売る物ごとの材料と材料費を入れると、適正な値段を計算します。", "Adicione o que vai em cada coisa que você vende e quanto paga pelos materiais, e eu calculo preços justos.", "Trag ein, was in jedes Produkt kommt und was dein Material kostet, dann rechne ich faire Preise aus.", "Aggiungi cosa serve per ogni prodotto e quanto paghi i materiali, e calcolerò prezzi giusti.", "Tambahkan bahan tiap barang dan harga bahannya, nanti aku hitung harga yang pas.", "Додайте, що входить у кожен товар і скільки коштують матеріали, і я порахую чесні ціни.", "हर चीज़ में क्या लगता है और सामान पर कितना खर्च होता है, यह जोड़ें, मैं सही दाम निकाल दूँगा।"],
+  "Here's what I'd charge:": ["Esto es lo que yo cobraría:", "Voici ce que je facturerais :", "我建议这样定价：", "Đây là giá tôi đề xuất:", "이렇게 받는 걸 추천해요:", "Ito ang sisingilin ko:", "Я бы брала столько:", "おすすめの値段です：", "Eu cobraria assim:", "Das würde ich verlangen:", "Ecco quanto farei pagare:", "Ini harga yang kusarankan:", "Я б брала стільки:", "मैं इतना लूँगा:"],
+  "Some prices are too low. Tap one to fix it.": ["Algunos precios son muy bajos. Toca uno para arreglarlo.", "Certains prix sont trop bas. Touchez-en un pour le corriger.", "有些价格太低了。点一下去调整。", "Một vài giá quá thấp. Chạm để sửa.", "몇몇 가격이 너무 낮아요. 눌러서 고치세요.", "May mga presyong masyadong mababa. I-tap para ayusin.", "Некоторые цены слишком низкие. Нажмите, чтобы исправить.", "安すぎる値段があります。タップして直しましょう。", "Alguns preços estão baixos demais. Toque para corrigir.", "Einige Preise sind zu niedrig. Tippe zum Ändern.", "Alcuni prezzi sono troppo bassi. Tocca per correggere.", "Beberapa harga terlalu rendah. Ketuk untuk memperbaiki.", "Деякі ціни занизькі. Натисніть, щоб виправити.", "कुछ दाम बहुत कम हैं। ठीक करने के लिए टैप करें।"],
+  "Your prices look good!": ["¡Tus precios se ven bien!", "Vos prix sont bons !", "你的价格看起来不错！", "Giá của bạn ổn đấy!", "가격이 괜찮아요!", "Maayos ang mga presyo mo!", "Цены в порядке!", "値段はいい感じです！", "Seus preços estão bons!", "Deine Preise sehen gut aus!", "I tuoi prezzi vanno bene!", "Harga kamu sudah bagus!", "Ціни в порядку!", "आपके दाम ठीक हैं!"],
+  "Costs you {m} · You charge {m} · Try {m}": ["Te cuesta {m} · Cobras {m} · Prueba {m}", "Vous coûte {m} · Vous facturez {m} · Essayez {m}", "成本 {m} · 现价 {m} · 建议 {m}", "Chi phí {m} · Bạn tính {m} · Thử {m}", "원가 {m} · 지금 {m} · 추천 {m}", "Gastos {m} · Singil mo {m} · Subukan {m}", "Стоит {m} · Вы берёте {m} · Попробуйте {m}", "原価 {m} · 今の値段 {m} · おすすめ {m}", "Custa {m} · Você cobra {m} · Tente {m}", "Kostet dich {m} · Du verlangst {m} · Versuch {m}", "Ti costa {m} · Fai pagare {m} · Prova {m}", "Biaya {m} · Harga kamu {m} · Coba {m}", "Коштує {m} · Ви берете {m} · Спробуйте {m}", "लागत {m} · आप लेते हैं {m} · आज़माएँ {m}"],
+  "Costs you {m} · Try {m}": ["Te cuesta {m} · Prueba {m}", "Vous coûte {m} · Essayez {m}", "成本 {m} · 建议 {m}", "Chi phí {m} · Thử {m}", "원가 {m} · 추천 {m}", "Gastos {m} · Subukan {m}", "Стоит {m} · Попробуйте {m}", "原価 {m} · おすすめ {m}", "Custa {m} · Tente {m}", "Kostet dich {m} · Versuch {m}", "Ti costa {m} · Prova {m}", "Biaya {m} · Coba {m}", "Коштує {m} · Спробуйте {m}", "लागत {m} · आज़माएँ {m}"],
+  "Nobody owes you anything right now.": ["Nadie te debe nada por ahora.", "Personne ne vous doit rien pour l'instant.", "现在没人欠你钱。", "Hiện không ai nợ bạn.", "지금은 돈을 안 낸 사람이 없어요.", "Walang may utang sa iyo ngayon.", "Сейчас вам никто не должен.", "今は誰も未払いではありません。", "Ninguém te deve nada agora.", "Gerade schuldet dir niemand etwas.", "Al momento nessuno ti deve nulla.", "Saat ini tidak ada yang berutang.", "Зараз вам ніхто не винен.", "अभी किसी पर आपका कुछ बाकी नहीं है।"],
+  "{n} person owes you {m}.": ["{n} persona te debe {m}.", "{n} personne vous doit {m}.", "{n} 人欠你 {m}。", "{n} người nợ bạn {m}.", "{n}명이 {m}을 안 냈어요.", "{n} tao ang may utang na {m}.", "{n} человек должен вам {m}.", "{n}人が{m}未払いです。", "{n} pessoa te deve {m}.", "{n} Person schuldet dir {m}.", "{n} persona ti deve {m}.", "{n} orang berutang {m}.", "{n} людина винна вам {m}.", "{n} व्यक्ति पर {m} बाकी है।"],
+  "{n} people owe you {m}.": ["{n} personas te deben {m}.", "{n} personnes vous doivent {m}.", "{n} 人共欠你 {m}。", "{n} người nợ bạn {m}.", "{n}명이 {m}을 안 냈어요.", "{n} tao ang may utang na {m}.", "Вам должны {n} человек на {m}.", "{n}人が合計{m}未払いです。", "{n} pessoas te devem {m}.", "{n} Personen schulden dir {m}.", "{n} persone ti devono {m}.", "{n} orang berutang {m}.", "Вам винні {n} людей на {m}.", "{n} लोगों पर {m} बाकी है।"],
+  "Here's your money for today:": ["Tu dinero de hoy:", "Votre argent aujourd'hui :", "今天的收支：", "Tiền của bạn hôm nay:", "오늘의 돈:", "Ang pera mo ngayong araw:", "Ваши деньги за сегодня:", "今日のお金：", "Seu dinheiro de hoje:", "Dein Geld heute:", "I tuoi soldi di oggi:", "Uangmu hari ini:", "Ваші гроші за сьогодні:", "आज का हिसाब:"],
+  "Here's your money for this week:": ["Tu dinero de esta semana:", "Votre argent cette semaine :", "本周的收支：", "Tiền của bạn tuần này:", "이번 주 돈:", "Ang pera mo ngayong linggo:", "Ваши деньги за эту неделю:", "今週のお金：", "Seu dinheiro desta semana:", "Dein Geld diese Woche:", "I tuoi soldi di questa settimana:", "Uangmu minggu ini:", "Ваші гроші за цей тиждень:", "इस हफ़्ते का हिसाब:"],
+  "Here's your money for this month:": ["Tu dinero de este mes:", "Votre argent ce mois-ci :", "本月的收支：", "Tiền của bạn tháng này:", "이번 달 돈:", "Ang pera mo ngayong buwan:", "Ваши деньги за этот месяц:", "今月のお金：", "Seu dinheiro deste mês:", "Dein Geld diesen Monat:", "I tuoi soldi di questo mese:", "Uangmu bulan ini:", "Ваші гроші за цей місяць:", "इस महीने का हिसाब:"],
+  "Here's your money for last month:": ["Tu dinero del mes pasado:", "Votre argent le mois dernier :", "上个月的收支：", "Tiền của bạn tháng trước:", "지난달 돈:", "Ang pera mo noong nakaraang buwan:", "Ваши деньги за прошлый месяц:", "先月のお金：", "Seu dinheiro do mês passado:", "Dein Geld letzten Monat:", "I tuoi soldi del mese scorso:", "Uangmu bulan lalu:", "Ваші гроші за минулий місяць:", "पिछले महीने का हिसाब:"],
+  "Here's your money for this year:": ["Tu dinero de este año:", "Votre argent cette année :", "今年的收支：", "Tiền của bạn năm nay:", "올해 돈:", "Ang pera mo ngayong taon:", "Ваши деньги за этот год:", "今年のお金：", "Seu dinheiro deste ano:", "Dein Geld dieses Jahr:", "I tuoi soldi di quest'anno:", "Uangmu tahun ini:", "Ваші гроші за цей рік:", "इस साल का हिसाब:"],
+  "Not enough orders yet to tell.": ["Todavía no hay suficientes pedidos para saberlo.", "Pas encore assez de commandes pour le dire.", "订单还不够多，暂时看不出来。", "Chưa đủ đơn để biết.", "아직 주문이 적어서 알 수 없어요.", "Kulang pa ang order para malaman.", "Пока мало заказов, чтобы сказать.", "まだ注文が少なくてわかりません。", "Ainda não há pedidos suficientes para saber.", "Noch zu wenige Bestellungen, um das zu sagen.", "Non ci sono ancora abbastanza ordini.", "Pesanan belum cukup untuk tahu.", "Поки замало замовлень, щоб сказати.", "अभी बताने लायक ऑर्डर नहीं हैं।"],
+  "Your top customers:": ["Tus mejores clientes:", "Vos meilleurs clients :", "你的主要顾客：", "Khách hàng hàng đầu:", "단골 고객:", "Ang mga top customer mo:", "Ваши лучшие клиенты:", "上位のお客さん：", "Seus melhores clientes:", "Deine Top-Kunden:", "I tuoi migliori clienti:", "Pelanggan teratasmu:", "Ваші найкращі клієнти:", "आपके सबसे अच्छे ग्राहक:"],
+  "Your best sellers:": ["Lo que más vendes:", "Vos meilleures ventes :", "你卖得最好的：", "Món bán chạy nhất:", "제일 잘 팔리는 것:", "Ang pinakamabenta mo:", "Лучше всего продаётся:", "よく売れている物：", "O que você mais vende:", "Deine Bestseller:", "I tuoi più venduti:", "Paling laris:", "Найкраще продається:", "सबसे ज़्यादा बिकने वाली चीज़ें:"],
+  "{n} order · {m}": ["{n} pedido · {m}", "{n} commande · {m}", "{n} 个订单 · {m}", "{n} đơn · {m}", "주문 {n}건 · {m}", "{n} order · {m}", "{n} заказ · {m}", "注文{n}件 · {m}", "{n} pedido · {m}", "{n} Bestellung · {m}", "{n} ordine · {m}", "{n} pesanan · {m}", "{n} замовлення · {m}", "{n} ऑर्डर · {m}"],
+  "{n} orders · {m}": ["{n} pedidos · {m}", "{n} commandes · {m}", "{n} 个订单 · {m}", "{n} đơn · {m}", "주문 {n}건 · {m}", "{n} order · {m}", "Заказов: {n} · {m}", "注文{n}件 · {m}", "{n} pedidos · {m}", "{n} Bestellungen · {m}", "{n} ordini · {m}", "{n} pesanan · {m}", "Замовлень: {n} · {m}", "{n} ऑर्डर · {m}"],
+  "Nothing is due this week.": ["Nada vence esta semana.", "Rien n'est dû cette semaine.", "这周没有要交的。", "Tuần này không có gì đến hạn.", "이번 주에는 마감이 없어요.", "Walang due ngayong linggo.", "На этой неделе ничего не нужно сдавать.", "今週の締め切りはありません。", "Nada vence esta semana.", "Diese Woche ist nichts fällig.", "Niente in scadenza questa settimana.", "Tidak ada yang jatuh tempo minggu ini.", "Цього тижня нічого не треба здавати.", "इस हफ़्ते कुछ ड्यू नहीं है।"],
+  "Here's what's coming up:": ["Esto es lo que viene:", "Voici ce qui arrive :", "接下来要做的：", "Sắp tới có:", "다가오는 일:", "Ito ang mga paparating:", "Вот что впереди:", "これからの予定：", "Aqui está o que vem por aí:", "Das steht an:", "Ecco cosa arriva:", "Ini yang akan datang:", "Ось що попереду:", "आगे ये है:"],
+  "You have everything you need.": ["Tienes todo lo que necesitas.", "Vous avez tout ce qu'il faut.", "你需要的都有了。", "Bạn có đủ mọi thứ rồi.", "필요한 건 다 있어요.", "Kumpleto ka na.", "У вас всё есть.", "必要な物はそろっています。", "Você tem tudo de que precisa.", "Du hast alles, was du brauchst.", "Hai tutto ciò che ti serve.", "Semua yang kamu butuhkan sudah ada.", "У вас усе є.", "आपके पास सब कुछ है।"],
+  "Here's what to buy:": ["Esto es lo que hay que comprar:", "Voici ce qu'il faut acheter :", "需要买的东西：", "Cần mua:", "사야 할 것:", "Ito ang bibilhin:", "Вот что купить:", "買う物：", "Aqui está o que comprar:", "Das musst du kaufen:", "Ecco cosa comprare:", "Ini yang perlu dibeli:", "Ось що купити:", "ये ख़रीदना है:"],
+  "Here are a few ideas:": ["Aquí tienes algunas ideas:", "Voici quelques idées :", "给你几个点子：", "Đây là vài ý tưởng:", "몇 가지 아이디어예요:", "Ilang ideya:", "Вот несколько идей:", "いくつかのアイデア：", "Aqui vão algumas ideias:", "Ein paar Ideen:", "Ecco qualche idea:", "Beberapa ide:", "Ось кілька ідей:", "कुछ आइडिया:"],
+  "Ask happy customers to post a picture and tag you.": ["Pide a tus clientes contentos que publiquen una foto y te etiqueten.", "Demandez aux clients satisfaits de publier une photo et de vous identifier.", "请满意的顾客发照片并标记你。", "Nhờ khách hài lòng đăng ảnh và gắn thẻ bạn.", "만족한 고객에게 사진을 올리고 태그해 달라고 하세요.", "Hilingin sa masasayang customer na mag-post ng litrato at i-tag ka.", "Попросите довольных клиентов выложить фото и отметить вас.", "満足したお客さんに写真を投稿してタグ付けしてもらいましょう。", "Peça a clientes satisfeitos que postem uma foto e te marquem.", "Bitte zufriedene Kunden, ein Foto zu posten und dich zu markieren.", "Chiedi ai clienti soddisfatti di pubblicare una foto e taggarti.", "Minta pelanggan yang puas mengunggah foto dan menandaimu.", "Попросіть задоволених клієнтів викласти фото й позначити вас.", "खुश ग्राहकों से फ़ोटो पोस्ट करके आपको टैग करने को कहें।"],
+  "Offer a small discount to people who bring a friend.": ["Ofrece un pequeño descuento a quien traiga a un amigo.", "Offrez une petite réduction à ceux qui amènent un ami.", "给带朋友来的顾客一点折扣。", "Giảm giá nhỏ cho người dẫn bạn đến.", "친구를 데려오면 조금 할인해 주세요.", "Magbigay ng maliit na diskwento sa may dalang kaibigan.", "Сделайте небольшую скидку тем, кто приведёт друга.", "友達を連れてきた人に少し割引しましょう。", "Dê um pequeno desconto para quem trouxer um amigo.", "Gib einen kleinen Rabatt, wenn jemand eine Freundin oder einen Freund mitbringt.", "Offri un piccolo sconto a chi porta un amico.", "Beri diskon kecil untuk yang mengajak teman.", "Зробіть невелику знижку тим, хто приведе друга.", "दोस्त लाने वालों को थोड़ी छूट दें।"],
+  "Sell at a local market or event this month.": ["Vende en un mercado o evento local este mes.", "Vendez sur un marché ou un événement local ce mois-ci.", "这个月去本地市集或活动摆摊。", "Bán ở chợ hoặc sự kiện địa phương tháng này.", "이번 달에 동네 마켓이나 행사에서 팔아 보세요.", "Magbenta sa lokal na market o event ngayong buwan.", "Продавайте на местной ярмарке или мероприятии в этом месяце.", "今月、地元のマルシェやイベントで売ってみましょう。", "Venda numa feira ou evento local este mês.", "Verkaufe diesen Monat auf einem Markt oder Event in der Nähe.", "Vendi a un mercato o evento locale questo mese.", "Berjualan di pasar atau acara lokal bulan ini.", "Продавайте на місцевому ярмарку чи заході цього місяця.", "इस महीने किसी लोकल मार्केट या इवेंट में बेचें।"],
+  "Make a bundle of two things people often buy together.": ["Haz un paquete con dos cosas que la gente compra juntas.", "Créez un lot de deux articles souvent achetés ensemble.", "把常一起买的两样东西做成套装。", "Gộp hai món hay được mua cùng nhau.", "자주 같이 사는 두 가지를 묶어서 팔아 보세요.", "Gumawa ng bundle ng dalawang madalas bilhin nang sabay.", "Соберите набор из двух вещей, которые часто покупают вместе.", "よく一緒に買われる2つをセットにしましょう。", "Monte um kit com duas coisas que as pessoas compram juntas.", "Biete zwei Dinge, die oft zusammen gekauft werden, als Paket an.", "Crea un pacchetto con due cose che si comprano spesso insieme.", "Buat paket dari dua barang yang sering dibeli bersama.", "Зробіть набір із двох речей, які часто купують разом.", "अक्सर साथ ख़रीदी जाने वाली दो चीज़ों का बंडल बनाएँ।"],
+  "Post one photo of your work every week.": ["Publica una foto de tu trabajo cada semana.", "Publiez une photo de votre travail chaque semaine.", "每周发一张你的作品照片。", "Đăng một ảnh sản phẩm mỗi tuần.", "매주 작품 사진을 한 장씩 올리세요.", "Mag-post ng isang litrato ng gawa mo bawat linggo.", "Выкладывайте одно фото своей работы каждую неделю.", "毎週1枚、作品の写真を投稿しましょう。", "Poste uma foto do seu trabalho toda semana.", "Poste jede Woche ein Foto deiner Arbeit.", "Pubblica una foto del tuo lavoro ogni settimana.", "Unggah satu foto karyamu tiap minggu.", "Викладайте одне фото своєї роботи щотижня.", "हर हफ़्ते अपने काम की एक फ़ोटो पोस्ट करें।"],
+  "Follow up with customers you haven't seen in a while.": ["Contacta a los clientes que hace tiempo no ves.", "Recontactez les clients que vous n'avez pas vus depuis longtemps.", "联系一下很久没来的顾客。", "Liên lạc lại khách lâu rồi không gặp.", "오랫동안 안 온 고객에게 연락해 보세요.", "Kumustahin ang mga customer na matagal nang hindi nakikita.", "Напишите клиентам, которых давно не было.", "しばらく来ていないお客さんに連絡しましょう。", "Fale com clientes que você não vê há um tempo.", "Melde dich bei Kunden, die du länger nicht gesehen hast.", "Ricontatta i clienti che non vedi da un po'.", "Hubungi pelanggan yang lama tidak datang.", "Напишіть клієнтам, яких давно не було.", "जिन ग्राहकों से काफ़ी समय से नहीं मिले, उनसे संपर्क करें।"],
+  "I couldn't find anything in your app for that. Try the web:": ["No encontré nada de eso en tu app. Prueba en la web:", "Je n'ai rien trouvé dans votre app. Essayez sur le web :", "应用里没找到相关内容。试试在网上搜：", "Không tìm thấy trong ứng dụng. Thử trên web:", "앱에서 찾지 못했어요. 웹에서 찾아보세요:", "Walang nakita sa app mo. Subukan sa web:", "В приложении ничего не нашлось. Поищите в интернете:", "アプリ内に見つかりませんでした。ウェブで探してみましょう：", "Não encontrei nada no seu app. Tente na web:", "In deiner App habe ich nichts gefunden. Versuch es im Web:", "Non ho trovato nulla nella tua app. Prova sul web:", "Tidak ada di aplikasimu. Coba di web:", "У застосунку нічого не знайшлося. Пошукайте в інтернеті:", "आपके ऐप में कुछ नहीं मिला। वेब पर खोजें:"],
+  "Here's what I found:": ["Esto es lo que encontré:", "Voici ce que j'ai trouvé :", "找到了：", "Đây là kết quả:", "찾은 결과예요:", "Ito ang nakita ko:", "Вот что я нашла:", "見つかりました：", "Aqui está o que encontrei:", "Das habe ich gefunden:", "Ecco cosa ho trovato:", "Ini yang kutemukan:", "Ось що я знайшла:", "मुझे यह मिला:"],
+  "I found {n} things:": ["Encontré {n} cosas:", "J'ai trouvé {n} éléments :", "找到了 {n} 项：", "Tìm thấy {n} mục:", "{n}개를 찾았어요:", "May {n} akong nakita:", "Нашлось: {n}", "{n}件見つかりました：", "Encontrei {n} coisas:", "Ich habe {n} Dinge gefunden:", "Ho trovato {n} cose:", "Aku menemukan {n} hal:", "Знайдено: {n}", "मुझे {n} चीज़ें मिलीं:"],
   "Add a section": ["Agregar una sección", "Ajouter une section", "添加栏目", "Thêm mục", "섹션 추가", "Magdagdag ng section", "Добавить раздел", "セクションを追加", "Adicionar seção", "Bereich hinzufügen", "Aggiungi una sezione", "Tambah bagian", "Додати розділ", "सेक्शन जोड़ें"],
   "From Biz Studio": ["De Biz Studio", "De Biz Studio", "来自 Biz Studio", "Từ Biz Studio", "Biz Studio에서", "Mula sa Biz Studio", "Из Biz Studio", "Biz Studio から", "Do Biz Studio", "Aus Biz Studio", "Da Biz Studio", "Dari Biz Studio", "З Biz Studio", "Biz Studio से"],
   "Pages that aren't in your menu yet. Tap one to add it.": ["Páginas que aún no están en tu menú. Toca una para agregarla.", "Les pages qui ne sont pas encore dans votre menu. Touchez-en une pour l'ajouter.", "还不在菜单里的页面。点一下就能添加。", "Các trang chưa có trong menu. Chạm vào để thêm.", "아직 메뉴에 없는 페이지예요. 눌러서 추가하세요.", "Mga page na wala pa sa menu mo. I-tap para idagdag.", "Страницы, которых ещё нет в меню. Нажмите, чтобы добавить.", "まだメニューにないページです。タップして追加。", "Páginas que ainda não estão no seu menu. Toque para adicionar.", "Seiten, die noch nicht in deinem Menü sind. Tippe zum Hinzufügen.", "Pagine non ancora nel tuo menu. Tocca per aggiungerla.", "Halaman yang belum ada di menu. Ketuk untuk menambah.", "Сторінки, яких ще немає в меню. Натисніть, щоб додати.", "जो पेज अभी मेन्यू में नहीं हैं। जोड़ने के लिए टैप करें।"],
@@ -8657,258 +8704,348 @@ function showPrintables(page) {
 }
 
 // =========================================
-// FINDER
-// One search box for everything in the app, plus quick links to find places near you.
+// SEARCH (a chat)
+// Ask about money, prices, what's due or who owes you, or ask for ideas.
+// Anything that isn't a question searches everything in the app.
+// The answers are worked out here from their own numbers: nothing is sent anywhere.
 // =========================================
-let finderText = '';
-let finderFilter = 'all'; // 'all', or one kind of result, like 'customers'
+let chatLog = [];   // this visit's messages: { from: 'me' | 'app', reply }
 
-function showFinder(page) {
+// Everything that can be searched, one kind at a time (only the kinds this business uses)
+function searchApp(q) {
   const w = words();
   const hidden = hiddenSections();
+  q = q.toLowerCase();
+  function has() {
+    for (let i = 0; i < arguments.length; i++) if (String(arguments[i] || '').toLowerCase().includes(q)) return true;
+    return false;
+  }
+  const list = [];
+  if (usesOrders()) list.push({ id: 'orders', color: 'sky', icon: 'receipt',
+    items: orders.filter(function (o) { return has(o.customer, o.item, o.notes, o.contact, detailChips(o).join(' ')); })
+      .sort(function (a, b) { return (isOpen(b) ? 1 : 0) - (isOpen(a) ? 1 : 0) || (b.due || '').localeCompare(a.due || ''); })
+      .map(function (o) { return { main: o.customer + ': ' + o.item, sub: dueText(o) + (o.price ? ' · ' + money(o.price) : ''), go: function () { openOrderForm(o.id); } }; }) });
+  list.push({ id: 'customers', color: 'pink', icon: 'users',
+    items: allCustomers().filter(function (p) { return has(p.name, p.contact, Object.values(personFacts(p.key)).join(' ')); })
+      .map(function (p) { return { main: p.name, sub: p.contact || '', go: function () { customerView = p.key; goTo('customers'); } }; }) });
+  list.push({ id: 'products', color: 'peach', icon: 'box',
+    items: products.filter(function (p) { return has(p.name, p.steps, p.makes); })
+      .map(function (p) { return { main: p.name, sub: p.price ? money(p.price) : 'No price', go: function () { productView = p.id; productScale = 1; goTo('products'); } }; }) });
+  if (!hidden.includes('checklist')) list.push({ id: 'supplies', color: 'butter', icon: 'cart',
+    items: supplies.filter(function (s) { return has(s.name); })
+      .map(function (s) { return { main: s.name, sub: 'You have ' + niceNumber(s.have || 0) + ' ' + s.unit, go: function () { goTo('checklist'); } }; }) });
+  list.push({ id: 'tasks', color: 'mint', icon: 'check',
+    items: tasks.filter(function (t) { return has(t.text); })
+      .map(function (t) { return { main: t.text, sub: t.due ? niceDate(t.due) : 'No date', go: function () { goTo('todo'); } }; }) });
+  list.push({ id: 'events', color: 'lilac', icon: 'calendar',
+    items: events.filter(function (e) { return has(e.title, e.where); })
+      .map(function (e) { return { main: e.title, sub: niceDate(e.date) + (e.where ? ' · ' + e.where : ''), go: function () { editEvent(e); } }; }) });
+  list.push({ id: 'notes', color: 'butter', icon: 'note',
+    items: notes.filter(function (n) { const l = noteLink(n); return has(n.text, l && l.title); })
+      .map(function (n) {
+        return { main: n.text.replace(/\s+/g, ' ').trim().slice(0, 90), sub: 'Sticky note',
+          go: function () { noteSearch = q; goTo('notes'); setTimeout(function () { focusNoteNow(n); }, 50); } };
+      }) });
+  return list;
+}
+
+// Links that search the web for what they typed
+function webLinks(text) {
+  return [
+    { main: 'Google', sub: 'Web results', url: 'https://www.google.com/search?q=' },
+    { main: 'Google Maps', sub: 'Places near you', url: 'https://www.google.com/maps/search/' },
+    { main: 'YouTube', sub: 'How-to videos', url: 'https://www.youtube.com/results?search_query=' },
+    { main: 'Pinterest', sub: 'Ideas and pictures', url: 'https://www.pinterest.com/search/pins/?q=' },
+  ].map(function (site) { return { main: site.main, sub: site.sub, href: site.url + encodeURIComponent(text), own: true }; });
+}
+
+// ---------- Working out the answer ----------
+// The time a question is about, from its words ("this week", "last month"...)
+function chatPeriod(text) {
+  const today = toDate(todayText());
+  const start = new Date(today);
+  const end = new Date(today);
+  if (/\btoday\b/.test(text)) return { id: 'today', from: today, to: today };
+  if (/\b(this|the) week\b|\bweek\b/.test(text)) { start.setDate(today.getDate() - today.getDay()); end.setDate(start.getDate() + 6); return { id: 'week', from: start, to: end }; }
+  if (/\blast month\b/.test(text)) return { id: 'lastMonth', from: new Date(today.getFullYear(), today.getMonth() - 1, 1), to: new Date(today.getFullYear(), today.getMonth(), 0) };
+  if (/\b(this|the) year\b|\byear\b|\bso far\b|\ball time\b|\bever\b/.test(text)) return { id: 'year', from: new Date(today.getFullYear(), 0, 1), to: new Date(today.getFullYear(), 11, 31) };
+  return { id: 'month', from: new Date(today.getFullYear(), today.getMonth(), 1), to: new Date(today.getFullYear(), today.getMonth() + 1, 0) };
+}
+function moneyBetween(from, to) {
+  let moneyIn = 0, moneyOut = 0;
+  allMoney().forEach(function (m) {
+    if (!m.date) return;
+    const d = toDate(m.date);
+    if (d < from || d > to) return;
+    if (m.kind === 'in') moneyIn += Number(m.amount || 0); else moneyOut += Number(m.amount || 0);
+  });
+  return { moneyIn: moneyIn, moneyOut: moneyOut };
+}
+// The price Biz Studio suggests: what it costs, plus their pay for the time, plus the extra they want
+function suggestedPrice(p) {
+  const s = pricingSettings();
+  const trueCost = productCost(p) + Number(p.hours || 0) * s.hourly;
+  return { cost: trueCost, price: trueCost ? Math.ceil(trueCost * (1 + s.extra / 100)) : 0 };
+}
+const GROWTH_IDEAS = [
+  'Ask happy customers to post a picture and tag you.',
+  'Offer a small discount to people who bring a friend.',
+  'Sell at a local market or event this month.',
+  'Make a bundle of two things people often buy together.',
+  'Post one photo of your work every week.',
+  'Follow up with customers you haven\'t seen in a while.',
+];
+
+// Returns { text, rows, go } for a question, or null when it isn't one we know
+function answerQuestion(raw) {
+  const text = raw.toLowerCase().replace(/[’']/g, '\'');
+  const w = words();
+  const today = todayText();
+  const first = function (name) { return String(name || '').split(' ')[0]; };
+  const about = function (re) { return re.test(text); };
+
+  if (about(/^(hi|hello|hey|yo|hola)\b/)) return { text: 'Hi! Ask me about your money, prices or what\'s due, or type anything to search.' };
+  if (about(/\b(thanks|thank you|thx|ty)\b/)) return { text: 'You\'re welcome!' };
+  if (about(/\b(what can you do|help me|how do (i|you) use)\b/)) return { text: 'You can ask me things like these:', rows: CHAT_STARTERS.map(function (q) { return { main: q, ask: q }; }) };
+
+  // Pricing: "what should I charge for cupcakes?", "are my prices ok?"
+  if (about(/\b(charge|price|prices|pricing|cost|costs|worth|sell (it|them) for)\b/) && !about(/\b(spend|spent|spending)\b/)) {
+    const named = products.filter(function (p) { return p.name && text.includes(p.name.toLowerCase()); })
+      .sort(function (a, b) { return b.name.length - a.name.length; });
+    const list = named.length ? named.slice(0, 1) : products;
+    const priced = list.map(function (p) { return { p: p, s: suggestedPrice(p) }; }).filter(function (x) { return x.s.cost; });
+    if (!priced.length) return { text: 'Add what goes into each thing you sell and what you pay for supplies, and I\'ll work out fair prices.', go: 'pricing' };
+    const low = priced.filter(function (x) { return Number(x.p.price || 0) < x.s.price; });
+    return {
+      text: named.length ? 'Here\'s what I\'d charge:' : low.length ? 'Some prices are too low. Tap one to fix it.' : 'Your prices look good!',
+      rows: priced.slice(0, 8).map(function (x) {
+        return {
+          main: x.p.name, own: true, flag: Number(x.p.price || 0) < x.s.cost ? 'pink' : Number(x.p.price || 0) < x.s.price ? 'butter' : 'mint',
+          sub: x.p.price ? 'Costs you ' + money(x.s.cost) + ' · You charge ' + money(x.p.price) + ' · Try ' + money(x.s.price) : 'Costs you ' + money(x.s.cost) + ' · Try ' + money(x.s.price),
+          go: function () { goTo('pricing'); },
+        };
+      }),
+      go: 'pricing',
+    };
+  }
+
+  // Who owes me
+  if (about(/\b(owe|owes|unpaid|not paid|hasn't paid|haven't paid|didn't pay|pay me|waiting to be paid)\b/)) {
+    const unpaid = orders.filter(function (o) { return o.status === 'done' && Number(o.price); });
+    if (!unpaid.length) return { text: 'Nobody owes you anything right now.' };
+    const total = unpaid.reduce(function (n, o) { return n + Number(o.price); }, 0);
+    return {
+      text: (unpaid.length === 1 ? '1 person owes you ' : unpaid.length + ' people owe you ') + money(total) + '.',
+      rows: unpaid.slice(0, 8).map(function (o) { return { main: o.customer, own: true, sub: o.item + ' · ' + money(o.price), flag: 'mint', go: function () { openOrderForm(o.id); } }; }),
+      go: 'bookkeeping',
+    };
+  }
+
+  // Money in, money out, what they kept
+  if (about(/\b(make|made|earn|earned|earning|earnings|income|revenue|sales|sold|money|profit|kept|spend|spent|spending|expenses?|bring in|brought in)\b/) && !about(/\b(best|most|top)\b/)) {
+    const period = chatPeriod(text);
+    const t = moneyBetween(period.from, period.to);
+    const intro = { today: 'Here\'s your money for today:', week: 'Here\'s your money for this week:', month: 'Here\'s your money for this month:', lastMonth: 'Here\'s your money for last month:', year: 'Here\'s your money for this year:' }[period.id];
+    return {
+      text: intro,
+      rows: [
+        { main: 'Money in', sub: money(t.moneyIn), flag: 'mint' },
+        { main: 'Money out', sub: money(t.moneyOut), flag: 'pink' },
+        { main: 'You kept', sub: money(t.moneyIn - t.moneyOut), flag: t.moneyIn - t.moneyOut < 0 ? 'pink' : 'sky' },
+      ],
+      go: 'bookkeeping',
+    };
+  }
+
+  // Best sellers and top customers
+  if (about(/\b(best|most|top|popular|favorite)\b/)) {
+    const byCustomer = about(/\b(customer|customers|client|clients|people|who)\b/);
+    const counts = {};
+    orders.forEach(function (o) {
+      const key = byCustomer ? o.customer : o.item;
+      if (!key) return;
+      counts[key] = counts[key] || { n: 0, total: 0 };
+      counts[key].n += 1;
+      counts[key].total += Number(o.price || 0);
+    });
+    const top = Object.keys(counts).sort(function (a, b) { return counts[b].n - counts[a].n || counts[b].total - counts[a].total; }).slice(0, 5);
+    if (!top.length) return { text: 'Not enough orders yet to tell.' };
+    return {
+      text: byCustomer ? 'Your top customers:' : 'Your best sellers:',
+      rows: top.map(function (k) { return { main: k, own: true, sub: counts[k].n + (counts[k].n === 1 ? ' order' : ' orders') + ' · ' + money(counts[k].total), flag: 'butter' }; }),
+      go: byCustomer ? 'customers' : 'orders',
+    };
+  }
+
+  // What's due / late
+  if (about(/\b(due|late|coming up|upcoming|deadline|deadlines|next|today|this week|schedule)\b/) && usesOrders()) {
+    const open = orders.filter(function (o) { return isOpen(o) && o.due && daysUntil(o.due) <= 7; })
+      .sort(function (a, b) { return a.due.localeCompare(b.due); });
+    if (!open.length) return { text: 'Nothing is due this week.' };
+    return {
+      text: 'Here\'s what\'s coming up:',
+      rows: open.slice(0, 8).map(function (o) {
+        return { main: first(o.customer) + ': ' + o.item, own: true, sub: o.due < today ? 'Late' : dueText(o), flag: o.due < today ? 'pink' : o.due === today ? 'butter' : 'sky', go: function () { openOrderForm(o.id); } };
+      }),
+      go: 'calendar',
+    };
+  }
+
+  // Shopping
+  if (about(/\b(buy|shopping|shop for|run(ning)? (out|low)|need to get|supplies|ingredients|materials)\b/) && !hiddenSections().includes('checklist')) {
+    const toBuy = whatToBuy();
+    if (!toBuy.length) return { text: 'You have everything you need.' };
+    return {
+      text: 'Here\'s what to buy:',
+      rows: toBuy.slice(0, 8).map(function (b) { return { main: b.supply.name, own: true, sub: 'You have ' + niceNumber(b.supply.have || 0) + ' ' + b.supply.unit, flag: 'peach', go: function () { goTo('checklist'); } }; }),
+      go: 'checklist',
+    };
+  }
+
+  // Ideas and suggestions
+  if (about(/\b(suggest|suggestion|suggestions|idea|ideas|tip|tips|advice|grow|improve|better|should i|what now|bored)\b/)) {
+    const tips = helperTips('finder').filter(function (t) { return t.go; }).slice(0, 3);
+    const start = new Date().getDate() % GROWTH_IDEAS.length;
+    const ideas = [GROWTH_IDEAS[start], GROWTH_IDEAS[(start + 1) % GROWTH_IDEAS.length]];
+    return {
+      text: 'Here are a few ideas:',
+      rows: tips.map(function (t) { return { main: t.text, flag: t.urgent ? 'pink' : 'lilac', go: function () { goTo(t.go); } }; })
+        .concat(ideas.map(function (i) { return { main: i, flag: 'mint' }; })),
+    };
+  }
+  return null;
+}
+
+// Anything else: search the app
+function searchReply(q) {
+  const found = [];
+  searchApp(q).forEach(function (g) { g.items.forEach(function (item) { found.push(Object.assign({ icon: g.icon, flag: g.color, own: true }, item)); }); });
+  if (!found.length) return { text: 'I couldn\'t find anything in your app for that. Try the web:', rows: webLinks(q) };
+  return { text: found.length === 1 ? 'Here\'s what I found:' : 'I found ' + found.length + ' things:', rows: found.slice(0, 8) };
+}
+
+const CHAT_STARTERS = [
+  'How much did I make this month?',
+  'What should I charge?',
+  'Who hasn\'t paid me?',
+  'What\'s due this week?',
+  'What are my best sellers?',
+  'Give me a suggestion',
+];
+
+// ---------- The page ----------
+function showFinder(page) {
+  const w = words();
   page.innerHTML = `
-    <header class="page-head"><h1>Search</h1><p>Search everything in your app, or find places near you</p></header>
-    <section class="search-hero">
-      <div class="finder-box">
-        ${icon('search')}
-        <input class="task-input" id="finder-input" type="search" autocomplete="off" aria-label="Search">
-      </div>
-      <div class="search-filters" role="tablist" aria-label="Search"></div>
+    <header class="page-head"><h1>Search</h1><p>Ask a question or search everything in your app</p></header>
+    <section class="chat" aria-label="Chat">
+      <div class="chat-log" id="chat-log" aria-live="polite"></div>
+      <div class="chat-starters" id="chat-starters"></div>
+      <form class="chat-form" id="chat-form" autocomplete="off">
+        <input class="input chat-input" id="chat-input" type="text" enterkeyhint="send" placeholder="Ask a question or search" aria-label="Ask a question or search">
+        <button class="btn chat-send" type="submit" aria-label="Send">${icon('send')}</button>
+      </form>
     </section>
-    <div id="finder-results"></div>
     <section class="near-box">
       <h2>Find near you</h2>
       <div class="near-grid" id="near-grid"></div>
     </section>
   `;
-  const input = page.querySelector('#finder-input');
-  input.placeholder = 'What are you looking for?'; // the same for every business
-  input.value = finderText;
+  const log = page.querySelector('#chat-log');
+  const input = page.querySelector('#chat-input');
 
-  // The same for every kind of business, unless they made their own list in Settings
-  const near = nearList(w);
-  near.forEach(function (n) {
+  // Find near you (the same as before)
+  nearList(w).forEach(function (n, i) {
     const a = document.createElement('a');
     a.className = 'near-card ' + n.color;
     a.href = 'https://www.google.com/maps/search/' + encodeURIComponent(n.q);
     a.target = '_blank';
     a.rel = 'noopener';
+    a.style.setProperty('--i', i);
     a.innerHTML = '<span class="near-icon">' + icon('search') + '</span><b></b><span>Opens Google Maps</span>';
-    a.style.setProperty('--i', page.querySelectorAll('.near-card').length); // for the one-after-another animation
     a.querySelector('b').textContent = n.label;
     page.querySelector('#near-grid').appendChild(a);
   });
 
-  // Everything that can be searched, one kind at a time (only the kinds this business uses)
-  function kinds(q) {
-    function has() {
-      for (let i = 0; i < arguments.length; i++) if (String(arguments[i] || '').toLowerCase().includes(q)) return true;
-      return false;
+  function bubble(m) {
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + (m.from === 'me' ? 'me' : 'bot');
+    if (m.from === 'me') {
+      // What they typed stays as is; a tapped suggestion is translated like the button was
+      div.innerHTML = CHAT_STARTERS.includes(m.text) ? '<p></p>' : '<p data-own-words></p>';
+      div.querySelector('p').textContent = m.text;
+      return div;
     }
-    const list = [];
-    if (usesOrders()) list.push({ id: 'orders', title: w.orders, color: 'sky', icon: 'receipt',
-      items: orders.filter(function (o) { return has(o.customer, o.item, o.notes, o.contact, detailChips(o).join(' ')); })
-        .sort(function (a, b) { return (isOpen(b) ? 1 : 0) - (isOpen(a) ? 1 : 0) || (b.due || '').localeCompare(a.due || ''); })
-        .map(function (o) {
-          const st = findStatus(o.status);
-          const late = urgency(o) === 'late';
-          return { main: o.customer + ': ' + o.item, sub: dueText(o) + (o.price ? ' · ' + money(o.price) : ''),
-            badge: late ? 'Late' : st.label, badgeColor: late ? 'pink' : st.color, go: function () { openOrderForm(o.id); } };
-        }) });
-    list.push({ id: 'customers', title: w.customers, color: 'pink', icon: 'users',
-      items: allCustomers().filter(function (p) { return has(p.name, p.contact, Object.values(personFacts(p.key)).join(' ')); })
-        .map(function (p) {
-          return { main: p.name, sub: p.contact || (usesOrders() ? p.orders.length + ' ' + (p.orders.length === 1 ? oneOrder() : w.orders.toLowerCase()) : ''),
-            initials: initialsOf(p.name), go: function () { customerView = p.key; goTo('customers'); } };
-        }) });
-    list.push({ id: 'products', title: w.products, color: 'peach', icon: 'box',
-      items: products.filter(function (p) { return has(p.name, p.steps, p.makes); })
-        .map(function (p) { return { main: p.name, sub: p.price ? money(p.price) : 'No price', go: function () { productView = p.id; productScale = 1; goTo('products'); } }; }) });
-    if (!hidden.includes('checklist')) list.push({ id: 'supplies', title: w.supplies, color: 'butter', icon: 'cart',
-      items: supplies.filter(function (s) { return has(s.name); })
-        .map(function (s) { return { main: s.name, sub: 'You have ' + niceNumber(s.have || 0) + ' ' + s.unit, go: function () { goTo('checklist'); } }; }) });
-    list.push({ id: 'tasks', title: 'Tasks', color: 'mint', icon: 'check',
-      items: tasks.filter(function (t) { return has(t.text); })
-        .map(function (t) { return { main: t.text, sub: t.due ? niceDate(t.due) : 'No date', badge: t.done ? 'Done' : '', badgeColor: 'mint', go: function () { goTo('todo'); } }; }) });
-    list.push({ id: 'events', title: 'Events', color: 'lilac', icon: 'calendar',
-      items: events.filter(function (e) { return has(e.title, e.where); })
-        .map(function (e) { return { main: e.title, sub: niceDate(e.date) + (e.where ? ' · ' + e.where : ''), go: function () { editEvent(e); } }; }) });
-    list.push({ id: 'notes', title: 'Sticky notes', color: 'butter', icon: 'note',
-      items: notes.filter(function (n) { const l = noteLink(n); return has(n.text, l && l.title); })
-        .map(function (n) {
-          const l = noteLink(n);
-          return { main: n.text.replace(/\s+/g, ' ').trim().slice(0, 90), sub: l ? l.title : n.date ? niceDate(n.date) : 'Sticky note', swatch: noteColor(n.color),
-            go: function () { noteSearch = input.value.trim(); goTo('notes'); setTimeout(function () { focusNoteNow(n); }, 50); } };
-        }) });
-    return list;
-  }
-
-  // Shows the matching part of a name in a highlight
-  function highlight(el, text, q) {
-    el.textContent = '';
-    const at = q ? text.toLowerCase().indexOf(q) : -1;
-    if (at < 0) { el.textContent = text; return; }
-    el.append(text.slice(0, at));
-    const mark = document.createElement('mark');
-    mark.textContent = text.slice(at, at + q.length);
-    el.append(mark, text.slice(at + q.length));
-  }
-
-  const results = page.querySelector('#finder-results');
-  const filters = page.querySelector('.search-filters');
-  const finderBox = page.querySelector('.finder-box');
-  let lastFound = null; // what was showing, so results only animate in when they change
-  let typingTimer = null;
-
-  // The chips under the search bar: All, then each kind, with how many match
-  function drawFilters(groups, q) {
-    filters.innerHTML = '';
-    const all = [{ id: 'all', title: 'All', count: groups.reduce(function (n, g) { return n + g.items.length; }, 0) }]
-      .concat(groups.map(function (g) { return { id: g.id, title: g.title, count: g.items.length, icon: g.icon, color: g.color }; }));
-    all.forEach(function (f) {
-      if (q && f.id !== 'all' && !f.count && finderFilter !== f.id) return; // hide kinds with nothing found
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'search-chip' + (f.color ? ' ' + f.color : '');
-      chip.setAttribute('role', 'tab');
-      chip.setAttribute('aria-selected', finderFilter === f.id ? 'true' : 'false');
-      chip.innerHTML = (f.icon ? icon(f.icon) : '') + '<span></span>' + (q ? '<b></b>' : '');
-      chip.querySelector('span').textContent = f.title;
-      if (q) chip.querySelector('b').textContent = f.count;
-      chip.addEventListener('click', function () { finderFilter = f.id; lastFound = null; search(); input.focus(); });
-      filters.appendChild(chip);
-    });
-  }
-
-  // Before you type: a few things you could search for
-  function drawIdeas() {
-    const ideas = [];
-    allCustomers().slice(0, 2).forEach(function (p) { ideas.push(p.name); });
-    products.slice(0, 2).forEach(function (p) { ideas.push(p.name); });
-    if (!hidden.includes('checklist') && supplies[0]) ideas.push(supplies[0].name);
-    if (!ideas.length) return;
-    const box = document.createElement('div');
-    box.className = 'search-ideas';
-    box.innerHTML = '<span>Try searching for</span>';
-    ideas.forEach(function (text) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'search-idea';
-      b.dataset.ownWords = '';
-      b.textContent = text;
-      b.addEventListener('click', function () { input.value = text; search(); input.focus(); });
-      box.appendChild(b);
-    });
-    results.appendChild(box);
-  }
-
-  // Searching outside the app: the same words on Google, Maps, YouTube and Pinterest (each opens in a new tab)
-  function webBox(text) {
-    const box = document.createElement('section');
-    box.className = 'web-box';
-    box.innerHTML = '<h2><span class="group-icon">' + icon('globe') + '</span><span>Search the web</span></h2><div class="web-grid"></div>';
-    [
-      { name: 'Google', sub: 'Web results', url: 'https://www.google.com/search?q=', color: 'sky' },
-      { name: 'Google Maps', sub: 'Places near you', url: 'https://www.google.com/maps/search/', color: 'mint' },
-      { name: 'YouTube', sub: 'How-to videos', url: 'https://www.youtube.com/results?search_query=', color: 'pink' },
-      { name: 'Pinterest', sub: 'Ideas and pictures', url: 'https://www.pinterest.com/search/pins/?q=', color: 'peach' },
-    ].forEach(function (site, i) {
-      const a = document.createElement('a');
-      a.className = 'web-card ' + site.color;
-      a.href = site.url + encodeURIComponent(text);
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.style.setProperty('--i', i);
-      a.innerHTML = '<span class="web-icon">' + icon('search') + '</span><span class="web-text"><b></b><span></span></span><span class="web-go">' + icon('popout') + '</span>';
-      a.querySelector('b').textContent = site.name;
-      a.querySelector('b').dataset.ownWords = '';
-      a.querySelector('.web-text span').textContent = site.sub;
-      box.querySelector('.web-grid').appendChild(a);
-    });
-    return box;
-  }
-
-  function search() {
-    finderText = input.value;
-    // The search glass wiggles while you type
-    finderBox.classList.add('typing');
-    clearTimeout(typingTimer);
-    typingTimer = setTimeout(function () { finderBox.classList.remove('typing'); }, 500);
-    results.innerHTML = '';
-    const q = input.value.trim().toLowerCase();
-    const groups = kinds(q);
-    if (!groups.some(function (g) { return g.id === finderFilter; })) finderFilter = 'all';
-    drawFilters(q ? groups : groups, q);
-    if (!q) { lastFound = null; drawIdeas(); return; }
-
-    const found = groups.filter(function (g) { return g.items.length && (finderFilter === 'all' || g.id === finderFilter); });
-    const now = finderFilter + ':' + found.map(function (g) { return g.title + g.items.length; }).join('|');
-    results.classList.toggle('still', now === lastFound);
-    lastFound = now;
-    if (!found.length) {
-      results.innerHTML = '<p class="list-empty finder-none"></p>';
-      results.firstChild.textContent = 'Nothing matches "' + input.value.trim() + '".';
-      results.appendChild(webBox(input.value.trim()));
-      return;
-    }
-    found.forEach(function (g) {
-      const section = document.createElement('section');
-      section.className = 'finder-group ' + g.color;
-      section.style.setProperty('--g', results.children.length);
-      section.innerHTML = '<h2><span class="group-icon">' + icon(g.icon) + '</span><span></span><b class="group-count"></b></h2><div class="finder-list"></div>';
-      section.querySelector('h2 span:nth-child(2)').textContent = g.title;
-      section.querySelector('.group-count').textContent = g.items.length;
-      const limit = finderFilter === 'all' ? 5 : 50;
-      g.items.slice(0, limit).forEach(function (item, i) {
-        const b = document.createElement('button');
-        b.className = 'finder-item';
-        b.style.setProperty('--i', i);
-        b.innerHTML = '<span class="fi-face"></span><span class="fi-text"><b data-own-words></b><span></span></span><span class="fi-badge" hidden></span>' + '<span class="fi-go">' + icon('chevron') + '</span>';
-        const face = b.querySelector('.fi-face');
-        if (item.initials) face.textContent = item.initials;
-        else if (item.swatch) { face.classList.add('swatch'); face.style.background = item.swatch; }
-        else face.innerHTML = icon(g.icon);
-        highlight(b.querySelector('.fi-text b'), item.main, q);
-        b.querySelector('.fi-text span').textContent = item.sub;
-        if (item.badge) {
-          const badge = b.querySelector('.fi-badge');
-          badge.hidden = false;
-          badge.className = 'fi-badge ' + (item.badgeColor || '');
-          badge.textContent = item.badge;
-        }
-        b.addEventListener('click', item.go);
-        section.querySelector('.finder-list').appendChild(b);
+    const r = m.reply;
+    div.innerHTML = '<span class="chat-avatar" aria-hidden="true">' + icon('sparkle') + '</span><div class="chat-body"><p></p></div>';
+    div.querySelector('p').textContent = r.text;
+    const body = div.querySelector('.chat-body');
+    if (r.rows && r.rows.length) {
+      const list = document.createElement('div');
+      list.className = 'chat-rows';
+      r.rows.forEach(function (row) {
+        const el = document.createElement(row.href ? 'a' : (row.go || row.ask) ? 'button' : 'div');
+        el.className = 'chat-row ' + (row.flag || '') + ((row.href || row.go || row.ask) ? ' tappable' : '');
+        if (row.href) { el.href = row.href; el.target = '_blank'; el.rel = 'noopener'; }
+        if (el.tagName === 'BUTTON') el.type = 'button';
+        el.innerHTML = '<span class="chat-dot" aria-hidden="true"></span><span class="chat-row-text"><b></b><span></span></span>' + ((row.href || row.go || row.ask) ? '<span class="chat-go">' + icon(row.href ? 'popout' : 'chevron') + '</span>' : '');
+        el.querySelector('b').textContent = row.main;
+        if (row.own) el.querySelector('b').dataset.ownWords = '';
+        el.querySelector('.chat-row-text span').textContent = row.sub || '';
+        if (!row.sub) el.querySelector('.chat-row-text span').remove();
+        if (row.go) el.addEventListener('click', row.go);
+        if (row.ask) el.addEventListener('click', function () { ask(row.ask); });
+        list.appendChild(el);
       });
-      // More than fit: a button to see them all
-      if (g.items.length > limit) {
-        const more = document.createElement('button');
-        more.type = 'button';
-        more.className = 'link-btn finder-more';
-        more.textContent = 'Show all (' + g.items.length + ')';
-        more.addEventListener('click', function () { finderFilter = g.id; lastFound = null; search(); });
-        section.appendChild(more);
-      }
-      results.appendChild(section);
-    });
-    results.appendChild(webBox(input.value.trim()));
+      body.appendChild(list);
+    }
+    if (r.go && findSection(r.go) && !hiddenSections().includes(r.go)) {
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'link-btn chat-open';
+      open.textContent = 'Open ' + say(findSection(r.go).label).toLowerCase();
+      open.addEventListener('click', function () { goTo(r.go); });
+      body.appendChild(open);
+    }
+    return div;
   }
-  input.addEventListener('input', search);
-  // Enter opens the first result, and the down arrow moves into the list
-  input.addEventListener('keydown', function (e) {
-    // (or, when nothing in the app matches, the Google search)
-    const first = results.querySelector('.finder-item') || results.querySelector('.web-card');
-    if (e.key === 'Enter' && first) { e.preventDefault(); first.click(); }
-    else if (e.key === 'ArrowDown' && first) { e.preventDefault(); first.focus(); }
+  function draw() {
+    log.innerHTML = '';
+    if (!chatLog.length) chatLog.push({ from: 'app', reply: { text: 'Hi! Ask me about your money, prices or what\'s due, or type anything to search.' } });
+    chatLog.forEach(function (m) { log.appendChild(bubble(m)); });
+  }
+  function ask(question) {
+    const q = String(question || '').trim();
+    if (!q) return;
+    chatLog.push({ from: 'me', text: q });
+    chatLog.push({ from: 'app', reply: answerQuestion(q) || searchReply(q) });
+    if (chatLog.length > 40) chatLog = chatLog.slice(-40);
+    draw();
+    // Show the answer: inside the chat box on big screens, on the page on phones
+    const last = log.lastElementChild;
+    if (last) last.scrollIntoView({ block: PHONE_SCREEN.matches ? 'start' : 'nearest', behavior: 'smooth' });
+  }
+
+  // Questions to tap
+  const starters = page.querySelector('#chat-starters');
+  CHAT_STARTERS.forEach(function (q) {
+    if (/charge/.test(q) && !products.length) return;
+    if (/due/.test(q) && !usesOrders()) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chat-starter';
+    b.textContent = q;
+    b.addEventListener('click', function () { ask(q); if (!PHONE_SCREEN.matches) input.focus(); });
+    starters.appendChild(b);
   });
-  results.addEventListener('keydown', function (e) {
-    const items = Array.from(results.querySelectorAll('.finder-item'));
-    const at = items.indexOf(document.activeElement);
-    if (at < 0) return;
-    if (e.key === 'ArrowDown' && items[at + 1]) { e.preventDefault(); items[at + 1].focus(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); (items[at - 1] || input).focus(); }
+
+  page.querySelector('#chat-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    ask(input.value);
+    input.value = '';
+    input.focus();
   });
-  search();
-  input.focus();
+  draw();
 }
 
 // Events in the next week, for My Day
