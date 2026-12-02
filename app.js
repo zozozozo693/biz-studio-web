@@ -949,6 +949,21 @@ const EXTRA_TEXT = {
   "Link title": ["Título del enlace", "Titre du lien", "链接标题", "Tiêu đề liên kết", "링크 제목", "Pamagat ng link", "Название ссылки", "リンクのタイトル", "Título do link", "Linktitel", "Titolo del link", "Judul tautan", "Назва посилання", "लिंक का शीर्षक"],
   "URL": ["URL", "URL", "网址", "URL", "URL", "URL", "URL", "URL", "URL", "URL", "URL", "URL", "URL", "URL"],
   "Please enter a valid URL.": ["Ingresa una URL válida.", "Veuillez saisir une URL valide.", "请输入有效的网址。", "Vui lòng nhập URL hợp lệ.", "올바른 URL을 입력하세요.", "Maglagay ng wastong URL.", "Введите правильный URL.", "有効なURLを入力してください。", "Digite uma URL válida.", "Bitte gib eine gültige URL ein.", "Inserisci un URL valido.", "Masukkan URL yang valid.", "Введіть правильну URL-адресу.", "कृपया सही URL डालें।"],
+  "Full name": ["Nombre completo", "Nom complet", "全名", "Họ và tên", "이름", "Buong pangalan", "Полное имя", "氏名", "Nome completo", "Vollständiger Name", "Nome e cognome", "Nama lengkap", "Повне ім'я", "पूरा नाम"],
+  "Phone or email": ["Teléfono o correo", "Téléphone ou e-mail", "电话或邮箱", "Điện thoại hoặc email", "전화번호 또는 이메일", "Telepono o email", "Телефон или e-mail", "電話番号またはメール", "Telefone ou e-mail", "Telefon oder E-Mail", "Telefono o email", "Telepon atau email", "Телефон або e-mail", "फ़ोन या ईमेल"],
+  "Add a title": ["Agrega un título", "Ajouter un titre", "添加标题", "Thêm tiêu đề", "제목 추가", "Magdagdag ng pamagat", "Добавьте название", "タイトルを追加", "Adicione um título", "Titel hinzufügen", "Aggiungi un titolo", "Tambahkan judul", "Додайте назву", "शीर्षक जोड़ें"],
+  "e.g. Vendors": ["p. ej., Proveedores", "ex. : Fournisseurs", "例如：供应商", "VD: Nhà cung cấp", "예: 거래처", "hal. Mga supplier", "напр., Поставщики", "例：仕入れ先", "ex.: Fornecedores", "z. B. Lieferanten", "es. Fornitori", "mis. Pemasok", "напр., Постачальники", "जैसे: वेंडर"],
+  "e.g. Dog grooming": ["p. ej., Peluquería canina", "ex. : Toilettage pour chiens", "例如：宠物美容", "VD: Cắt tỉa lông chó", "예: 강아지 미용", "hal. Dog grooming", "напр., Груминг собак", "例：犬のトリミング", "ex.: Banho e tosa", "z. B. Hundepflege", "es. Toelettatura cani", "mis. Grooming anjing", "напр., Грумінг собак", "जैसे: डॉग ग्रूमिंग"],
+  "e.g. Sell at a farmers market": ["p. ej., Vender en un mercado", "ex. : Vendre au marché", "例如：在农夫市集摆摊", "VD: Bán ở chợ phiên", "예: 파머스 마켓에서 팔기", "hal. Magbenta sa farmers market", "напр., Продавать на ярмарке", "例：マルシェで売る", "ex.: Vender numa feira", "z. B. Auf dem Bauernmarkt verkaufen", "es. Vendere al mercato", "mis. Berjualan di pasar petani", "напр., Продавати на ярмарку", "जैसे: किसान बाज़ार में बेचना"],
+  "e.g. Favorite color": ["p. ej., Color favorito", "ex. : Couleur préférée", "例如：最喜欢的颜色", "VD: Màu yêu thích", "예: 좋아하는 색", "hal. Paboritong kulay", "напр., Любимый цвет", "例：好きな色", "ex.: Cor favorita", "z. B. Lieblingsfarbe", "es. Colore preferito", "mis. Warna favorit", "напр., Улюблений колір", "जैसे: पसंदीदा रंग"],
+  "e.g. Red, Blue, Green": ["p. ej., Rojo, Azul, Verde", "ex. : Rouge, Bleu, Vert", "例如：红、蓝、绿", "VD: Đỏ, Xanh dương, Xanh lá", "예: 빨강, 파랑, 초록", "hal. Pula, Asul, Berde", "напр., Красный, Синий, Зелёный", "例：赤、青、緑", "ex.: Vermelho, Azul, Verde", "z. B. Rot, Blau, Grün", "es. Rosso, Blu, Verde", "mis. Merah, Biru, Hijau", "напр., Червоний, Синій, Зелений", "जैसे: लाल, नीला, हरा"],
+  "e.g. Farmers market": ["p. ej., Mercado de agricultores", "ex. : Marché fermier", "例如：农夫市集", "VD: Chợ phiên", "예: 파머스 마켓", "hal. Farmers market", "напр., Фермерский рынок", "例：マルシェ", "ex.: Feira", "z. B. Bauernmarkt", "es. Mercato contadino", "mis. Pasar petani", "напр., Фермерський ринок", "जैसे: किसान बाज़ार"],
+  "e.g. {n} cupcakes": ["p. ej., {n} cupcakes", "ex. : {n} cupcakes", "例如：{n} 个纸杯蛋糕", "VD: {n} bánh cupcake", "예: 컵케이크 {n}개", "hal. {n} cupcake", "напр., {n} капкейков", "例：カップケーキ{n}個", "ex.: {n} cupcakes", "z. B. {n} Cupcakes", "es. {n} cupcake", "mis. {n} cupcake", "напр., {n} капкейків", "जैसे: {n} कपकेक"],
+  "e.g. Order {n} days ahead": ["p. ej., Pide con {n} días de anticipación", "ex. : Commandez {n} jours à l'avance", "例如：请提前 {n} 天订购", "VD: Đặt trước {n} ngày", "예: {n}일 전에 주문하세요", "hal. Umorder {n} araw bago", "напр., Заказывайте за {n} дня", "例：{n}日前までにご注文ください", "ex.: Peça com {n} dias de antecedência", "z. B. {n} Tage vorher bestellen", "es. Ordina con {n} giorni di anticipo", "mis. Pesan {n} hari sebelumnya", "напр., Замовляйте за {n} дні", "जैसे: {n} दिन पहले ऑर्डर करें"],
+  "e.g. Farmers markets": ["p. ej., Mercados de agricultores", "ex. : Marchés fermiers", "例如：农夫市集", "VD: Chợ phiên", "예: 파머스 마켓", "hal. Mga farmers market", "напр., Фермерские рынки", "例：マルシェ", "ex.: Feiras", "z. B. Bauernmärkte", "es. Mercati contadini", "mis. Pasar petani", "напр., Фермерські ринки", "जैसे: किसान बाज़ार"],
+  "e.g. Skeins": ["p. ej., Madejas", "ex. : Écheveaux", "例如：绞", "VD: Cuộn len", "예: 타래", "hal. Skein", "напр., Мотки", "例：かせ", "ex.: Meadas", "z. B. Stränge", "es. Matasse", "mis. Gulungan", "напр., Мотки", "जैसे: लच्छी"],
+  "e.g. {m} for a new mixer": ["p. ej., {m} para una batidora nueva", "ex. : {m} pour un nouveau batteur", "例如：为新搅拌机存{m}", "VD: {m} để mua máy trộn mới", "예: 새 믹서를 위한 {m}", "hal. {m} para sa bagong mixer", "напр., {m} на новый миксер", "例：新しいミキサーのために{m}", "ex.: {m} para uma batedeira nova", "z. B. {m} für einen neuen Mixer", "es. {m} per una planetaria nuova", "mis. {m} untuk mixer baru", "напр., {m} на новий міксер", "जैसे: नए मिक्सर के लिए {m}"],
+  "e.g. {n} cakes sold": ["p. ej., {n} pasteles vendidos", "ex. : {n} gâteaux vendus", "例如：卖出 {n} 个蛋糕", "VD: Bán được {n} bánh", "예: 케이크 {n}개 판매", "hal. {n} cake na nabenta", "напр., {n} проданных тортов", "例：ケーキ{n}個販売", "ex.: {n} bolos vendidos", "z. B. {n} verkaufte Kuchen", "es. {n} torte vendute", "mis. {n} kue terjual", "напр., {n} проданих тортів", "जैसे: {n} केक बिके"],
   "Add a section": ["Agregar una sección", "Ajouter une section", "添加栏目", "Thêm mục", "섹션 추가", "Magdagdag ng section", "Добавить раздел", "セクションを追加", "Adicionar seção", "Bereich hinzufügen", "Aggiungi una sezione", "Tambah bagian", "Додати розділ", "सेक्शन जोड़ें"],
   "From Biz Studio": ["De Biz Studio", "De Biz Studio", "来自 Biz Studio", "Từ Biz Studio", "Biz Studio에서", "Mula sa Biz Studio", "Из Biz Studio", "Biz Studio から", "Do Biz Studio", "Aus Biz Studio", "Da Biz Studio", "Dari Biz Studio", "З Biz Studio", "Biz Studio से"],
   "Pages that aren't in your menu yet. Tap one to add it.": ["Páginas que aún no están en tu menú. Toca una para agregarla.", "Les pages qui ne sont pas encore dans votre menu. Touchez-en une pour l'ajouter.", "还不在菜单里的页面。点一下就能添加。", "Các trang chưa có trong menu. Chạm vào để thêm.", "아직 메뉴에 없는 페이지예요. 눌러서 추가하세요.", "Mga page na wala pa sa menu mo. I-tap para idagdag.", "Страницы, которых ещё нет в меню. Нажмите, чтобы добавить.", "まだメニューにないページです。タップして追加。", "Páginas que ainda não estão no seu menu. Toque para adicionar.", "Seiten, die noch nicht in deinem Menü sind. Tippe zum Hinzufügen.", "Pagine non ancora nel tuo menu. Tocca per aggiungerla.", "Halaman yang belum ada di menu. Ketuk untuk menambah.", "Сторінки, яких ще немає в меню. Натисніть, щоб додати.", "जो पेज अभी मेन्यू में नहीं हैं। जोड़ने के लिए टैप करें।"],
@@ -1746,7 +1761,7 @@ function showTypePage() {
 
     <div class="other-box" id="other-box" hidden>
       <label class="label" for="other-type">What kind of business?</label>
-      <input id="other-type" class="input" autocomplete="off" placeholder="Bike repair, dog grooming, lemonade stand...">
+      <input id="other-type" class="input" autocomplete="off" placeholder="e.g. Dog grooming">
 
       <p class="other-note" id="other-note"></p>
       <div class="word-grid" id="word-grid"></div>
@@ -2242,7 +2257,7 @@ function showGoalsPage() {
     <div class="goal-grid" id="goal-grid" role="group" aria-label="Goals"></div>
 
     <label class="label" for="custom-goal">Something else? (optional)</label>
-    <input id="custom-goal" class="input" autocomplete="off" placeholder="I want to sell at the farmers market this summer">
+    <input id="custom-goal" class="input" autocomplete="off" placeholder="e.g. Sell at a farmers market">
 
     <div class="form-actions">
       <button id="back-btn" class="btn secondary">Back</button>
@@ -3669,14 +3684,14 @@ function detailBuilder(done, cancel) {
   box.className = 'detail-builder';
   box.innerHTML = `
     <label class="label" for="db-name">What do you want to ask?</label>
-    <input id="db-name" class="input" autocomplete="off" placeholder="Favorite color">
+    <input id="db-name" class="input" autocomplete="off" placeholder="e.g. Favorite color">
 
     <p class="label">How will you answer?</p>
     <div class="kind-buttons" id="db-kinds" role="radiogroup" aria-label="How will you answer?"></div>
 
     <div id="db-choices-box" hidden>
       <label class="label" for="db-choices">What are the choices? Put a comma between each one.</label>
-      <input id="db-choices" class="input" autocomplete="off" placeholder="Red, Blue, Green">
+      <input id="db-choices" class="input" autocomplete="off" placeholder="e.g. Red, Blue, Green">
     </div>
 
     <p class="error" id="db-error" role="alert"></p>
@@ -4149,11 +4164,11 @@ function showOrderForm(page) {
       <div class="form-grid">
         <div>
           <label class="label" for="o-customer"></label>
-          <input id="o-customer" class="input" autocomplete="off" placeholder="Mia Rodriguez">
+          <input id="o-customer" class="input" autocomplete="off" placeholder="Full name">
         </div>
         <div>
           <label class="label" for="o-contact">Phone or email (optional)</label>
-          <input id="o-contact" class="input" autocomplete="off" placeholder="555-123-4567 or an email">
+          <input id="o-contact" class="input" autocomplete="off" placeholder="Phone or email">
         </div>
 
         <div class="span-2">
@@ -4183,7 +4198,7 @@ function showOrderForm(page) {
 
         <div class="span-2">
           <label class="label" for="o-notes">Notes (optional)</label>
-          <textarea id="o-notes" class="input" rows="3" placeholder="Anything else to remember"></textarea>
+          <textarea id="o-notes" class="input" rows="3" placeholder="Add a note"></textarea>
         </div>
       </div>
 
@@ -5131,11 +5146,11 @@ function showAddPerson(page) {
       <div class="add-person-fields">
         <div>
           <label class="label" for="new-name">Name</label>
-          <input class="input" id="new-name" autocomplete="off" placeholder="Mia Rodriguez">
+          <input class="input" id="new-name" autocomplete="off" placeholder="Full name">
         </div>
         <div>
           <label class="label" for="new-contact">Phone or email (optional)</label>
-          <input class="input" id="new-contact" autocomplete="off" placeholder="555-123-4567 or an email">
+          <input class="input" id="new-contact" autocomplete="off" placeholder="Phone or email">
         </div>
       </div>
       <p class="error" id="new-error" role="alert"></p>
@@ -5422,7 +5437,7 @@ function showPersonEdit(page, p) {
         </div>
         <div>
           <label class="label" for="edit-contact">Phone or email</label>
-          <input class="input" id="edit-contact" autocomplete="off" placeholder="555-123-4567 or an email">
+          <input class="input" id="edit-contact" autocomplete="off" placeholder="Phone or email">
         </div>
       </div>
       <p class="error" id="edit-error" role="alert"></p>
@@ -6444,7 +6459,7 @@ function openAddChooser(day) {
           </div>
           <div>
             <label class="label" for="add-where">Where <span class="label-hint">(optional)</span></label>
-            <input class="input" id="add-where" autocomplete="off" placeholder="Main Street park">
+            <input class="input" id="add-where" autocomplete="off" placeholder="Location">
           </div>
         </div>
       </div>
@@ -6474,7 +6489,7 @@ function openAddChooser(day) {
     });
     box.querySelector('.for-event').hidden = kind !== 'event';
     box.querySelector('.for-todo').hidden = kind !== 'todo';
-    title.placeholder = kind === 'event' ? 'Add a title, like Farmers market' : 'What do you need to do?';
+    title.placeholder = kind === 'event' ? 'Add a title' : 'Add a task';
   }
   box.querySelectorAll('[data-kind]').forEach(function (b) {
     b.addEventListener('click', function () { kind = b.dataset.kind; drawKind(); title.focus(); });
@@ -6539,13 +6554,13 @@ function editEvent(event, day) {
     saveLabel: isNew ? 'Add event' : 'Save changes',
     html: `
       <label class="label" for="ev-title">What's happening?</label>
-      <input class="input" id="ev-title" autocomplete="off" placeholder="Farmers market">
+      <input class="input" id="ev-title" autocomplete="off" placeholder="e.g. Farmers market">
       <label class="label" for="ev-date">What day?</label>
       <input class="input" id="ev-date" type="date">
       <label class="label" for="ev-time">What time? <span class="label-hint">(you can skip this)</span></label>
       <input class="input" id="ev-time" type="time">
       <label class="label" for="ev-where">Where? <span class="label-hint">(you can skip this)</span></label>
-      <input class="input" id="ev-where" autocomplete="off" placeholder="Main Street park">
+      <input class="input" id="ev-where" autocomplete="off" placeholder="Location">
       <button type="button" class="link-btn delete-btn" id="ev-delete" hidden>${icon('trash')}<span>Delete this event</span></button>
     `,
     fill: function (box) {
@@ -6760,7 +6775,7 @@ function openAddTask(day) {
       </div>
 
       <label class="label" for="new-task">What do you need to do?</label>
-      <input class="input" id="new-task" autocomplete="off" placeholder="Buy more flour">
+      <input class="input" id="new-task" autocomplete="off" placeholder="Add a task">
       <p class="error" id="new-task-error" role="alert"></p>
 
       <label class="label" for="new-task-date">What day?</label>
@@ -7253,7 +7268,7 @@ function showProductForm(page, p) {
         </div>
         <div>
           <label class="label" for="pf-makes">How much it makes</label>
-          <input id="pf-makes" class="input" autocomplete="off" placeholder="1 cake, 12 cupcakes">
+          <input id="pf-makes" class="input" autocomplete="off" placeholder="e.g. 12 cupcakes">
         </div>
         <div>
           <label class="label" for="pf-hours">Hours it takes you</label>
@@ -7518,7 +7533,7 @@ function showSupplies(page) {
         </div>
         <div id="shop-list"></div>
         <form class="shop-add" id="shop-add">
-          <input class="task-input" id="shop-text" autocomplete="off" placeholder="Add something to buy" aria-label="Add something to buy">
+          <input class="task-input" id="shop-text" autocomplete="off" placeholder="Add an item" aria-label="Add something to buy">
           <button class="task-add-btn small" aria-label="Add">${icon('plus')}</button>
         </form>
       </section>
@@ -8497,7 +8512,7 @@ function showPrintables(page) {
     <label class="label" for="menu-title">Title</label>
     <input class="input" id="menu-title" autocomplete="off">
     <label class="label" for="menu-note">A note at the bottom</label>
-    <textarea class="input" id="menu-note" rows="3" placeholder="Order 3 days ahead. Text 555-201-3344"></textarea>
+    <textarea class="input" id="menu-note" rows="3" placeholder="e.g. Order 3 days ahead"></textarea>
   `;
   controls.appendChild(printBtn);
   const titleBox = controls.querySelector('#menu-title');
@@ -10472,7 +10487,7 @@ function editUserPage(p, startKind) {
     saveLabel: isNew ? 'Add page' : 'Save changes',
     html: `
       <label class="label" for="pg-name">Page name</label>
-      <input class="input" id="pg-name" autocomplete="off" placeholder="Like Vendors or Ideas">
+      <input class="input" id="pg-name" autocomplete="off" placeholder="e.g. Vendors">
       <div class="pg-kind-wrap">
         <p class="label">What kind of page?</p>
         <div class="pg-kinds" role="radiogroup"></div>
@@ -10553,7 +10568,7 @@ function editUserPage(p, startKind) {
         });
         box.querySelector('.pg-goal-input').classList.toggle('money', draft.goalMoney);
         box.querySelector('#pg-goal-target').placeholder = draft.goalMoney ? '500' : '100';
-        box.querySelector('.pg-goal-hint').textContent = draft.goalMoney ? 'Like saving $500 for a new mixer' : 'Like selling 100 cakes';
+        box.querySelector('.pg-goal-hint').textContent = draft.goalMoney ? 'e.g. $500 for a new mixer' : 'e.g. 100 cakes sold';
       }
       box.querySelectorAll('.pg-goal-kind button').forEach(function (b) {
         b.addEventListener('click', function () { draft.goalMoney = b.dataset.v === 'money'; drawGoalKind(); });
@@ -10836,7 +10851,7 @@ function drawUserChecklist(body, p) {
   p.items = p.items || [];
   body.innerHTML = `
     <form class="pg-add">
-      <input class="input" autocomplete="off" placeholder="Add something to the list" aria-label="Add something to the list">
+      <input class="input" autocomplete="off" placeholder="Add an item" aria-label="Add an item">
       <button class="btn with-icon" type="submit">${icon('plus')}<span>Add</span></button>
     </form>
     <div class="pg-items"></div>
@@ -11459,11 +11474,11 @@ function makeItYoursRows(box) {
     { color: 'mint', icon: 'sun', title: 'My Day numbers', value: tileNames, go: editTiles },
     usesOrders() ? { color: 'peach', icon: 'clock', title: 'Booking reminders', value: rebook ? Math.round(rebook / 7) + (Math.round(rebook / 7) === 1 ? ' week' : ' weeks') : 'Off', go: editRebook } : null,
     { color: 'sky', icon: 'search', title: 'Find near you', value: nearList(w).map(function (n) { return n.label; }).join(', '), go: function () {
-      editWordList({ title: 'Find near you', help: 'Searches you use a lot. Each one opens Google Maps near you.', placeholder: 'Like farmers markets',
+      editWordList({ title: 'Find near you', help: 'Searches you use a lot. Each one opens Google Maps near you.', placeholder: 'e.g. Farmers markets',
         now: function () { return nearList(w).map(function (n) { return n.label; }); }, suggested: function () { return defaultNear(w); }, save: function (list) { custom().near = list; } });
     } },
     !hiddenSections().includes('checklist') ? { color: 'peach', icon: 'cart', title: 'Unit buttons', value: unitButtons().join(', '), go: function () {
-      editWordList({ title: 'Unit buttons', help: 'The quick buttons for how you measure ' + w.supplies.toLowerCase() + '.', placeholder: 'Like skeins',
+      editWordList({ title: 'Unit buttons', help: 'The quick buttons for how you measure ' + w.supplies.toLowerCase() + '.', placeholder: 'e.g. Skeins',
         now: unitButtons, suggested: function () { return supplyKit().units; }, save: function (list) { custom().units = list; } });
     } } : null,
   ].filter(Boolean);
