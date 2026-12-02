@@ -927,6 +927,15 @@ const EXTRA_TEXT = {
   "Turn on a Biz Studio page": ["Activa una página de Biz Studio", "Activer une page Biz Studio", "打开一个 Biz Studio 页面", "Bật một trang của Biz Studio", "Biz Studio 페이지 켜기", "I-on ang isang page ng Biz Studio", "Включить страницу Biz Studio", "Biz Studioのページをオンにする", "Ativar uma página do Biz Studio", "Eine Biz-Studio-Seite einschalten", "Attiva una pagina di Biz Studio", "Nyalakan halaman Biz Studio", "Увімкнути сторінку Biz Studio", "Biz Studio का पेज चालू करें"],
   "More ready-made pages": ["Más páginas listas", "Autres pages prêtes", "更多现成页面", "Thêm trang có sẵn", "다른 바로 쓰기 페이지", "Iba pang handang page", "Другие готовые страницы", "その他のすぐ使えるページ", "Mais páginas prontas", "Weitere fertige Seiten", "Altre pagine pronte", "Halaman siap pakai lainnya", "Інші готові сторінки", "और तैयार पेज"],
   "Blank pages": ["Páginas en blanco", "Pages vierges", "空白页面", "Trang trống", "빈 페이지", "Mga blangkong page", "Пустые страницы", "白紙のページ", "Páginas em branco", "Leere Seiten", "Pagine vuote", "Halaman kosong", "Порожні сторінки", "खाली पेज"],
+  "Remove this page": ["Quitar esta página", "Retirer cette page", "删除此页面", "Xóa trang này", "이 페이지 빼기", "Alisin ang page na ito", "Убрать эту страницу", "このページを外す", "Remover esta página", "Diese Seite entfernen", "Rimuovi questa pagina", "Hapus halaman ini", "Прибрати цю сторінку", "यह पेज हटाएँ"],
+  "Biz Studio pages": ["Páginas de Biz Studio", "Pages Biz Studio", "Biz Studio 页面", "Trang của Biz Studio", "Biz Studio 페이지", "Mga page ng Biz Studio", "Страницы Biz Studio", "Biz Studioのページ", "Páginas do Biz Studio", "Biz-Studio-Seiten", "Pagine di Biz Studio", "Halaman Biz Studio", "Сторінки Biz Studio", "Biz Studio के पेज"],
+  "Put it back in your menu": ["Vuelve a ponerla en tu menú", "La remettre dans votre menu", "放回菜单", "Đưa lại vào menu", "메뉴에 다시 넣기", "Ibalik sa menu mo", "Вернуть в меню", "メニューに戻す", "Colocar de volta no menu", "Wieder ins Menü", "Rimettila nel menu", "Kembalikan ke menu", "Повернути в меню", "मेन्यू में वापस रखें"],
+  "Change icon and color": ["Cambiar ícono y color", "Changer l'icône et la couleur", "更改图标和颜色", "Đổi biểu tượng và màu", "아이콘과 색 바꾸기", "Palitan ang icon at kulay", "Изменить значок и цвет", "アイコンと色を変える", "Mudar ícone e cor", "Symbol und Farbe ändern", "Cambia icona e colore", "Ganti ikon dan warna", "Змінити значок і колір", "आइकन और रंग बदलें"],
+  "Counting": ["Contando", "On compte", "计数", "Đếm", "세는 것", "Binibilang", "Считаем", "数えるもの", "Contando", "Zählen", "Conteggio", "Menghitung", "Рахуємо", "गिनती"],
+  "Things": ["Cosas", "Choses", "数量", "Số lượng", "개수", "Mga bagay", "Штуки", "数", "Coisas", "Dinge", "Cose", "Barang", "Штуки", "चीज़ें"],
+  "Like saving {m} for a new mixer": ["Como ahorrar {m} para una batidora nueva", "Comme économiser {m} pour un nouveau batteur", "比如为新搅拌机存{m}", "Như tiết kiệm {m} mua máy trộn mới", "새 믹서를 위해 {m} 모으기처럼", "Gaya ng pag-ipon ng {m} para sa bagong mixer", "Например, накопить {m} на новый миксер", "新しいミキサーのために{m}貯めるなど", "Como juntar {m} para uma batedeira nova", "Zum Beispiel {m} für einen neuen Mixer sparen", "Come risparmiare {m} per una planetaria nuova", "Seperti menabung {m} untuk mixer baru", "Наприклад, зібрати {m} на новий міксер", "जैसे नए मिक्सर के लिए {m} बचाना"],
+  "Like selling {n} cakes": ["Como vender {n} pasteles", "Comme vendre {n} gâteaux", "比如卖出{n}个蛋糕", "Như bán {n} chiếc bánh", "케이크 {n}개 팔기처럼", "Gaya ng pagbenta ng {n} cake", "Например, продать {n} тортов", "ケーキを{n}個売るなど", "Como vender {n} bolos", "Zum Beispiel {n} Kuchen verkaufen", "Come vendere {n} torte", "Seperti menjual {n} kue", "Наприклад, продати {n} тортів", "जैसे {n} केक बेचना"],
+  "Like Vendors or Ideas": ["Como Proveedores o Ideas", "Comme Fournisseurs ou Idées", "比如供应商或点子", "Như Nhà cung cấp hay Ý tưởng", "예: 거래처, 아이디어", "Gaya ng Supplier o Ideya", "Например, Поставщики или Идеи", "例: 仕入れ先、アイデア", "Como Fornecedores ou Ideias", "Zum Beispiel Lieferanten oder Ideen", "Come Fornitori o Idee", "Seperti Pemasok atau Ide", "Наприклад, Постачальники або Ідеї", "जैसे वेंडर या आइडिया"],
   "Add a section": ["Agregar una sección", "Ajouter une section", "添加栏目", "Thêm mục", "섹션 추가", "Magdagdag ng section", "Добавить раздел", "セクションを追加", "Adicionar seção", "Bereich hinzufügen", "Aggiungi una sezione", "Tambah bagian", "Додати розділ", "सेक्शन जोड़ें"],
   "From Biz Studio": ["De Biz Studio", "De Biz Studio", "来自 Biz Studio", "Từ Biz Studio", "Biz Studio에서", "Mula sa Biz Studio", "Из Biz Studio", "Biz Studio から", "Do Biz Studio", "Aus Biz Studio", "Da Biz Studio", "Dari Biz Studio", "З Biz Studio", "Biz Studio से"],
   "Pages that aren't in your menu yet. Tap one to add it.": ["Páginas que aún no están en tu menú. Toca una para agregarla.", "Les pages qui ne sont pas encore dans votre menu. Touchez-en une pour l'ajouter.", "还不在菜单里的页面。点一下就能添加。", "Các trang chưa có trong menu. Chạm vào để thêm.", "아직 메뉴에 없는 페이지예요. 눌러서 추가하세요.", "Mga page na wala pa sa menu mo. I-tap para idagdag.", "Страницы, которых ещё нет в меню. Нажмите, чтобы добавить.", "まだメニューにないページです。タップして追加。", "Páginas que ainda não estão no seu menu. Toque para adicionar.", "Seiten, die noch nicht in deinem Menü sind. Tippe zum Hinzufügen.", "Pagine non ancora nel tuo menu. Tocca per aggiungerla.", "Halaman yang belum ada di menu. Ketuk untuk menambah.", "Сторінки, яких ще немає в меню. Натисніть, щоб додати.", "जो पेज अभी मेन्यू में नहीं हैं। जोड़ने के लिए टैप करें।"],
@@ -2596,7 +2605,49 @@ function showPage() {
   if (section.id === 'notes') showNotesPage(page);
   if (section.id === 'settings') showSettings(page);
   if (section.own) showUserPage(page, findUserPage(section.id));
+  if (section.id !== 'myday' && section.id !== 'settings') addRemoveButton(page, section);
   updateHelper();
+}
+
+// At the bottom of each page: take it out of the menu.
+// Their own pages are deleted; Biz Studio's pages are only hidden and can be added back
+// from Add a section. Both have Undo.
+function addRemoveButton(page, section) {
+  const wrap = document.createElement('div');
+  wrap.className = 'page-remove';
+  wrap.innerHTML = '<button type="button" class="link-btn">' + icon('trash') + '<span>Remove this page</span></button>';
+  wrap.querySelector('button').addEventListener('click', function () { removePage(section.id); });
+  page.appendChild(wrap);
+}
+function removePage(id) {
+  const own = findUserPage(id);
+  const name = own ? own.name : say(findSection(id).label);
+  if (own) {
+    const index = userPages.indexOf(own);
+    userPages.splice(index, 1);
+    savePages();
+    currentSection = 'myday';
+    showMenu();
+    showPage();
+    showUndo(name + ' removed', function () {
+      userPages.splice(Math.max(0, index), 0, own);
+      savePages();
+      currentSection = id;
+      showMenu();
+      showPage();
+    });
+    return;
+  }
+  hideSection(id);
+  currentSection = 'myday';
+  showMenu();
+  showPage();
+  showUndo(name + ' removed', function () {
+    showSection(id);
+    currentSection = id;
+    showMenu();
+    showPage();
+  });
 }
 
 // =========================================
@@ -10141,13 +10192,14 @@ function editUserPage(p, startKind) {
   const isNew = !p;
   const kindIcon = (PAGE_KINDS.find(function (k) { return k.id === startKind; }) || {}).icon;
   const draft = p ? JSON.parse(JSON.stringify(p)) : { id: newId('pg'), name: '', icon: kindIcon || 'note', color: 'lilac', kind: startKind || 'checklist' };
+  // The kind was already picked in Add a section, so the title says it and the window doesn't ask again
+  const kindLabel = startKind ? (PAGE_KINDS.find(function (k) { return k.id === startKind; }) || {}).label : '';
   openWindow({
-    title: isNew ? 'Add a page' : 'Edit page',
+    title: isNew ? (kindLabel ? 'New ' + kindLabel.toLowerCase() : 'Add a page') : 'Edit page',
     saveLabel: isNew ? 'Add page' : 'Save changes',
-    wide: true,
     html: `
       <label class="label" for="pg-name">Page name</label>
-      <input class="input" id="pg-name" autocomplete="off" placeholder="Vendors">
+      <input class="input" id="pg-name" autocomplete="off" placeholder="Like Vendors or Ideas">
       <div class="pg-kind-wrap">
         <p class="label">What kind of page?</p>
         <div class="pg-kinds" role="radiogroup"></div>
@@ -10157,18 +10209,28 @@ function editUserPage(p, startKind) {
         <textarea class="input" id="pg-fields" rows="4" placeholder="Name&#10;Phone&#10;Notes"></textarea>
       </div>
       <div class="pg-goal-wrap">
-        <p class="label">What are you counting?</p>
-        <div class="pg-goal-kind" role="radiogroup">
-          <label class="check-row"><input type="radio" name="pg-goal-kind" value="money"><span>Money</span></label>
-          <label class="check-row"><input type="radio" name="pg-goal-kind" value="things"><span>Things, like cakes sold</span></label>
+        <div class="pg-goal-setup">
+          <div>
+            <p class="label" id="pg-goal-kind-label">Counting</p>
+            <div class="kind-switch pg-goal-kind" role="radiogroup" aria-labelledby="pg-goal-kind-label">
+              <button type="button" role="radio" data-v="money">Money</button>
+              <button type="button" role="radio" data-v="things">Things</button>
+            </div>
+          </div>
+          <div class="pg-goal-target">
+            <label class="label" for="pg-goal-target">Goal</label>
+            <div class="pg-goal-input"><span class="pg-goal-dollar" aria-hidden="true">$</span><input class="input" id="pg-goal-target" type="number" min="1" step="any" inputmode="decimal"></div>
+          </div>
         </div>
-        <label class="label" for="pg-goal-target">Goal</label>
-        <input class="input" id="pg-goal-target" type="number" min="1" step="any" inputmode="decimal" placeholder="500">
+        <p class="window-help pg-goal-hint"></p>
       </div>
-      <p class="label">Icon</p>
-      <div class="pg-icons" role="radiogroup" aria-label="Icon"></div>
-      <p class="label">Color</p>
-      <div class="pg-colors" role="radiogroup" aria-label="Color"></div>
+      <button type="button" class="pg-look-btn" aria-expanded="false" aria-controls="pg-look"><span class="pg-look-now"></span><span>Change icon and color</span></button>
+      <div class="pg-look" id="pg-look" hidden>
+        <p class="label">Icon</p>
+        <div class="pg-icons" role="radiogroup" aria-label="Icon"></div>
+        <p class="label">Color</p>
+        <div class="pg-colors" role="radiogroup" aria-label="Color"></div>
+      </div>
       <button type="button" class="link-btn delete-btn" id="pg-delete" hidden>${icon('trash')}<span>Delete this page</span></button>
     `,
     fill: function (box) {
@@ -10193,10 +10255,37 @@ function editUserPage(p, startKind) {
         box.querySelector('.pg-goal-wrap').hidden = draft.kind !== 'goal';
       }
       drawKinds();
-      if (!isNew) box.querySelector('.pg-kind-wrap').hidden = true;
+      if (!isNew || startKind) box.querySelector('.pg-kind-wrap').hidden = true;
+      // Icon and color stay tucked away until they want to change them
+      const lookBtn = box.querySelector('.pg-look-btn');
+      const look = box.querySelector('.pg-look');
+      function drawLookNow() {
+        const now = box.querySelector('.pg-look-now');
+        now.className = 'pg-look-now nav-icon ' + draft.color;
+        now.innerHTML = icon(draft.icon);
+      }
+      lookBtn.addEventListener('click', function () {
+        look.hidden = !look.hidden;
+        lookBtn.setAttribute('aria-expanded', look.hidden ? 'false' : 'true');
+      });
       box.querySelector('#pg-fields').value = (draft.fields || []).join('\n');
+      // Goal tracker: Money or Things, and how much
       const goal = draft.goal || { target: '', money: true };
-      box.querySelector('input[name="pg-goal-kind"][value="' + (goal.money ? 'money' : 'things') + '"]').checked = true;
+      draft.goalMoney = goal.money !== false;
+      function drawGoalKind() {
+        box.querySelectorAll('.pg-goal-kind button').forEach(function (b) {
+          const on = (b.dataset.v === 'money') === draft.goalMoney;
+          b.setAttribute('aria-checked', on ? 'true' : 'false');
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        box.querySelector('.pg-goal-input').classList.toggle('money', draft.goalMoney);
+        box.querySelector('#pg-goal-target').placeholder = draft.goalMoney ? '500' : '100';
+        box.querySelector('.pg-goal-hint').textContent = draft.goalMoney ? 'Like saving $500 for a new mixer' : 'Like selling 100 cakes';
+      }
+      box.querySelectorAll('.pg-goal-kind button').forEach(function (b) {
+        b.addEventListener('click', function () { draft.goalMoney = b.dataset.v === 'money'; drawGoalKind(); });
+      });
+      drawGoalKind();
       box.querySelector('#pg-goal-target').value = goal.target || '';
       // Icons
       const icons = box.querySelector('.pg-icons');
@@ -10210,7 +10299,7 @@ function editUserPage(p, startKind) {
           b.setAttribute('aria-checked', draft.icon === name ? 'true' : 'false');
           b.setAttribute('aria-label', name);
           b.innerHTML = icon(name);
-          b.addEventListener('click', function () { draft.icon = name; drawIcons(); });
+          b.addEventListener('click', function () { draft.icon = name; drawIcons(); drawLookNow(); });
           icons.appendChild(b);
         });
       }
@@ -10227,11 +10316,12 @@ function editUserPage(p, startKind) {
           b.setAttribute('aria-checked', draft.color === c ? 'true' : 'false');
           b.setAttribute('aria-label', COLOR_NAMES[c]);
           b.title = COLOR_NAMES[c];
-          b.addEventListener('click', function () { draft.color = c; drawColors(); drawIcons(); });
+          b.addEventListener('click', function () { draft.color = c; drawColors(); drawIcons(); drawLookNow(); });
           colors.appendChild(b);
         });
       }
       drawColors();
+      drawLookNow();
       // Delete (with Undo)
       if (!isNew) {
         const del = box.querySelector('#pg-delete');
@@ -10269,10 +10359,12 @@ function editUserPage(p, startKind) {
       if (draft.kind === 'goal') {
         const target = Number(box.querySelector('#pg-goal-target').value);
         if (!(target > 0)) { box.problem('Enter a goal bigger than 0.'); return false; }
-        draft.goal = { target: target, money: box.querySelector('input[name="pg-goal-kind"]:checked').value === 'money' };
+        draft.goal = { target: target, money: draft.goalMoney };
+        delete draft.goalMoney;
         draft.adds = draft.adds || [];
       }
       if (draft.kind === 'links') draft.links = draft.links || [];
+      delete draft.goalMoney; // only used while the window is open
       if (isNew) userPages.push(draft);
       else Object.assign(p, draft);
       savePages();
@@ -10724,7 +10816,8 @@ function addSection() {
   openWindow({
     title: 'Add a section',
     saveLabel: 'Done',
-    html: '<div class="add-group add-ready-group"><p class="label">Ready-made</p><div class="add-list" id="add-ready"></div></div>' +
+    html: '<div class="add-group add-app-group"><p class="label">Biz Studio pages</p><div class="add-list" id="add-app"></div></div>' +
+      '<div class="add-group add-ready-group"><p class="label">Ready-made</p><div class="add-list" id="add-ready"></div></div>' +
       '<p class="label">Make your own</p><div class="add-list" id="add-own"></div>',
     fill: function (box) {
       box.querySelector('#window-save').hidden = true;
@@ -10743,6 +10836,27 @@ function addSection() {
         b.addEventListener('click', function () { done(); go(); });
         return b;
       }
+
+      // Biz Studio pages that aren't in the menu (removed, or not used by this kind of business)
+      const off = allMenuIds().filter(function (id) { return id.indexOf('page-') !== 0 && hiddenSections().includes(id) && findSection(id); });
+      const appList = box.querySelector('#add-app');
+      if (!off.length) box.querySelector('.add-app-group').hidden = true;
+      off.forEach(function (id) {
+        const section = findSection(id);
+        appList.appendChild(row(sectionColor(id), section.icon, say(section.label), 'Put it back in your menu', function () {
+          showSection(id);
+          currentSection = id;
+          showMenu();
+          showPage();
+          window.scrollTo(0, 0);
+          showUndo(say(section.label) + ' added', function () {
+            hideSection(id);
+            if (currentSection === id) currentSection = 'myday';
+            showMenu();
+            showPage();
+          });
+        }));
+      });
 
       // Ready-made: just a few
       const ready = box.querySelector('#add-ready');
