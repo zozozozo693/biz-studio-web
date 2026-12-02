@@ -113,6 +113,7 @@ const ICONS = {
   box: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
   cart: '<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2 3h3l2.5 12h11l2-8H6"/>',
   flag: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4.5L17 13H5"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   tick: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/>',
   pin: '<path d="M9 3h6l-1 6 3.5 3.5h-11L10 9z"/><path d="M12 12.5V21"/>',
@@ -941,6 +942,10 @@ const EXTRA_TEXT = {
   "Open": ["Abrir", "Ouvrir", "打开", "Mở", "열기", "Buksan", "Открыть", "開く", "Abrir", "Öffnen", "Apri", "Buka", "Відкрити", "खोलें"],
   "Open menu": ["Abrir menú", "Ouvrir le menu", "打开菜单", "Mở menu", "메뉴 열기", "Buksan ang menu", "Открыть меню", "メニューを開く", "Abrir menu", "Menü öffnen", "Apri menu", "Buka menu", "Відкрити меню", "मेन्यू खोलें"],
   "Close menu": ["Cerrar menú", "Fermer le menu", "关闭菜单", "Đóng menu", "메뉴 닫기", "Isara ang menu", "Закрыть меню", "メニューを閉じる", "Fechar menu", "Menü schließen", "Chiudi menu", "Tutup menu", "Закрити меню", "मेन्यू बंद करें"],
+  "Notifications": ["Notificaciones", "Notifications", "通知", "Thông báo", "알림", "Mga notification", "Уведомления", "お知らせ", "Notificações", "Mitteilungen", "Notifiche", "Notifikasi", "Сповіщення", "सूचनाएँ"],
+  "Notifications, {n} new": ["Notificaciones, {n} nuevas", "Notifications, {n} nouvelles", "通知，{n} 条新消息", "Thông báo, {n} mới", "알림, 새 알림 {n}개", "Mga notification, {n} bago", "Уведомления, новых: {n}", "お知らせ、新着{n}件", "Notificações, {n} novas", "Mitteilungen, {n} neu", "Notifiche, {n} nuove", "Notifikasi, {n} baru", "Сповіщення, нових: {n}", "सूचनाएँ, {n} नई"],
+  "You're all caught up!": ["¡Estás al día!", "Vous êtes à jour !", "都处理好了！", "Bạn đã xong hết rồi!", "모두 확인했어요!", "Tapos na lahat!", "Всё сделано!", "全部確認しました！", "Tudo em dia!", "Alles erledigt!", "Sei in pari!", "Semua sudah beres!", "Усе зроблено!", "सब हो गया!"],
+  "Nothing needs you right now.": ["Nada te necesita ahora.", "Rien ne vous attend pour le moment.", "现在没有需要你处理的事。", "Hiện không có việc gì cần bạn.", "지금은 할 일이 없어요.", "Walang kailangan sa iyo ngayon.", "Сейчас ничего не нужно.", "今は何もありません。", "Nada precisa de você agora.", "Gerade braucht dich nichts.", "Niente richiede la tua attenzione ora.", "Tidak ada yang perlu dikerjakan sekarang.", "Зараз нічого не потрібно.", "अभी कुछ नहीं करना है।"],
   "Add a section": ["Agregar una sección", "Ajouter une section", "添加栏目", "Thêm mục", "섹션 추가", "Magdagdag ng section", "Добавить раздел", "セクションを追加", "Adicionar seção", "Bereich hinzufügen", "Aggiungi una sezione", "Tambah bagian", "Додати розділ", "सेक्शन जोड़ें"],
   "From Biz Studio": ["De Biz Studio", "De Biz Studio", "来自 Biz Studio", "Từ Biz Studio", "Biz Studio에서", "Mula sa Biz Studio", "Из Biz Studio", "Biz Studio から", "Do Biz Studio", "Aus Biz Studio", "Da Biz Studio", "Dari Biz Studio", "З Biz Studio", "Biz Studio से"],
   "Pages that aren't in your menu yet. Tap one to add it.": ["Páginas que aún no están en tu menú. Toca una para agregarla.", "Les pages qui ne sont pas encore dans votre menu. Touchez-en une pour l'ajouter.", "还不在菜单里的页面。点一下就能添加。", "Các trang chưa có trong menu. Chạm vào để thêm.", "아직 메뉴에 없는 페이지예요. 눌러서 추가하세요.", "Mga page na wala pa sa menu mo. I-tap para idagdag.", "Страницы, которых ещё нет в меню. Нажмите, чтобы добавить.", "まだメニューにないページです。タップして追加。", "Páginas que ainda não estão no seu menu. Toque para adicionar.", "Seiten, die noch nicht in deinem Menü sind. Tippe zum Hinzufügen.", "Pagine non ancora nel tuo menu. Tocca per aggiungerla.", "Halaman yang belum ada di menu. Ketuk untuk menambah.", "Сторінки, яких ще немає в меню. Натисніть, щоб додати.", "जो पेज अभी मेन्यू में नहीं हैं। जोड़ने के लिए टैप करें।"],
@@ -2633,7 +2638,7 @@ function showMenu() {
   const menu = document.getElementById('menu');
   menu.innerHTML = '';
 
-  menuGroups().forEach(function (group) {
+  menuGroups().forEach(function (group, gi) {
     if (group.label) {
       const heading = document.createElement('div');
       heading.className = 'nav-group-label';
@@ -2643,6 +2648,15 @@ function showMenu() {
     group.items.forEach(function (id) {
       menu.appendChild(makeMenuButton(findSection(id)));
     });
+    // Notifications, right under My Day (on phones the bell is in the top bar instead)
+    if (gi === 0) {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'nav-item bell-row sky';
+      row.innerHTML = '<span class="nav-icon">' + icon('bell') + '</span><span class="nav-text">Notifications</span><span class="bell-count" hidden></span>';
+      row.addEventListener('click', function () { openNotifications(row); });
+      menu.appendChild(row);
+    }
   });
 
   // Add a section: bring back one of the app's pages, or make one of their own
@@ -2748,6 +2762,7 @@ function showPage() {
   if (section.own) showUserPage(page, findUserPage(section.id));
   if (section.id !== 'myday' && section.id !== 'settings') addRemoveButton(page, section);
   updateHelper();
+  updateBells();
 }
 
 // At the bottom of each page: take it out of the menu.
@@ -2910,6 +2925,128 @@ function helperTips(sectionId) {
   });
   return tips;
 }
+
+// =========================================
+// NOTIFICATIONS (the bell)
+// Things that need attention today. Each has an id with today's date in it,
+// so it counts as new again each day until it's taken care of.
+// Ids they've already seen are saved per business as "bizStudio.<business>.seenNotes".
+// =========================================
+const SEEN_NOTES_KEY = 'bizStudio.seenNotes';
+function notificationList() {
+  const w = words();
+  const today = todayText();
+  const list = [];
+  const first = function (name) { return String(name || '').split(' ')[0]; };
+  const add = function (id, iconName, color, text, go, urgent) {
+    list.push({ id: id + '@' + today, icon: iconName, color: color, text: text, go: go, urgent: !!urgent });
+  };
+  orders.filter(function (o) { return isOpen(o) && o.due && o.due < today; }).forEach(function (o) {
+    add('late-' + o.id, 'clock', 'pink', 'Heads up! ' + first(o.customer) + '\'s ' + String(o.item || oneOrder()).toLowerCase() + ' is late.', 'orders', true);
+  });
+  orders.filter(function (o) { return isOpen(o) && o.due === today; }).forEach(function (o) {
+    add('today-' + o.id, 'receipt', 'butter', first(o.customer) + '\'s ' + String(o.item || oneOrder()).toLowerCase() + ' is due today' + (o.time ? ' at ' + niceTime(o.time) : '') + '.', 'calendar', true);
+  });
+  orders.filter(function (o) { return isOpen(o) && o.due && daysUntil(o.due) === 1; }).forEach(function (o) {
+    add('tomorrow-' + o.id, 'calendar', 'sky', 'Don\'t forget: ' + first(o.customer) + '\'s ' + String(o.item || oneOrder()).toLowerCase() + ' is due tomorrow.', 'calendar');
+  });
+  events.filter(function (e) { return e.date === today; }).forEach(function (e) {
+    add('event-' + e.id, 'star', 'lilac', 'Today: ' + e.title + (e.time ? ' at ' + niceTime(e.time) : '') + '. Have fun!', 'calendar');
+  });
+  const todayTasks = tasks.filter(function (t) { return !t.done && t.due && t.due <= today; });
+  if (todayTasks.length) add('tasks-' + todayTasks.length, 'check', 'sky', 'You have ' + todayTasks.length + (todayTasks.length === 1 ? ' thing' : ' things') + ' on your to-do list for today.', 'todo');
+  if (!hiddenSections().includes('checklist')) {
+    const toBuy = whatToBuy();
+    if (toBuy.length) add('buy-' + toBuy.length, 'cart', 'peach', 'You\'re running low on ' + toBuy[0].supply.name.toLowerCase() + (toBuy.length > 1 ? ' and ' + (toBuy.length - 1) + ' more' : '') + ' for your upcoming ' + w.orders.toLowerCase() + '.', 'checklist');
+  }
+  const unpaid = orders.filter(function (o) { return o.status === 'done' && Number(o.price); });
+  unpaid.forEach(function (o) {
+    add('unpaid-' + o.id, 'book', 'mint', first(o.customer) + '\'s ' + oneOrder() + ' is done but not paid yet.', 'bookkeeping');
+  });
+  try {
+    dueToRebook().slice(0, 5).forEach(function (r) {
+      add('rebook-' + r.person.key, 'users', 'pink', 'Time to book ' + (r.person.name || 'them') + ' again.', 'customers');
+    });
+  } catch (error) { /* this kind of business doesn't rebook */ }
+  return list;
+}
+function seenNotes() {
+  try { return JSON.parse(store.getItem(SEEN_NOTES_KEY)) || []; } catch (error) { return []; }
+}
+function unseenCount() {
+  const seen = seenNotes();
+  return notificationList().filter(function (n) { return !seen.includes(n.id); }).length;
+}
+// The red number on every bell
+function updateBells() {
+  const n = unseenCount();
+  document.querySelectorAll('.bell-btn, .bell-row').forEach(function (b) {
+    const dot = b.querySelector('.bell-count');
+    dot.hidden = n === 0;
+    dot.textContent = n > 9 ? '9+' : String(n);
+    b.setAttribute('aria-label', n ? 'Notifications, ' + n + ' new' : 'Notifications');
+  });
+}
+function openNotifications(fromButton) {
+  if (document.querySelector('.notify-panel')) { closeNotifications(); return; }
+  closeMenuOptions();
+  const list = notificationList();
+  const seen = seenNotes();
+  const panel = document.createElement('div');
+  panel.className = 'notify-panel';
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', 'Notifications');
+  panel.innerHTML = '<div class="notify-head"><h2>Notifications</h2><button type="button" class="dialog-close" aria-label="Close">' + icon('plus') + '</button></div><div class="notify-list"></div>';
+  const box = panel.querySelector('.notify-list');
+  if (!list.length) {
+    box.innerHTML = '<div class="notify-empty"><span class="nav-icon mint">' + icon('check') + '</span><b>You\'re all caught up!</b><span>Nothing needs you right now.</span></div>';
+  }
+  list.forEach(function (n) {
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'notify-row ' + n.color + (seen.includes(n.id) ? '' : ' new') + (n.urgent ? ' urgent' : '');
+    row.innerHTML = '<span class="nav-icon">' + icon(n.icon) + '</span><span class="notify-row-text"></span><span class="notify-row-dot" aria-hidden="true"></span>';
+    row.querySelector('.notify-row-text').textContent = n.text;
+    row.addEventListener('click', function () {
+      closeNotifications();
+      closeMobileMenu();
+      currentSection = findSection(n.go) && !hiddenSections().includes(n.go) ? n.go : 'myday';
+      showMenu();
+      showPage();
+      window.scrollTo(0, 0);
+    });
+    box.appendChild(row);
+  });
+  document.body.appendChild(panel);
+  // Next to the bell on big screens; a sheet across the top on phones (see style.css)
+  if (fromButton && !PHONE_SCREEN.matches) {
+    // Beside the menu, lined up with the Notifications row
+    const r = fromButton.getBoundingClientRect();
+    panel.style.left = Math.min(r.right + 12, window.innerWidth - panel.offsetWidth - 8) + 'px';
+    panel.style.top = Math.max(8, Math.min(r.top - 8, window.innerHeight - panel.offsetHeight - 8)) + 'px';
+  }
+  panel.querySelector('.dialog-close').addEventListener('click', function () { closeNotifications(); if (fromButton) fromButton.focus(); });
+  (panel.querySelector('.notify-row') || panel.querySelector('.dialog-close')).focus();
+  // Opening the list counts as seeing everything in it
+  try { store.setItem(SEEN_NOTES_KEY, JSON.stringify(list.map(function (n) { return n.id; }))); } catch (error) { /* fine */ }
+  updateBells();
+  panel.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeNotifications(); if (fromButton) fromButton.focus(); }
+  });
+  setTimeout(function () { document.addEventListener('pointerdown', outsideNotifications, true); }, 0);
+}
+function outsideNotifications(e) {
+  const panel = document.querySelector('.notify-panel');
+  if (panel && !panel.contains(e.target) && !e.target.closest('.bell-btn, .bell-row')) closeNotifications();
+}
+function closeNotifications() {
+  const panel = document.querySelector('.notify-panel');
+  if (panel) panel.remove();
+  document.removeEventListener('pointerdown', outsideNotifications, true);
+}
+document.querySelectorAll('.bell-btn').forEach(function (b) {
+  b.addEventListener('click', function () { openNotifications(b); });
+});
 
 // Draws Pip in the corner (once), and decides whether to pop up
 function updateHelper() {

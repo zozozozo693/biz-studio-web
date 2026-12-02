@@ -4175,3 +4175,49 @@ button.menu-edit-row:hover { background: var(--soft); }
 
 /* Undo messages stay on top of the phone menu */
 .toast { z-index: 90; }
+
+/* =========================================
+   NOTIFICATIONS: the bell and its list
+   ========================================= */
+.bell-btn {
+  position: relative; display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0;
+  border: none; border-radius: 12px; background: none; color: var(--ink); cursor: pointer;
+}
+.bell-btn:hover { background: var(--page); }
+.bell-btn:focus-visible { outline: 2px solid var(--ink); }
+.bell-row .bell-count { position: static; margin-left: auto; border: none; }
+.bell-count {
+  position: absolute; top: 3px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px;
+  display: grid; place-items: center; border-radius: 999px; border: 2px solid var(--surface);
+  background: var(--error); color: #fff; font-size: 11px; font-weight: 700; line-height: 1;
+}
+.bell-count[hidden] { display: none; }
+.notify-panel {
+  position: fixed; z-index: 85; width: min(380px, calc(100vw - 16px)); max-height: min(520px, 75vh);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(20, 22, 40, 0.2);
+  animation: ctx-in 0.14s ease;
+}
+.notify-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 8px 18px; }
+.notify-head h2 { margin: 0; font-size: 19px; }
+.notify-list { overflow-y: auto; padding: 4px 8px 10px; }
+.notify-row {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%;
+  padding: 10px; border: none; border-radius: 12px; background: none;
+  color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.notify-row:hover, .notify-row:focus-visible { background: var(--page); outline: none; }
+.notify-row .nav-icon { width: 34px; height: 34px; border-radius: 10px; }
+.notify-row-text { flex: 1; min-width: 0; padding-top: 6px; line-height: 1.4; overflow-wrap: anywhere; }
+.notify-row.urgent .notify-row-text { font-weight: 600; }
+.notify-row-dot { width: 9px; height: 9px; margin-top: 12px; border-radius: 50%; flex-shrink: 0; }
+.notify-row.new .notify-row-dot { background: var(--error); }
+.notify-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px 10px 30px; color: var(--muted); text-align: center; }
+.notify-empty .nav-icon { width: 44px; height: 44px; border-radius: 14px; margin-bottom: 6px; }
+.notify-empty b { color: var(--ink); }
+@media (max-width: 760px) {
+  .bell-row { display: none; }
+  .notify-panel { left: 8px; right: 8px; width: auto; top: calc(64px + env(safe-area-inset-top)); }
+}
+@media (prefers-reduced-motion: reduce) { .notify-panel { animation: none; } }
