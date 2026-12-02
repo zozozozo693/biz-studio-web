@@ -2638,7 +2638,7 @@ function showMenu() {
   const menu = document.getElementById('menu');
   menu.innerHTML = '';
 
-  menuGroups().forEach(function (group, gi) {
+  menuGroups().forEach(function (group) {
     if (group.label) {
       const heading = document.createElement('div');
       heading.className = 'nav-group-label';
@@ -2648,15 +2648,6 @@ function showMenu() {
     group.items.forEach(function (id) {
       menu.appendChild(makeMenuButton(findSection(id)));
     });
-    // Notifications, right under My Day (on phones the bell is in the top bar instead)
-    if (gi === 0) {
-      const row = document.createElement('button');
-      row.type = 'button';
-      row.className = 'nav-item bell-row sky';
-      row.innerHTML = '<span class="nav-icon">' + icon('bell') + '</span><span class="nav-text">Notifications</span><span class="bell-count" hidden></span>';
-      row.addEventListener('click', function () { openNotifications(row); });
-      menu.appendChild(row);
-    }
   });
 
   // Add a section: bring back one of the app's pages, or make one of their own
@@ -2980,7 +2971,7 @@ function unseenCount() {
 // The red number on every bell
 function updateBells() {
   const n = unseenCount();
-  document.querySelectorAll('.bell-btn, .bell-row').forEach(function (b) {
+  document.querySelectorAll('.bell-btn').forEach(function (b) {
     const dot = b.querySelector('.bell-count');
     dot.hidden = n === 0;
     dot.textContent = n > 9 ? '9+' : String(n);
@@ -2999,13 +2990,14 @@ function openNotifications(fromButton) {
   panel.innerHTML = '<div class="notify-head"><h2>Notifications</h2><button type="button" class="dialog-close" aria-label="Close">' + icon('plus') + '</button></div><div class="notify-list"></div>';
   const box = panel.querySelector('.notify-list');
   if (!list.length) {
-    box.innerHTML = '<div class="notify-empty"><span class="nav-icon mint">' + icon('check') + '</span><b>You\'re all caught up!</b><span>Nothing needs you right now.</span></div>';
+    box.innerHTML = '<div class="notify-empty"><b>You\'re all caught up!</b><span>Nothing needs you right now.</span></div>';
   }
   list.forEach(function (n) {
     const row = document.createElement('button');
     row.type = 'button';
     row.className = 'notify-row ' + n.color + (seen.includes(n.id) ? '' : ' new') + (n.urgent ? ' urgent' : '');
-    row.innerHTML = '<span class="nav-icon">' + icon(n.icon) + '</span><span class="notify-row-text"></span><span class="notify-row-dot" aria-hidden="true"></span>';
+    row.innerHTML = '<span class="notify-dot" aria-hidden="true"></span><span class="notify-row-text"></span>';
+    if (!seen.includes(n.id)) row.setAttribute('aria-label', 'New: ' + n.text);
     row.querySelector('.notify-row-text').textContent = n.text;
     row.addEventListener('click', function () {
       closeNotifications();
@@ -3020,10 +3012,10 @@ function openNotifications(fromButton) {
   document.body.appendChild(panel);
   // Next to the bell on big screens; a sheet across the top on phones (see style.css)
   if (fromButton && !PHONE_SCREEN.matches) {
-    // Beside the menu, lined up with the Notifications row
+    // Right under the bell, lined up with its right edge
     const r = fromButton.getBoundingClientRect();
-    panel.style.left = Math.min(r.right + 12, window.innerWidth - panel.offsetWidth - 8) + 'px';
-    panel.style.top = Math.max(8, Math.min(r.top - 8, window.innerHeight - panel.offsetHeight - 8)) + 'px';
+    panel.style.left = Math.max(8, Math.min(r.right - panel.offsetWidth, window.innerWidth - panel.offsetWidth - 8)) + 'px';
+    panel.style.top = (r.bottom + 10) + 'px';
   }
   panel.querySelector('.dialog-close').addEventListener('click', function () { closeNotifications(); if (fromButton) fromButton.focus(); });
   (panel.querySelector('.notify-row') || panel.querySelector('.dialog-close')).focus();
@@ -3037,7 +3029,7 @@ function openNotifications(fromButton) {
 }
 function outsideNotifications(e) {
   const panel = document.querySelector('.notify-panel');
-  if (panel && !panel.contains(e.target) && !e.target.closest('.bell-btn, .bell-row')) closeNotifications();
+  if (panel && !panel.contains(e.target) && !e.target.closest('.bell-btn')) closeNotifications();
 }
 function closeNotifications() {
   const panel = document.querySelector('.notify-panel');
