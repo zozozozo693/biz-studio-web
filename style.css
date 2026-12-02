@@ -4238,7 +4238,7 @@ button.menu-edit-row:hover { background: var(--soft); }
    REARRANGE THE MENU
    ========================================= */
 .nav-rearrange {
-  display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 6px; padding: 6px 10px;
+  display: flex; align-items: center; gap: 8px; width: 100%; margin: 0 0 4px; padding: 6px 10px;
   border: none; border-radius: 10px; background: none; color: var(--muted);
   font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
 }
