@@ -2351,7 +2351,9 @@ function makeMenuButton(section) {
   button.querySelector('.nav-text').textContent = say(section.label);
   if (section.own) button.querySelector('.nav-text').dataset.ownWords = '';
 
-  button.addEventListener('click', function () {
+  button.addEventListener('click', function (e) {
+    // A press and hold just opened the options, so this tap doesn't also open the page
+    if (button.dataset.held) { delete button.dataset.held; e.preventDefault(); return; }
     currentSection = section.id;
     orderView = null; // always open Orders on the list
     customerView = null; // and Customers on the list
@@ -2368,11 +2370,40 @@ function makeMenuButton(section) {
   if (section.id !== 'myday' && section.id !== 'settings') {
     button.addEventListener('contextmenu', function (e) {
       e.preventDefault();
+      if (button.dataset.held) return; // press and hold already opened it (some phones send both)
       const box = button.getBoundingClientRect();
       // From the keyboard there's no mouse spot, so open it next to the button
       const fromKeys = e.clientX === 0 && e.clientY === 0;
       showMenuOptions(section, fromKeys ? box.right - 8 : e.clientX, fromKeys ? box.top + 8 : e.clientY);
     });
+    // Phones and tablets: press and hold for half a second
+    let holdTimer = null;
+    let start = null;
+    function stopHold() { clearTimeout(holdTimer); holdTimer = null; button.classList.remove('holding'); }
+    button.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse') return;
+      delete button.dataset.held;
+      start = { x: e.clientX, y: e.clientY };
+      button.classList.add('holding');
+      holdTimer = setTimeout(function () {
+        holdTimer = null;
+        button.classList.remove('holding');
+        button.dataset.held = '1';
+        if (navigator.vibrate) { try { navigator.vibrate(12); } catch (err) { /* fine */ } }
+        showMenuOptions(section, start.x, start.y);
+      }, 500);
+    });
+    // Moving the finger (scrolling the menu) or lifting it early cancels the hold
+    button.addEventListener('pointermove', function (e) {
+      if (holdTimer && start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) stopHold();
+    });
+    button.addEventListener('pointerup', function () {
+      stopHold();
+      // Forget the hold soon after the finger lifts, so the next tap works normally
+      if (button.dataset.held) setTimeout(function () { delete button.dataset.held; }, 400);
+    });
+    button.addEventListener('pointercancel', stopHold);
+    button.addEventListener('pointerleave', stopHold);
   }
   return button;
 }

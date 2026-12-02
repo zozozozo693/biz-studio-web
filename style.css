@@ -4104,3 +4104,8 @@ button.menu-edit-row:hover { background: var(--soft); }
 .ctx-item.danger { color: var(--error); }
 .ctx-item.danger svg { color: var(--error); }
 @media (prefers-reduced-motion: reduce) { .ctx-menu { animation: none; } }
+
+/* Press and hold on phones: no text selection or phone pop-up, and a gentle press look */
+.nav-item { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.nav-item.holding { transform: scale(0.97); transition: transform 0.5s ease; }
+@media (prefers-reduced-motion: reduce) { .nav-item.holding { transform: none; } }
