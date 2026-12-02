@@ -2804,23 +2804,89 @@ function showRearrange(menu) {
       saveMenuOrder(currentIds());
     });
 
-    // Mouse or finger: hold the handle and drag
+    // Mouse or finger: hold the handle and drag. The row follows the pointer smoothly,
+    // the others slide out of the way, and the menu scrolls if you drag near its edge.
     handle.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
       e.preventDefault();
+      const rows = Array.from(list.children);
+      const from = rows.indexOf(row);
+      const tops = rows.map(function (r) { return r.getBoundingClientRect().top; });
+      const heights = rows.map(function (r) { return r.getBoundingClientRect().height; });
+      const middles = tops.map(function (t, i) { return t + heights[i] / 2; });
+      const height = heights[from];
+      const last = rows.length - 1;
+      // How far the other rows slide to make room: the held row's height plus the gap
+      const gap = rows.length > 1 ? Math.max(0, tops[1] - tops[0] - heights[0]) : 0;
+      const slot = height + gap;
+      const scroller = row.closest('.sidebar');
+      const startScroll = scroller ? scroller.scrollTop : 0;
+      const startY = e.clientY;
+      let lastY = e.clientY;
+      let to = from;
+      let autoScroll = null;
       row.classList.add('dragging');
-      // Listen on the whole page: moving the row would make the handle lose track of the drag
-      function move(ev) {
-        const others = Array.from(list.children).filter(function (r) { return r !== row; });
-        const below = others.find(function (r) { const b = r.getBoundingClientRect(); return ev.clientY < b.top + b.height / 2; });
-        if (below) { if (below !== row.nextElementSibling) list.insertBefore(row, below); }
-        else if (list.lastElementChild !== row) list.appendChild(row);
+      list.classList.add('is-dragging');
+
+      const maxScroll = scroller ? scroller.scrollHeight - scroller.clientHeight : 0;
+      function place() {
+        const scrolled = scroller ? scroller.scrollTop - startScroll : 0;
+        // The held row can go from the first spot to the last spot, but not past them
+        const dy = Math.max(tops[0] - tops[from], Math.min(tops[last] + heights[last] - height - tops[from], lastY - startY + scrolled));
+        row.style.transform = 'translateY(' + dy + 'px)';
+        // A row makes room once the held row passes its middle (going up: the top edge; going down: the bottom edge)
+        const heldTop = tops[from] + dy;
+        const heldBottom = heldTop + height;
+        to = from;
+        for (let i = from - 1; i >= 0 && heldTop < middles[i]; i--) to = i;
+        for (let i = from + 1; i <= last && heldBottom > middles[i]; i++) to = i;
+        rows.forEach(function (r, i) {
+          if (r === row) return;
+          let shift = 0;
+          if (from < to && i > from && i <= to) shift = -slot;
+          if (from > to && i >= to && i < from) shift = slot;
+          r.style.transform = shift ? 'translateY(' + shift + 'px)' : '';
+        });
       }
+      // Near the top or bottom edge of the menu: keep scrolling while held there
+      function scrollLoop() {
+        if (!scroller) return;
+        const box = scroller.getBoundingClientRect();
+        const edge = 56;
+        let speed = 0;
+        if (lastY < box.top + edge) speed = -Math.ceil((box.top + edge - lastY) / 6);
+        else if (lastY > box.bottom - edge) speed = Math.ceil((lastY - (box.bottom - edge)) / 6);
+        if (speed) {
+          const next = Math.max(0, Math.min(maxScroll, scroller.scrollTop + speed));
+          if (next !== scroller.scrollTop) { scroller.scrollTop = next; place(); }
+        }
+        autoScroll = requestAnimationFrame(scrollLoop);
+      }
+      autoScroll = requestAnimationFrame(scrollLoop);
+
+      function move(ev) { lastY = ev.clientY; place(); }
       function end() {
-        row.classList.remove('dragging');
+        cancelAnimationFrame(autoScroll);
         document.removeEventListener('pointermove', move);
         document.removeEventListener('pointerup', end);
         document.removeEventListener('pointercancel', end);
-        saveMenuOrder(currentIds());
+        // Put it in its new place, then glide from where it was dropped
+        const dropTop = row.getBoundingClientRect().top;
+        list.classList.remove('is-dragging');
+        rows.forEach(function (r) { r.style.transform = ''; });
+        if (to !== from) {
+          const others = rows.filter(function (r) { return r !== row; });
+          list.insertBefore(row, others[to] || null);
+        }
+        const landTop = row.getBoundingClientRect().top;
+        row.style.transition = 'none';
+        row.style.transform = 'translateY(' + (dropTop - landTop) + 'px)';
+        requestAnimationFrame(function () {
+          row.style.transition = '';
+          row.style.transform = '';
+          row.classList.remove('dragging');
+        });
+        if (to !== from) saveMenuOrder(currentIds());
       }
       document.addEventListener('pointermove', move);
       document.addEventListener('pointerup', end);

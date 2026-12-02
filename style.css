@@ -4256,7 +4256,15 @@ button.menu-edit-row:hover { background: var(--soft); }
   background: var(--surface); border: 1.5px solid var(--line);
 }
 .rearrange-row:hover { background: var(--surface); }
-.rearrange-row.dragging { border-color: var(--ink); box-shadow: 0 8px 20px rgba(20, 22, 40, 0.15); position: relative; z-index: 2; }
+.rearrange-row { transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s ease; will-change: transform; }
+.rearrange-row.dragging {
+  position: relative; z-index: 5; border-color: var(--ink);
+  box-shadow: 0 14px 28px rgba(20, 22, 40, 0.2);
+}
+/* While dragging, the held row follows the pointer exactly (no delay) */
+.rearrange-list.is-dragging .rearrange-row.dragging { transition: box-shadow 0.15s ease; cursor: grabbing; }
+.rearrange-list.is-dragging { user-select: none; -webkit-user-select: none; }
+@media (prefers-reduced-motion: reduce) { .rearrange-row { transition: none; } }
 .rearrange-handle {
   display: grid; place-items: center; width: 32px; height: 36px; flex-shrink: 0;
   border: none; border-radius: 8px; background: none; color: var(--muted);
