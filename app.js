@@ -113,6 +113,7 @@ const ICONS = {
   box: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
   cart: '<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2 3h3l2.5 12h11l2-8H6"/>',
   flag: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4.5L17 13H5"/>',
+  grip: '<circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/>',
   bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   tick: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/>',
@@ -964,6 +965,9 @@ const EXTRA_TEXT = {
   "e.g. Skeins": ["p. ej., Madejas", "ex. : Écheveaux", "例如：绞", "VD: Cuộn len", "예: 타래", "hal. Skein", "напр., Мотки", "例：かせ", "ex.: Meadas", "z. B. Stränge", "es. Matasse", "mis. Gulungan", "напр., Мотки", "जैसे: लच्छी"],
   "e.g. {m} for a new mixer": ["p. ej., {m} para una batidora nueva", "ex. : {m} pour un nouveau batteur", "例如：为新搅拌机存{m}", "VD: {m} để mua máy trộn mới", "예: 새 믹서를 위한 {m}", "hal. {m} para sa bagong mixer", "напр., {m} на новый миксер", "例：新しいミキサーのために{m}", "ex.: {m} para uma batedeira nova", "z. B. {m} für einen neuen Mixer", "es. {m} per una planetaria nuova", "mis. {m} untuk mixer baru", "напр., {m} на новий міксер", "जैसे: नए मिक्सर के लिए {m}"],
   "e.g. {n} cakes sold": ["p. ej., {n} pasteles vendidos", "ex. : {n} gâteaux vendus", "例如：卖出 {n} 个蛋糕", "VD: Bán được {n} bánh", "예: 케이크 {n}개 판매", "hal. {n} cake na nabenta", "напр., {n} проданных тортов", "例：ケーキ{n}個販売", "ex.: {n} bolos vendidos", "z. B. {n} verkaufte Kuchen", "es. {n} torte vendute", "mis. {n} kue terjual", "напр., {n} проданих тортів", "जैसे: {n} केक बिके"],
+  "Rearrange menu": ["Reordenar menú", "Réorganiser le menu", "调整菜单顺序", "Sắp xếp lại menu", "메뉴 순서 바꾸기", "Ayusin ang menu", "Изменить порядок меню", "メニューを並べ替え", "Reorganizar menu", "Menü neu anordnen", "Riordina il menu", "Atur ulang menu", "Змінити порядок меню", "मेन्यू का क्रम बदलें"],
+  "Drag to rearrange": ["Arrastra para reordenar", "Faites glisser pour réorganiser", "拖动调整顺序", "Kéo để sắp xếp", "끌어서 순서 바꾸기", "I-drag para ayusin", "Перетащите, чтобы изменить порядок", "ドラッグして並べ替え", "Arraste para reorganizar", "Zum Anordnen ziehen", "Trascina per riordinare", "Seret untuk mengatur", "Перетягніть, щоб змінити порядок", "क्रम बदलने के लिए खींचें"],
+  "Menu saved": ["Menú guardado", "Menu enregistré", "菜单已保存", "Đã lưu menu", "메뉴 저장됨", "Na-save ang menu", "Меню сохранено", "メニューを保存しました", "Menu salvo", "Menü gespeichert", "Menu salvato", "Menu disimpan", "Меню збережено", "मेन्यू सेव हुआ"],
   "Add a section": ["Agregar una sección", "Ajouter une section", "添加栏目", "Thêm mục", "섹션 추가", "Magdagdag ng section", "Добавить раздел", "セクションを追加", "Adicionar seção", "Bereich hinzufügen", "Aggiungi una sezione", "Tambah bagian", "Додати розділ", "सेक्शन जोड़ें"],
   "From Biz Studio": ["De Biz Studio", "De Biz Studio", "来自 Biz Studio", "Từ Biz Studio", "Biz Studio에서", "Mula sa Biz Studio", "Из Biz Studio", "Biz Studio から", "Do Biz Studio", "Aus Biz Studio", "Da Biz Studio", "Dari Biz Studio", "З Biz Studio", "Biz Studio से"],
   "Pages that aren't in your menu yet. Tap one to add it.": ["Páginas que aún no están en tu menú. Toca una para agregarla.", "Les pages qui ne sont pas encore dans votre menu. Touchez-en une pour l'ajouter.", "还不在菜单里的页面。点一下就能添加。", "Các trang chưa có trong menu. Chạm vào để thêm.", "아직 메뉴에 없는 페이지예요. 눌러서 추가하세요.", "Mga page na wala pa sa menu mo. I-tap para idagdag.", "Страницы, которых ещё нет в меню. Нажмите, чтобы добавить.", "まだメニューにないページです。タップして追加。", "Páginas que ainda não estão no seu menu. Toque para adicionar.", "Seiten, die noch nicht in deinem Menü sind. Tippe zum Hinzufügen.", "Pagine non ancora nel tuo menu. Tocca per aggiungerla.", "Halaman yang belum ada di menu. Ketuk untuk menambah.", "Сторінки, яких ще немає в меню. Натисніть, щоб додати.", "जो पेज अभी मेन्यू में नहीं हैं। जोड़ने के लिए टैप करें।"],
@@ -2444,6 +2448,7 @@ function showMenuOptions(section, x, y) {
   const items = [
     { icon: 'popout', text: 'Open', go: function () { currentSection = section.id; showMenu(); showPage(); } },
     own ? { icon: 'sliders', text: 'Edit page', go: function () { editUserPage(own); } } : null,
+    { icon: 'grip', text: 'Rearrange menu', go: startRearrange },
     { icon: 'trash', text: own ? 'Delete page' : 'Remove from menu', danger: true, go: function () { removePage(section.id); } },
   ].filter(Boolean);
   items.forEach(function (item) {
@@ -2652,9 +2657,12 @@ function menuOrder() {
 }
 
 // Draws the menu on the left, in groups
+let rearranging = false; // true while they're dragging pages around in the menu
+
 function showMenu() {
   const menu = document.getElementById('menu');
   menu.innerHTML = '';
+  if (rearranging) { showRearrange(menu); return; }
 
   menuGroups().forEach(function (group) {
     if (group.label) {
@@ -2675,10 +2683,105 @@ function showMenu() {
   addPage.addEventListener('click', function () { closeMobileMenu(); addSection(); });
   menu.appendChild(addPage);
 
+  // Rearrange: drag the pages into a new order
+  const move = document.createElement('button');
+  move.className = 'nav-rearrange';
+  move.innerHTML = icon('grip') + '<span>Rearrange menu</span>';
+  move.addEventListener('click', startRearrange);
+  menu.appendChild(move);
+
   const bottom = document.createElement('div');
   bottom.className = 'nav-bottom';
   bottom.appendChild(makeMenuButton(findSection('settings')));
   menu.appendChild(bottom);
+}
+
+// =========================================
+// REARRANGE THE MENU
+// Each page gets a handle to drag it up or down (mouse, finger, or arrow keys).
+// The new order is saved the same way as Settings > Your menu.
+// =========================================
+function startRearrange() {
+  closeMenuOptions();
+  rearranging = true;
+  if (PHONE_SCREEN.matches) openMobileMenu();
+  showMenu();
+  const first = document.querySelector('.rearrange-handle');
+  if (first) first.focus();
+}
+function stopRearrange() {
+  rearranging = false;
+  showMenu();
+  showUndo('Menu saved', null);
+}
+function saveMenuOrder(ids) {
+  const c = custom();
+  const menu = c.menu || {};
+  menu.order = ids.concat(allMenuIds().filter(function (id) { return !ids.includes(id); }));
+  c.menu = menu;
+  saveProfile();
+}
+function showRearrange(menu) {
+  const head = document.createElement('div');
+  head.className = 'rearrange-head';
+  head.innerHTML = '<span>Drag to rearrange</span><button type="button" class="btn small">Done</button>';
+  head.querySelector('button').addEventListener('click', stopRearrange);
+  menu.appendChild(head);
+
+  const ids = menuGroups().flatMap(function (g) { return g.items; }).filter(function (id) { return id !== 'myday' && id !== 'settings'; });
+  const list = document.createElement('div');
+  list.className = 'rearrange-list';
+  list.setAttribute('role', 'list');
+  menu.appendChild(list);
+  function currentIds() { return Array.from(list.children).map(function (r) { return r.dataset.id; }); }
+
+  ids.forEach(function (id) {
+    const section = findSection(id);
+    const row = document.createElement('div');
+    row.className = 'nav-item rearrange-row ' + sectionColor(id);
+    row.dataset.id = id;
+    row.setAttribute('role', 'listitem');
+    row.innerHTML = '<button type="button" class="rearrange-handle">' + icon('grip') + '</button>' +
+      '<span class="nav-icon">' + icon(section.icon) + '</span><span class="nav-text"></span>';
+    row.querySelector('.nav-text').textContent = say(section.label);
+    if (section.own) row.querySelector('.nav-text').dataset.ownWords = '';
+    const handle = row.querySelector('.rearrange-handle');
+    handle.setAttribute('aria-label', 'Move ' + say(section.label) + '. Use the up and down arrow keys.');
+
+    // Keyboard: arrow keys move it one spot
+    handle.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      if (e.key === 'ArrowUp' && row.previousElementSibling) list.insertBefore(row, row.previousElementSibling);
+      if (e.key === 'ArrowDown' && row.nextElementSibling) list.insertBefore(row.nextElementSibling, row);
+      handle.focus();
+      saveMenuOrder(currentIds());
+    });
+
+    // Mouse or finger: hold the handle and drag
+    handle.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      row.classList.add('dragging');
+      // Listen on the whole page: moving the row would make the handle lose track of the drag
+      function move(ev) {
+        const others = Array.from(list.children).filter(function (r) { return r !== row; });
+        const below = others.find(function (r) { const b = r.getBoundingClientRect(); return ev.clientY < b.top + b.height / 2; });
+        if (below) { if (below !== row.nextElementSibling) list.insertBefore(row, below); }
+        else if (list.lastElementChild !== row) list.appendChild(row);
+      }
+      function end() {
+        row.classList.remove('dragging');
+        document.removeEventListener('pointermove', move);
+        document.removeEventListener('pointerup', end);
+        document.removeEventListener('pointercancel', end);
+        saveMenuOrder(currentIds());
+      }
+      document.addEventListener('pointermove', move);
+      document.addEventListener('pointerup', end);
+      document.addEventListener('pointercancel', end);
+    });
+    list.appendChild(row);
+  });
 }
 
 // "Good morning" / "Good afternoon" / "Good evening"
