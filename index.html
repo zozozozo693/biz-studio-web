@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&family=Lora:ital,wght@0,700;1,700&family=Nunito:wght@800&family=Fredoka:wght@600&family=Playfair+Display:wght@700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers get the new file after an update. Change it whenever you change a file. -->
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 
@@ -43,6 +43,10 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <span class="mobile-title" id="mobile-title"></span>
+      <button type="button" class="bell-btn" aria-label="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <span class="bell-count" hidden></span>
+      </button>
     </header>
     <div class="menu-backdrop" id="menu-backdrop" hidden></div>
     <aside class="sidebar" id="sidebar">
@@ -54,7 +58,7 @@
             <path d="M12 1l3 7 7 1-5 5 1.5 8L12 18l-6.5 4L7 14 2 9l7-1z"/>
           </svg>
         </div>
-      </div>
+        </div>
       <nav id="menu"></nav>
     </aside>
 
@@ -62,7 +66,7 @@
   </div>
 
   <!-- Logging in comes first (auth.js), then it opens the app (app.js) -->
-  <script src="firebase-config.js?v=14"></script>
-  <script src="auth.js?v=14"></script>
+  <script src="firebase-config.js?v=16"></script>
+  <script src="auth.js?v=16"></script>
 </body>
 </html>
