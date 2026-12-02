@@ -919,6 +919,14 @@ const EXTRA_TEXT = {
   "Grow my business": ["Hacer crecer mi negocio", "Développer mon entreprise", "发展我的生意", "Phát triển việc kinh doanh", "사업 키우기", "Palaguin ang negosyo ko", "Развивать мой бизнес", "ビジネスを伸ばす", "Fazer meu negócio crescer", "Mein Geschäft wachsen lassen", "Far crescere la mia attività", "Mengembangkan usahaku", "Розвивати мій бізнес", "अपना व्यवसाय बढ़ाएँ"],
   "Find places to sell and look professional": ["Encuentra dónde vender y luce profesional", "Trouvez où vendre et ayez l'air pro", "找到销售的地方，看起来更专业", "Tìm nơi bán hàng và trông chuyên nghiệp", "팔 곳을 찾고 전문적으로 보여요", "Maghanap ng mabebentahan at magmukhang propesyonal", "Находите, где продавать, и выглядите профессионально", "売る場所を見つけて、プロらしく見せる", "Encontre onde vender e pareça profissional", "Orte zum Verkaufen finden und professionell wirken", "Trova dove vendere e sembra professionale", "Temukan tempat berjualan dan tampil profesional", "Знаходьте, де продавати, і виглядайте професійно", "बेचने की जगहें ढूँढें और प्रोफ़ेशनल दिखें"],
   "Pick one or more. Biz Studio puts those pages first and gives you tips.": ["Elige una o más. Biz Studio pone esas páginas primero y te da consejos.", "Choisissez-en un ou plusieurs. Biz Studio met ces pages en premier et vous donne des conseils.", "选一个或多个。Biz Studio 会把这些页面放在前面并给你建议。", "Chọn một hoặc nhiều. Biz Studio sẽ đưa các trang đó lên đầu và gợi ý cho bạn.", "하나 이상 고르세요. Biz Studio가 그 페이지를 먼저 보여 주고 팁을 드려요.", "Pumili ng isa o higit pa. Uunahin ng Biz Studio ang mga page na iyon at bibigyan ka ng tips.", "Выберите одно или несколько. Biz Studio покажет эти страницы первыми и даст советы.", "1つ以上選んでください。Biz Studioがそのページを先に表示し、ヒントを出します。", "Escolha um ou mais. O Biz Studio coloca essas páginas primeiro e dá dicas.", "Wähle eins oder mehr. Biz Studio zeigt diese Seiten zuerst und gibt dir Tipps.", "Scegline uno o più. Biz Studio mette prima quelle pagine e ti dà consigli.", "Pilih satu atau lebih. Biz Studio menaruh halaman itu di depan dan memberi tips.", "Оберіть одне чи кілька. Biz Studio покаже ці сторінки першими й дасть поради.", "एक या ज़्यादा चुनें। Biz Studio वे पेज पहले दिखाएगा और सुझाव देगा।"],
+  "Pick one to start. You can change anything later.": ["Elige una para empezar. Puedes cambiar todo después.", "Choisissez-en une pour commencer. Vous pourrez tout changer plus tard.", "选一个开始。之后可以随时修改。", "Chọn một để bắt đầu. Bạn có thể sửa sau.", "하나를 골라 시작하세요. 나중에 언제든 바꿀 수 있어요.", "Pumili ng isa para magsimula. Puwede mong baguhin mamaya.", "Выберите, с чего начать. Изменить можно потом.", "1つ選んで始めましょう。あとで何でも変えられます。", "Escolha uma para começar. Você pode mudar tudo depois.", "Wähle eine zum Start. Du kannst später alles ändern.", "Scegline una per iniziare. Puoi cambiare tutto dopo.", "Pilih satu untuk mulai. Kamu bisa mengubahnya nanti.", "Оберіть, з чого почати. Змінити можна пізніше.", "शुरू करने के लिए एक चुनें। बाद में कुछ भी बदल सकते हैं।"],
+  "Blank page": ["Página en blanco", "Page vierge", "空白页面", "Trang trống", "빈 페이지", "Blangkong page", "Пустая страница", "白紙のページ", "Página em branco", "Leere Seite", "Pagina vuota", "Halaman kosong", "Порожня сторінка", "खाली पेज"],
+  "Pick the kind of page and name it yourself": ["Elige el tipo de página y ponle nombre", "Choisissez le type de page et nommez-la", "自己选页面类型并命名", "Tự chọn loại trang và đặt tên", "페이지 종류를 고르고 이름을 직접 지어요", "Piliin ang uri ng page at pangalanan ito", "Выберите вид страницы и назовите её сами", "ページの種類を選んで、自分で名前をつける", "Escolha o tipo de página e dê um nome", "Wähle die Art der Seite und benenne sie selbst", "Scegli il tipo di pagina e dalle un nome", "Pilih jenis halaman dan beri nama sendiri", "Оберіть вид сторінки й назвіть її самі", "पेज का प्रकार चुनें और खुद नाम दें"],
+  "More options": ["Más opciones", "Plus d'options", "更多选项", "Thêm lựa chọn", "더 보기", "Iba pang pagpipilian", "Больше вариантов", "その他のオプション", "Mais opções", "Mehr Optionen", "Altre opzioni", "Opsi lainnya", "Більше варіантів", "और विकल्प"],
+  "Fewer options": ["Menos opciones", "Moins d'options", "收起选项", "Ít lựa chọn hơn", "간단히 보기", "Mas kaunting pagpipilian", "Меньше вариантов", "閉じる", "Menos opções", "Weniger Optionen", "Meno opzioni", "Lebih sedikit opsi", "Менше варіантів", "कम विकल्प"],
+  "Turn on a Biz Studio page": ["Activa una página de Biz Studio", "Activer une page Biz Studio", "打开一个 Biz Studio 页面", "Bật một trang của Biz Studio", "Biz Studio 페이지 켜기", "I-on ang isang page ng Biz Studio", "Включить страницу Biz Studio", "Biz Studioのページをオンにする", "Ativar uma página do Biz Studio", "Eine Biz-Studio-Seite einschalten", "Attiva una pagina di Biz Studio", "Nyalakan halaman Biz Studio", "Увімкнути сторінку Biz Studio", "Biz Studio का पेज चालू करें"],
+  "More ready-made pages": ["Más páginas listas", "Autres pages prêtes", "更多现成页面", "Thêm trang có sẵn", "다른 바로 쓰기 페이지", "Iba pang handang page", "Другие готовые страницы", "その他のすぐ使えるページ", "Mais páginas prontas", "Weitere fertige Seiten", "Altre pagine pronte", "Halaman siap pakai lainnya", "Інші готові сторінки", "और तैयार पेज"],
+  "Blank pages": ["Páginas en blanco", "Pages vierges", "空白页面", "Trang trống", "빈 페이지", "Mga blangkong page", "Пустые страницы", "白紙のページ", "Páginas em branco", "Leere Seiten", "Pagine vuote", "Halaman kosong", "Порожні сторінки", "खाली पेज"],
   "Add a section": ["Agregar una sección", "Ajouter une section", "添加栏目", "Thêm mục", "섹션 추가", "Magdagdag ng section", "Добавить раздел", "セクションを追加", "Adicionar seção", "Bereich hinzufügen", "Aggiungi una sezione", "Tambah bagian", "Додати розділ", "सेक्शन जोड़ें"],
   "From Biz Studio": ["De Biz Studio", "De Biz Studio", "来自 Biz Studio", "Từ Biz Studio", "Biz Studio에서", "Mula sa Biz Studio", "Из Biz Studio", "Biz Studio から", "Do Biz Studio", "Aus Biz Studio", "Da Biz Studio", "Dari Biz Studio", "З Biz Studio", "Biz Studio से"],
   "Pages that aren't in your menu yet. Tap one to add it.": ["Páginas que aún no están en tu menú. Toca una para agregarla.", "Les pages qui ne sont pas encore dans votre menu. Touchez-en une pour l'ajouter.", "还不在菜单里的页面。点一下就能添加。", "Các trang chưa có trong menu. Chạm vào để thêm.", "아직 메뉴에 없는 페이지예요. 눌러서 추가하세요.", "Mga page na wala pa sa menu mo. I-tap para idagdag.", "Страницы, которых ещё нет в меню. Нажмите, чтобы добавить.", "まだメニューにないページです。タップして追加。", "Páginas que ainda não estão no seu menu. Toque para adicionar.", "Seiten, die noch nicht in deinem Menü sind. Tippe zum Hinzufügen.", "Pagine non ancora nel tuo menu. Tocca per aggiungerla.", "Halaman yang belum ada di menu. Ketuk untuk menambah.", "Сторінки, яких ще немає в меню. Натисніть, щоб додати.", "जो पेज अभी मेन्यू में नहीं हैं। जोड़ने के लिए टैप करें।"],
@@ -10711,59 +10719,38 @@ function editWordList(options) {
 
 // Add a section: pick one of the app's pages that isn't in the menu,
 // or make a page of their own (checklist, list or writing page)
+// A simple list: a few ready-made pages, then each kind of page to make your own
 function addSection() {
-  const off = allMenuIds().filter(function (id) { return id.indexOf('page-') !== 0 && hiddenSections().includes(id) && findSection(id); });
   openWindow({
     title: 'Add a section',
     saveLabel: 'Done',
-    wide: true,
-    html: '<div class="add-section-app"><p class="label">From Biz Studio</p><p class="window-help">Pages that aren\'t in your menu yet. Tap one to add it.</p><div class="add-section-list" id="add-app"></div></div>' +
-      '<div class="add-section-ready"><p class="label">Ready-made</p><p class="window-help">Tap one and it\'s ready to use. You can change anything later.</p><div class="pg-kinds" id="add-ready"></div></div>' +
-      '<p class="label">Make your own</p><div class="pg-kinds" id="add-own"></div>',
+    html: '<div class="add-group add-ready-group"><p class="label">Ready-made</p><div class="add-list" id="add-ready"></div></div>' +
+      '<p class="label">Make your own</p><div class="add-list" id="add-own"></div>',
     fill: function (box) {
       box.querySelector('#window-save').hidden = true;
       box.querySelector('#window-cancel').textContent = 'Close';
       function done() { box.close(); box.remove(); }
-      // The app's own pages that are hidden
-      const appList = box.querySelector('#add-app');
-      if (!off.length) box.querySelector('.add-section-app').hidden = true;
-      off.forEach(function (id) {
-        const section = findSection(id);
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = 'menu-edit-row ' + sectionColor(id);
-        row.innerHTML = '<span class="nav-icon">' + icon(section.icon) + '</span><span class="menu-edit-name"></span><span class="row-arrow">' + icon('plus') + '</span>';
-        row.querySelector('.menu-edit-name').textContent = say(section.label);
-        row.addEventListener('click', function () {
-          showSection(id);
-          done();
-          currentSection = id;
-          showMenu();
-          showPage();
-          window.scrollTo(0, 0);
-          showUndo(say(section.label) + ' added', function () {
-            hideSection(id);
-            if (currentSection === id) currentSection = 'myday';
-            showMenu();
-            showPage();
-          });
-        });
-        appList.appendChild(row);
-      });
-      // Ready-made pages
-      const ready = box.querySelector('#add-ready');
-      const starters = pageStarters();
-      if (!starters.length) box.querySelector('.add-section-ready').hidden = true;
-      starters.forEach(function (s) {
+      // One row: icon, name, a short line, and a + on the right
+      function row(color, iconName, name, text, go) {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'pg-kind pg-starter ' + s.color;
-        b.innerHTML = '<span class="pg-kind-icon">' + icon(s.icon) + '</span><b></b><span></span>';
-        b.querySelector('b').textContent = s.name;
-        b.querySelector('span:last-child').textContent = s.text;
-        b.addEventListener('click', function () {
-          done();
-          const p = makeStarterPage(s);
+        b.className = 'add-row ' + color;
+        b.innerHTML = '<span class="nav-icon">' + icon(iconName) + '</span>' +
+          '<span class="row-text"><strong></strong><span class="row-value"></span></span>' +
+          '<span class="add-row-plus">' + icon('plus') + '</span>';
+        b.querySelector('strong').textContent = name;
+        b.querySelector('.row-value').textContent = text;
+        b.addEventListener('click', function () { done(); go(); });
+        return b;
+      }
+
+      // Ready-made: just a few
+      const ready = box.querySelector('#add-ready');
+      const starters = pageStarters().filter(function (st) { return QUICK_STARTERS.includes(st.name) || st === TYPE_STARTERS[realType()]; }).slice(0, 3);
+      if (!starters.length) box.querySelector('.add-ready-group').hidden = true;
+      starters.forEach(function (st) {
+        ready.appendChild(row(st.color, st.icon, st.name, st.text, function () {
+          const p = makeStarterPage(st);
           currentSection = 'page-' + p.id;
           showMenu();
           showPage();
@@ -10775,25 +10762,20 @@ function addSection() {
             showMenu();
             showPage();
           });
-        });
-        ready.appendChild(b);
+        }));
       });
-      // A page of their own
+
+      // Make your own: each kind of page
       const own = box.querySelector('#add-own');
       PAGE_KINDS.forEach(function (k) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'pg-kind';
-        b.innerHTML = '<span class="pg-kind-icon">' + icon(k.icon) + '</span><b></b><span></span>';
-        b.querySelector('b').textContent = k.label;
-        b.querySelector('span:last-child').textContent = k.text;
-        b.addEventListener('click', function () { done(); editUserPage(null, k.id); });
-        own.appendChild(b);
+        own.appendChild(row('lilac', k.icon, k.label, k.text, function () { editUserPage(null, k.id); }));
       });
     },
     onSave: function () { },
   });
 }
+// The general ready-made pages offered in Add a section (with the one that fits the business)
+const QUICK_STARTERS = ['Vendors', 'Savings goal', 'My links'];
 
 // Put one of the app's pages in the menu, or take it out (the same as the switches in Your menu)
 function showSection(id) {
