@@ -946,6 +946,9 @@ const EXTRA_TEXT = {
   "Notifications, {n} new": ["Notificaciones, {n} nuevas", "Notifications, {n} nouvelles", "通知，{n} 条新消息", "Thông báo, {n} mới", "알림, 새 알림 {n}개", "Mga notification, {n} bago", "Уведомления, новых: {n}", "お知らせ、新着{n}件", "Notificações, {n} novas", "Mitteilungen, {n} neu", "Notifiche, {n} nuove", "Notifikasi, {n} baru", "Сповіщення, нових: {n}", "सूचनाएँ, {n} नई"],
   "You're all caught up!": ["¡Estás al día!", "Vous êtes à jour !", "都处理好了！", "Bạn đã xong hết rồi!", "모두 확인했어요!", "Tapos na lahat!", "Всё сделано!", "全部確認しました！", "Tudo em dia!", "Alles erledigt!", "Sei in pari!", "Semua sudah beres!", "Усе зроблено!", "सब हो गया!"],
   "Nothing needs you right now.": ["Nada te necesita ahora.", "Rien ne vous attend pour le moment.", "现在没有需要你处理的事。", "Hiện không có việc gì cần bạn.", "지금은 할 일이 없어요.", "Walang kailangan sa iyo ngayon.", "Сейчас ничего не нужно.", "今は何もありません。", "Nada precisa de você agora.", "Gerade braucht dich nichts.", "Niente richiede la tua attenzione ora.", "Tidak ada yang perlu dikerjakan sekarang.", "Зараз нічого не потрібно.", "अभी कुछ नहीं करना है।"],
+  "Link title": ["Título del enlace", "Titre du lien", "链接标题", "Tiêu đề liên kết", "링크 제목", "Pamagat ng link", "Название ссылки", "リンクのタイトル", "Título do link", "Linktitel", "Titolo del link", "Judul tautan", "Назва посилання", "लिंक का शीर्षक"],
+  "URL": ["URL", "URL", "网址", "URL", "URL", "URL", "URL", "URL", "URL", "URL", "URL", "URL", "URL", "URL"],
+  "Please enter a valid URL.": ["Ingresa una URL válida.", "Veuillez saisir une URL valide.", "请输入有效的网址。", "Vui lòng nhập URL hợp lệ.", "올바른 URL을 입력하세요.", "Maglagay ng wastong URL.", "Введите правильный URL.", "有効なURLを入力してください。", "Digite uma URL válida.", "Bitte gib eine gültige URL ein.", "Inserisci un URL valido.", "Masukkan URL yang valid.", "Введіть правильну URL-адресу.", "कृपया सही URL डालें।"],
   "Add a section": ["Agregar una sección", "Ajouter une section", "添加栏目", "Thêm mục", "섹션 추가", "Magdagdag ng section", "Добавить раздел", "セクションを追加", "Adicionar seção", "Bereich hinzufügen", "Aggiungi una sezione", "Tambah bagian", "Додати розділ", "सेक्शन जोड़ें"],
   "From Biz Studio": ["De Biz Studio", "De Biz Studio", "来自 Biz Studio", "Từ Biz Studio", "Biz Studio에서", "Mula sa Biz Studio", "Из Biz Studio", "Biz Studio から", "Do Biz Studio", "Aus Biz Studio", "Da Biz Studio", "Dari Biz Studio", "З Biz Studio", "Biz Studio से"],
   "Pages that aren't in your menu yet. Tap one to add it.": ["Páginas que aún no están en tu menú. Toca una para agregarla.", "Les pages qui ne sont pas encore dans votre menu. Touchez-en une pour l'ajouter.", "还不在菜单里的页面。点一下就能添加。", "Các trang chưa có trong menu. Chạm vào để thêm.", "아직 메뉴에 없는 페이지예요. 눌러서 추가하세요.", "Mga page na wala pa sa menu mo. I-tap para idagdag.", "Страницы, которых ещё нет в меню. Нажмите, чтобы добавить.", "まだメニューにないページです。タップして追加。", "Páginas que ainda não estão no seu menu. Toque para adicionar.", "Seiten, die noch nicht in deinem Menü sind. Tippe zum Hinzufügen.", "Pagine non ancora nel tuo menu. Tocca per aggiungerla.", "Halaman yang belum ada di menu. Ketuk untuk menambah.", "Сторінки, яких ще немає в меню. Натисніть, щоб додати.", "जो पेज अभी मेन्यू में नहीं हैं। जोड़ने के लिए टैप करें।"],
@@ -10774,9 +10777,9 @@ function cleanLink(text) {
 function drawUserLinks(body, p) {
   p.links = p.links || [];
   body.innerHTML = `
-    <form class="pg-add pg-link-add">
-      <input class="input" autocomplete="off" placeholder="Name, like Instagram" aria-label="Name">
-      <input class="input" autocomplete="off" inputmode="url" placeholder="Link, like instagram.com/yourname" aria-label="Link">
+    <form class="pg-add pg-link-add" novalidate>
+      <input class="input" autocomplete="off" placeholder="Link title" aria-label="Link title">
+      <input class="input" type="url" autocomplete="url" inputmode="url" placeholder="https://" aria-label="URL">
       <button class="btn with-icon" type="submit">${icon('plus')}<span>Add</span></button>
     </form>
     <p class="error pg-link-error" role="alert"></p>
@@ -10816,7 +10819,7 @@ function drawUserLinks(body, p) {
     e.preventDefault();
     error.textContent = '';
     const url = cleanLink(inputs[1].value);
-    if (!url) { error.textContent = 'Put in a real link, like instagram.com/yourname'; inputs[1].focus(); return; }
+    if (!url) { error.textContent = 'Please enter a valid URL.'; inputs[1].focus(); return; }
     const name = inputs[0].value.trim() || url.replace(/^(https?:\/\/|mailto:)(www\.)?/, '').split(/[/?#]/)[0];
     p.links.push({ id: newId('l'), name: name, url: url });
     savePages();
