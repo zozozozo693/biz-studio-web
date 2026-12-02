@@ -10719,38 +10719,37 @@ function editWordList(options) {
 
 // Add a section: pick one of the app's pages that isn't in the menu,
 // or make a page of their own (checklist, list or writing page)
+// A simple list: a few ready-made pages, then each kind of page to make your own
 function addSection() {
-  const off = allMenuIds().filter(function (id) { return id.indexOf('page-') !== 0 && hiddenSections().includes(id) && findSection(id); });
-  const starters = pageStarters();
-  const quick = starters.slice(0, 3);   // the first ones fit this business best
-  const moreStarters = starters.slice(3);
   openWindow({
     title: 'Add a section',
     saveLabel: 'Done',
-    wide: true,
-    html: '<p class="window-help">Pick one to start. You can change anything later.</p>' +
-      '<div class="add-quick" id="add-quick"></div>' +
-      '<button type="button" class="link-btn add-more-btn" aria-expanded="false" aria-controls="add-more"><span>More options</span>' + icon('chevron') + '</button>' +
-      '<div class="add-more" id="add-more" hidden>' +
-        '<div class="add-more-app"><p class="label">Turn on a Biz Studio page</p><div class="add-section-list" id="add-app"></div></div>' +
-        '<div class="add-more-ready"><p class="label">More ready-made pages</p><div class="pg-kinds" id="add-ready"></div></div>' +
-        '<p class="label">Blank pages</p><div class="pg-kinds" id="add-own"></div>' +
-      '</div>',
+    html: '<div class="add-group add-ready-group"><p class="label">Ready-made</p><div class="add-list" id="add-ready"></div></div>' +
+      '<p class="label">Make your own</p><div class="add-list" id="add-own"></div>',
     fill: function (box) {
       box.querySelector('#window-save').hidden = true;
       box.querySelector('#window-cancel').textContent = 'Close';
       function done() { box.close(); box.remove(); }
-
-      // A card for a ready-made page: one tap makes it
-      function starterCard(st, big) {
+      // One row: icon, name, a short line, and a + on the right
+      function row(color, iconName, name, text, go) {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'pg-kind pg-starter ' + st.color + (big ? ' add-quick-card' : '');
-        b.innerHTML = '<span class="pg-kind-icon">' + icon(st.icon) + '</span><b></b><span></span>';
-        b.querySelector('b').textContent = st.name;
-        b.querySelector('span:last-child').textContent = st.text;
-        b.addEventListener('click', function () {
-          done();
+        b.className = 'add-row ' + color;
+        b.innerHTML = '<span class="nav-icon">' + icon(iconName) + '</span>' +
+          '<span class="row-text"><strong></strong><span class="row-value"></span></span>' +
+          '<span class="add-row-plus">' + icon('plus') + '</span>';
+        b.querySelector('strong').textContent = name;
+        b.querySelector('.row-value').textContent = text;
+        b.addEventListener('click', function () { done(); go(); });
+        return b;
+      }
+
+      // Ready-made: just a few
+      const ready = box.querySelector('#add-ready');
+      const starters = pageStarters().filter(function (st) { return QUICK_STARTERS.includes(st.name) || st === TYPE_STARTERS[realType()]; }).slice(0, 3);
+      if (!starters.length) box.querySelector('.add-ready-group').hidden = true;
+      starters.forEach(function (st) {
+        ready.appendChild(row(st.color, st.icon, st.name, st.text, function () {
           const p = makeStarterPage(st);
           currentSection = 'page-' + p.id;
           showMenu();
@@ -10763,75 +10762,20 @@ function addSection() {
             showMenu();
             showPage();
           });
-        });
-        return b;
-      }
-
-      // The first screen: a few suggestions and a blank page
-      const quickBox = box.querySelector('#add-quick');
-      quick.forEach(function (st) { quickBox.appendChild(starterCard(st, true)); });
-      const blank = document.createElement('button');
-      blank.type = 'button';
-      blank.className = 'pg-kind add-quick-card add-blank';
-      blank.innerHTML = '<span class="pg-kind-icon">' + icon('plus') + '</span><b>Blank page</b><span>Pick the kind of page and name it yourself</span>';
-      blank.addEventListener('click', function () { done(); editUserPage(null); });
-      quickBox.appendChild(blank);
-
-      // More options: open and close
-      const moreBtn = box.querySelector('.add-more-btn');
-      const more = box.querySelector('#add-more');
-      moreBtn.addEventListener('click', function () {
-        more.hidden = !more.hidden;
-        moreBtn.setAttribute('aria-expanded', more.hidden ? 'false' : 'true');
-        moreBtn.querySelector('span').textContent = more.hidden ? 'More options' : 'Fewer options';
+        }));
       });
 
-      // The app's own pages that are hidden
-      const appList = box.querySelector('#add-app');
-      if (!off.length) box.querySelector('.add-more-app').hidden = true;
-      off.forEach(function (id) {
-        const section = findSection(id);
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = 'menu-edit-row ' + sectionColor(id);
-        row.innerHTML = '<span class="nav-icon">' + icon(section.icon) + '</span><span class="menu-edit-name"></span><span class="row-arrow">' + icon('plus') + '</span>';
-        row.querySelector('.menu-edit-name').textContent = say(section.label);
-        row.addEventListener('click', function () {
-          showSection(id);
-          done();
-          currentSection = id;
-          showMenu();
-          showPage();
-          window.scrollTo(0, 0);
-          showUndo(say(section.label) + ' added', function () {
-            hideSection(id);
-            if (currentSection === id) currentSection = 'myday';
-            showMenu();
-            showPage();
-          });
-        });
-        appList.appendChild(row);
-      });
-      // The rest of the ready-made pages
-      const ready = box.querySelector('#add-ready');
-      if (!moreStarters.length) box.querySelector('.add-more-ready').hidden = true;
-      moreStarters.forEach(function (st) { ready.appendChild(starterCard(st, false)); });
-      // Blank pages of each kind
+      // Make your own: each kind of page
       const own = box.querySelector('#add-own');
       PAGE_KINDS.forEach(function (k) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'pg-kind';
-        b.innerHTML = '<span class="pg-kind-icon">' + icon(k.icon) + '</span><b></b><span></span>';
-        b.querySelector('b').textContent = k.label;
-        b.querySelector('span:last-child').textContent = k.text;
-        b.addEventListener('click', function () { done(); editUserPage(null, k.id); });
-        own.appendChild(b);
+        own.appendChild(row('lilac', k.icon, k.label, k.text, function () { editUserPage(null, k.id); }));
       });
     },
     onSave: function () { },
   });
 }
+// The general ready-made pages offered in Add a section (with the one that fits the business)
+const QUICK_STARTERS = ['Vendors', 'Savings goal', 'My links'];
 
 // Put one of the app's pages in the menu, or take it out (the same as the switches in Your menu)
 function showSection(id) {
