@@ -2109,7 +2109,8 @@ p.label { margin-top: 0; }
 .buy-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-weight: 600; }
 .buy-line > .input { width: 90px; }
 .buy-line .money-box { width: 120px; }
-.task-dialog .delete-btn { margin-top: 16px; }
+.task-dialog .delete-btn { display: flex; align-items: center; gap: 6px; margin-top: 20px; }
+.delete-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
 /* =========================================
    RECIPES (products)
@@ -4084,3 +4085,22 @@ button.menu-edit-row:hover { background: var(--soft); }
 .page-remove .link-btn { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--muted); }
 .page-remove .link-btn svg { width: 15px; height: 15px; }
 .page-remove .link-btn:hover { color: var(--error); }
+
+/* Right-click menu on pages in the menu */
+.ctx-menu {
+  position: fixed; z-index: 1000; min-width: 190px; padding: 6px;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(20, 22, 40, 0.18);
+  animation: ctx-in 0.12s ease;
+}
+@keyframes ctx-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+.ctx-item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 9px 12px; border: none; border-radius: 9px; background: none;
+  color: var(--ink); font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+}
+.ctx-item svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--muted); }
+.ctx-item:hover, .ctx-item:focus-visible { background: var(--page); outline: none; }
+.ctx-item.danger { color: var(--error); }
+.ctx-item.danger svg { color: var(--error); }
+@media (prefers-reduced-motion: reduce) { .ctx-menu { animation: none; } }
