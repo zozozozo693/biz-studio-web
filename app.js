@@ -966,7 +966,7 @@ const EXTRA_TEXT = {
   "e.g. Skeins": ["p. ej., Madejas", "ex. : Écheveaux", "例如：绞", "VD: Cuộn len", "예: 타래", "hal. Skein", "напр., Мотки", "例：かせ", "ex.: Meadas", "z. B. Stränge", "es. Matasse", "mis. Gulungan", "напр., Мотки", "जैसे: लच्छी"],
   "e.g. {m} for a new mixer": ["p. ej., {m} para una batidora nueva", "ex. : {m} pour un nouveau batteur", "例如：为新搅拌机存{m}", "VD: {m} để mua máy trộn mới", "예: 새 믹서를 위한 {m}", "hal. {m} para sa bagong mixer", "напр., {m} на новый миксер", "例：新しいミキサーのために{m}", "ex.: {m} para uma batedeira nova", "z. B. {m} für einen neuen Mixer", "es. {m} per una planetaria nuova", "mis. {m} untuk mixer baru", "напр., {m} на новий міксер", "जैसे: नए मिक्सर के लिए {m}"],
   "e.g. {n} cakes sold": ["p. ej., {n} pasteles vendidos", "ex. : {n} gâteaux vendus", "例如：卖出 {n} 个蛋糕", "VD: Bán được {n} bánh", "예: 케이크 {n}개 판매", "hal. {n} cake na nabenta", "напр., {n} проданных тортов", "例：ケーキ{n}個販売", "ex.: {n} bolos vendidos", "z. B. {n} verkaufte Kuchen", "es. {n} torte vendute", "mis. {n} kue terjual", "напр., {n} проданих тортів", "जैसे: {n} केक बिके"],
-  "Rearrange menu": ["Reordenar menú", "Réorganiser le menu", "调整菜单顺序", "Sắp xếp lại menu", "메뉴 순서 바꾸기", "Ayusin ang menu", "Изменить порядок меню", "メニューを並べ替え", "Reorganizar menu", "Menü neu anordnen", "Riordina il menu", "Atur ulang menu", "Змінити порядок меню", "मेन्यू का क्रम बदलें"],
+  "Reorder menu": ["Reordenar menú", "Réorganiser le menu", "调整菜单顺序", "Sắp xếp lại menu", "메뉴 순서 바꾸기", "Ayusin ang menu", "Изменить порядок меню", "メニューを並べ替え", "Reorganizar menu", "Menü neu anordnen", "Riordina il menu", "Atur ulang menu", "Змінити порядок меню", "मेन्यू का क्रम बदलें"],
   "Drag to rearrange": ["Arrastra para reordenar", "Faites glisser pour réorganiser", "拖动调整顺序", "Kéo để sắp xếp", "끌어서 순서 바꾸기", "I-drag para ayusin", "Перетащите, чтобы изменить порядок", "ドラッグして並べ替え", "Arraste para reorganizar", "Zum Anordnen ziehen", "Trascina per riordinare", "Seret untuk mengatur", "Перетягніть, щоб змінити порядок", "क्रम बदलने के लिए खींचें"],
   "Menu saved": ["Menú guardado", "Menu enregistré", "菜单已保存", "Đã lưu menu", "메뉴 저장됨", "Na-save ang menu", "Меню сохранено", "メニューを保存しました", "Menu salvo", "Menü gespeichert", "Menu salvato", "Menu disimpan", "Меню збережено", "मेन्यू सेव हुआ"],
   "Ask a question or search everything in your app": ["Haz una pregunta o busca en toda tu app", "Posez une question ou cherchez dans toute l'app", "提问或搜索应用里的所有内容", "Đặt câu hỏi hoặc tìm mọi thứ trong ứng dụng", "질문하거나 앱 전체를 검색하세요", "Magtanong o maghanap sa buong app", "Задайте вопрос или ищите по всему приложению", "質問するか、アプリ内を検索", "Faça uma pergunta ou pesquise em todo o app", "Stell eine Frage oder durchsuche die ganze App", "Fai una domanda o cerca in tutta l'app", "Ajukan pertanyaan atau cari di seluruh aplikasi", "Поставте питання або шукайте в усьому застосунку", "सवाल पूछें या पूरे ऐप में खोजें"],
@@ -2495,7 +2495,7 @@ function showMenuOptions(section, x, y) {
   const items = [
     { icon: 'popout', text: 'Open', go: function () { currentSection = section.id; showMenu(); showPage(); } },
     own ? { icon: 'sliders', text: 'Edit page', go: function () { editUserPage(own); } } : null,
-    { icon: 'grip', text: 'Rearrange menu', go: startRearrange },
+    { icon: 'grip', text: 'Reorder menu', go: startRearrange },
     { icon: 'trash', text: own ? 'Delete page' : 'Remove from menu', danger: true, go: function () { removePage(section.id); } },
   ].filter(Boolean);
   items.forEach(function (item) {
@@ -2730,15 +2730,14 @@ function showMenu() {
   addPage.addEventListener('click', function () { closeMobileMenu(); addSection(); });
   menu.appendChild(addPage);
 
-  // Rearrange: drag the pages into a new order
-  const move = document.createElement('button');
-  move.className = 'nav-rearrange';
-  move.innerHTML = icon('grip') + '<span>Rearrange menu</span>';
-  move.addEventListener('click', startRearrange);
-  menu.appendChild(move);
-
+  // At the bottom: Reorder menu (drag the pages into a new order), then Settings
   const bottom = document.createElement('div');
   bottom.className = 'nav-bottom';
+  const move = document.createElement('button');
+  move.className = 'nav-rearrange';
+  move.innerHTML = icon('grip') + '<span>Reorder menu</span>';
+  move.addEventListener('click', startRearrange);
+  bottom.appendChild(move);
   bottom.appendChild(makeMenuButton(findSection('settings')));
   menu.appendChild(bottom);
 }
