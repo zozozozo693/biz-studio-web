@@ -4233,3 +4233,35 @@ button.menu-edit-row:hover { background: var(--soft); }
   .notify-panel { left: 8px; right: 8px; width: auto; top: calc(62px + env(safe-area-inset-top)); }
 }
 @media (prefers-reduced-motion: reduce) { .notify-panel { animation: none; } }
+
+/* =========================================
+   REARRANGE THE MENU
+   ========================================= */
+.nav-rearrange {
+  display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 6px; padding: 6px 10px;
+  border: none; border-radius: 10px; background: none; color: var(--muted);
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.nav-rearrange:hover { color: var(--ink); background: var(--page); }
+.nav-rearrange svg { width: 16px; height: 16px; }
+.nav-rearrange svg circle, .rearrange-handle svg circle, .ctx-item svg circle { fill: currentColor; stroke: none; }
+.rearrange-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin: 4px 0 10px; padding: 0 2px 0 8px; color: var(--muted); font-size: 13px; font-weight: 700;
+}
+.rearrange-head .btn.small { padding: 7px 16px; }
+.rearrange-list { display: flex; flex-direction: column; gap: 4px; }
+.rearrange-row {
+  gap: 6px; padding-left: 2px; cursor: default;
+  background: var(--surface); border: 1.5px solid var(--line);
+}
+.rearrange-row:hover { background: var(--surface); }
+.rearrange-row.dragging { border-color: var(--ink); box-shadow: 0 8px 20px rgba(20, 22, 40, 0.15); position: relative; z-index: 2; }
+.rearrange-handle {
+  display: grid; place-items: center; width: 32px; height: 36px; flex-shrink: 0;
+  border: none; border-radius: 8px; background: none; color: var(--muted);
+  cursor: grab; touch-action: none;
+}
+.rearrange-handle:active { cursor: grabbing; color: var(--ink); }
+.rearrange-handle:focus-visible { outline: 2px solid var(--ink); color: var(--ink); }
+.rearrange-handle svg { width: 18px; height: 18px; }
