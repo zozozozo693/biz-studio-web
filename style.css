@@ -3876,8 +3876,14 @@ button.menu-edit-row:hover { background: var(--soft); }
 .pg-starter .pg-kind-icon { background: var(--soft); color: var(--strong); }
 
 /* Goal tracker page */
-.pg-goal-wrap .pg-goal-kind { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 12px; }
-.pg-goal-wrap .input { max-width: 200px; }
+.pg-goal-setup { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 24px; }
+.pg-goal-target { flex: 1; min-width: 160px; max-width: 240px; }
+.pg-goal-input { position: relative; }
+.pg-goal-input .input { max-width: none; }
+.pg-goal-dollar { display: none; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 700; pointer-events: none; }
+.pg-goal-input.money .pg-goal-dollar { display: block; }
+.pg-goal-input.money .input { padding-left: 30px; }
+.pg-goal-hint { margin: 8px 0 0; }
 .pg-goal {
   padding: 20px 22px; margin-bottom: 18px; border-radius: 20px;
   background: linear-gradient(150deg, var(--soft), var(--surface) 70%); border: 1.5px solid var(--line);
@@ -4062,3 +4068,19 @@ button.menu-edit-row:hover { background: var(--soft); }
 .add-row:hover .add-row-plus { background: var(--ink); color: #fff; }
 .add-row .nav-icon { width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0; }
 .add-row .row-value { white-space: normal; overflow: visible; text-overflow: clip; }
+
+/* Page maker: icon and color tucked behind one button */
+.pg-look-btn {
+  display: inline-flex; align-items: center; gap: 10px; margin: 18px 0 4px;
+  padding: 6px 12px 6px 6px; border: 1.5px solid var(--line); border-radius: 12px;
+  background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer;
+}
+.pg-look-btn:hover { border-color: var(--ink); }
+.pg-look-now { width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0; }
+.pg-look { margin-top: 12px; }
+
+/* Remove this page, at the bottom of each page */
+.page-remove { margin-top: 40px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.page-remove .link-btn { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--muted); }
+.page-remove .link-btn svg { width: 15px; height: 15px; }
+.page-remove .link-btn:hover { color: var(--error); }
