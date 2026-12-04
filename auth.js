@@ -38,7 +38,7 @@
       screen.querySelector('.auth-splash-text').textContent = 'Opening your businesses...';
     }
     const script = document.createElement('script');
-    script.src = 'app.js?v=29'; // the same number as in index.html
+    script.src = 'app.js?v=30'; // the same number as in index.html
     script.onload = function () { if (screen) screen.remove(); };
     document.body.appendChild(script);
   }
