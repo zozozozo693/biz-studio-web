@@ -4448,3 +4448,5 @@ html[data-mode="dark"] .mobile-bar { background: color-mix(in srgb, var(--surfac
 .more-open .nav-icon { width: 34px; height: 34px; border-radius: 10px; }
 .more-name { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { .more-tile { transition: none; } }
+.more-group + .more-group { margin-top: 20px; }
+.more-group .tips-title { margin-bottom: 8px; }
