@@ -1068,6 +1068,11 @@ const EXTRA_TEXT = {
   "A quick look at where everything is": ["Un vistazo rápido a dónde está todo", "Un aperçu rapide de l'emplacement de tout", "快速看看各项功能在哪里", "Xem nhanh mọi thứ ở đâu", "모든 게 어디 있는지 빠르게 보기", "Mabilisang tingin kung nasaan ang lahat", "Быстро посмотреть, где что находится", "どこに何があるかをさっと確認", "Uma olhada rápida em onde está tudo", "Ein schneller Überblick, wo alles ist", "Uno sguardo veloce a dove si trova tutto", "Lihat sekilas letak semuanya", "Швидко подивитися, де що знаходиться", "सब कुछ कहाँ है, एक झलक"],
   "Skip tour": ["Saltar recorrido", "Passer la visite", "跳过导览", "Bỏ qua", "건너뛰기", "Laktawan ang tour", "Пропустить", "スキップ", "Pular tour", "Tour überspringen", "Salta il tour", "Lewati tur", "Пропустити", "टूर छोड़ें"],
   "Next": ["Siguiente", "Suivant", "下一步", "Tiếp", "다음", "Susunod", "Далее", "次へ", "Próximo", "Weiter", "Avanti", "Berikutnya", "Далі", "आगे"],
+  "Light or dark": ["Claro u oscuro", "Clair ou sombre", "浅色或深色", "Sáng hoặc tối", "밝게 또는 어둡게", "Maliwanag o madilim", "Светлая или тёмная", "ライトかダーク", "Claro ou escuro", "Hell oder dunkel", "Chiaro o scuro", "Terang atau gelap", "Світла чи темна", "लाइट या डार्क"],
+  "Light": ["Claro", "Clair", "浅色", "Sáng", "밝게", "Maliwanag", "Светлая", "ライト", "Claro", "Hell", "Chiaro", "Terang", "Світла", "लाइट"],
+  "Dark": ["Oscuro", "Sombre", "深色", "Tối", "어둡게", "Madilim", "Тёмная", "ダーク", "Escuro", "Dunkel", "Scuro", "Gelap", "Темна", "डार्क"],
+  "Colors, font and dark mode": ["Colores, letra y modo oscuro", "Couleurs, police et mode sombre", "颜色、字体和深色模式", "Màu, phông chữ và chế độ tối", "색상, 글꼴, 다크 모드", "Kulay, font at dark mode", "Цвета, шрифт и тёмная тема", "色、フォント、ダークモード", "Cores, fonte e modo escuro", "Farben, Schrift und dunkler Modus", "Colori, carattere e modalità scura", "Warna, font, dan mode gelap", "Кольори, шрифт і темна тема", "रंग, फ़ॉन्ट और डार्क मोड"],
+  "Change your colors and font, turn on dark mode, or take this tour again.": ["Cambia tus colores y letra, activa el modo oscuro o vuelve a hacer este recorrido.", "Changez vos couleurs et police, activez le mode sombre ou refaites cette visite.", "更改颜色和字体、打开深色模式，或重新查看导览。", "Đổi màu và phông chữ, bật chế độ tối, hoặc xem lại chuyến tham quan.", "색과 글꼴을 바꾸고, 다크 모드를 켜거나, 이 안내를 다시 볼 수 있어요.", "Palitan ang kulay at font, i-on ang dark mode, o ulitin ang tour.", "Меняйте цвета и шрифт, включайте тёмную тему или пройдите экскурсию снова.", "色とフォントの変更、ダークモード、このツアーのやり直しができます。", "Mude cores e fonte, ative o modo escuro ou refaça este tour.", "Ändere Farben und Schrift, schalte den dunklen Modus ein oder mach die Tour nochmal.", "Cambia colori e carattere, attiva la modalità scura o rifai questo tour.", "Ganti warna dan font, nyalakan mode gelap, atau ulangi tur ini.", "Змінюйте кольори й шрифт, вмикайте темну тему або пройдіть екскурсію знову.", "रंग और फ़ॉन्ट बदलें, डार्क मोड चालू करें, या यह टूर फिर से लें।"],
   "Add a section": ["Agregar una sección", "Ajouter une section", "添加栏目", "Thêm mục", "섹션 추가", "Magdagdag ng section", "Добавить раздел", "セクションを追加", "Adicionar seção", "Bereich hinzufügen", "Aggiungi una sezione", "Tambah bagian", "Додати розділ", "सेक्शन जोड़ें"],
   "From Biz Studio": ["De Biz Studio", "De Biz Studio", "来自 Biz Studio", "Từ Biz Studio", "Biz Studio에서", "Mula sa Biz Studio", "Из Biz Studio", "Biz Studio から", "Do Biz Studio", "Aus Biz Studio", "Da Biz Studio", "Dari Biz Studio", "З Biz Studio", "Biz Studio से"],
   "Pages that aren't in your menu yet. Tap one to add it.": ["Páginas que aún no están en tu menú. Toca una para agregarla.", "Les pages qui ne sont pas encore dans votre menu. Touchez-en une pour l'ajouter.", "还不在菜单里的页面。点一下就能添加。", "Các trang chưa có trong menu. Chạm vào để thêm.", "아직 메뉴에 없는 페이지예요. 눌러서 추가하세요.", "Mga page na wala pa sa menu mo. I-tap para idagdag.", "Страницы, которых ещё нет в меню. Нажмите, чтобы добавить.", "まだメニューにないページです。タップして追加。", "Páginas que ainda não estão no seu menu. Toque para adicionar.", "Seiten, die noch nicht in deinem Menü sind. Tippe zum Hinzufügen.", "Pagine non ancora nel tuo menu. Tocca per aggiungerla.", "Halaman yang belum ada di menu. Ketuk untuk menambah.", "Сторінки, яких ще немає в меню. Натисніть, щоб додати.", "जो पेज अभी मेन्यू में नहीं हैं। जोड़ने के लिए टैप करें।"],
@@ -2153,6 +2158,15 @@ function showLookPage() {
     <p class="help">Pick your colors. Each one comes with a matching font, and the whole app changes as you click.</p>
 
     <section class="look-section">
+      <h2>Light or dark</h2>
+      <div class="kind-switch mode-switch" role="radiogroup" aria-label="Light or dark">
+        <button type="button" role="radio" data-mode="light">${icon('sun')}<span>Light</span></button>
+        <button type="button" role="radio" data-mode="dark">${icon('moon')}<span>Dark</span></button>
+        <button type="button" role="radio" data-mode="auto"><span>Match my device</span></button>
+      </div>
+    </section>
+
+    <section class="look-section">
       <h2>Colors</h2>
       <div id="theme-groups" role="radiogroup" aria-label="Colors"></div>
       <div class="custom-colors" id="custom-colors" hidden>
@@ -2177,6 +2191,19 @@ function showLookPage() {
       <button id="next-btn" class="btn">Continue</button>
     </div>
   `;
+
+  // Light or dark (saved on this device, for every business)
+  function drawModes() {
+    document.querySelectorAll('.mode-switch button').forEach(function (b) {
+      const on = b.dataset.mode === darkSetting();
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('.mode-switch button').forEach(function (b) {
+    b.addEventListener('click', function () { setDarkMode(b.dataset.mode); drawModes(); });
+  });
+  drawModes();
 
   // Theme cards, in groups. "Custom" goes at the end of the last group.
   const groupsBox = document.getElementById('theme-groups');
@@ -3345,7 +3372,7 @@ const TOUR_STEPS = [
   { target: '.bell-float, .mobile-bar .bell-btn', title: 'Notifications', text: 'The bell shows what needs you today, like late orders.' },
   { target: '.pip-buddy', title: 'Meet Pip', text: 'Pip pops up with tips about your business. Tap Pip anytime for more.' },
   { target: '.nav-rearrange', title: 'Make it yours', text: 'Drag your pages into any order. You can also right-click a page, or press and hold it on a phone.' },
-  { target: 'settings', title: 'Settings', text: 'Change your colors, turn on dark mode, or take this tour again.' },
+  { target: 'settings', title: 'Settings', text: 'Change your colors and font, turn on dark mode, or take this tour again.' },
   { title: 'You\'re all set!', text: 'You can take this tour again anytime in Settings.' },
 ];
 
@@ -10571,19 +10598,10 @@ function showSettings(page) {
     <div class="settings-list">
       <button class="settings-row sky" data-step="2">
         <span class="nav-icon">${icon('palette')}</span>
-        <span class="row-text"><strong>Colors and font</strong><span class="row-value" id="row-theme"></span></span>
+        <span class="row-text"><strong>Colors, font and dark mode</strong><span class="row-value" id="row-theme"></span></span>
         <span class="row-swatch"><i style="background: var(--ink)"></i><i style="background: var(--sun)"></i></span>
         <span class="row-arrow">${icon('chevron')}</span>
       </button>
-      <div class="settings-row lilac lang-row">
-        <span class="nav-icon">${icon('moon')}</span>
-        <span class="row-text"><strong>Dark mode</strong></span>
-        <select id="dark-pick" class="input lang-select" aria-label="Dark mode">
-          <option value="light">Off</option>
-          <option value="dark">On</option>
-          <option value="auto">Match my device</option>
-        </select>
-      </div>
       <div class="settings-row mint lang-row">
         <span class="nav-icon">${icon('globe')}</span>
         <span class="row-text"><strong>Language</strong></span>
@@ -10686,9 +10704,6 @@ function showSettings(page) {
   // Clicking a row opens that setup page
   box.querySelector('#tour-row').addEventListener('click', startTour);
 
-  const darkPick = box.querySelector('#dark-pick');
-  darkPick.value = darkSetting();
-  darkPick.addEventListener('change', function () { setDarkMode(darkPick.value); });
 
   const langPick = box.querySelector('#lang-pick');
   LANGUAGES.forEach(function (l) {

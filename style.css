@@ -18,15 +18,17 @@
   --on-ink: #ffffff;      /* text on top of the main color, like on buttons */
   --late-soft: #ffe0e4;   /* behind late things */
   --flag-soft: #fff4f2;   /* behind flagged tasks */
+  --flag-strong: #c0331e;
   --butter-faint: #fffbea;
 
   /* Fun colors: a soft background and a strong color for icons */
-  --pink-soft: #ffe0ea;   --pink: #d6336c;
-  --mint-soft: #d3f5e6;   --mint: #138a63;
-  --sky-soft: #d9ecff;    --sky: #1f6fc0;
-  --lilac-soft: #ebe3ff;  --lilac: #6c4ccf;
-  --peach-soft: #ffe6d1;  --peach: #d0621a;
-  --butter-soft: #fff1b8; --butter: #a67600;
+  /* (The strong colors are deep enough to read as text on their soft colors) */
+  --pink-soft: #ffe0ea;   --pink: #b3215a;
+  --mint-soft: #d3f5e6;   --mint: #0b6b4b;
+  --sky-soft: #d9ecff;    --sky: #18599f;
+  --lilac-soft: #ebe3ff;  --lilac: #5634b8;
+  --peach-soft: #ffe6d1;  --peach: #a3470c;
+  --butter-soft: #fff1b8; --butter: #7a5600;
 
   /* The 3 soft background glows. Each theme changes these. */
   --glow-a: var(--pink-soft);
@@ -1684,7 +1686,7 @@ p.label { margin-top: 0; }
   font-weight: 700;
   font-size: 14px;
 }
-.cal-day.today .cal-num { background: var(--sun); color: var(--ink); font-weight: 800; }
+.cal-day.today .cal-num { background: var(--sun); color: #16181f; font-weight: 800; }
 
 .cal-pills { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .cal-pill {
@@ -2031,7 +2033,7 @@ p.label { margin-top: 0; }
   padding: 2px 10px;
   border-radius: 999px;
   background: var(--strong);
-  color: #fff;
+  color: var(--on-ink);
   font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
@@ -2041,7 +2043,7 @@ p.label { margin-top: 0; }
 /* =========================================
    FLAGGED (IMPORTANT) TASKS
    ========================================= */
-.flagged-group { --soft: var(--late-soft); --strong: #e0452f; }
+.flagged-group { --soft: var(--late-soft); --strong: var(--flag-strong); }
 .flagged-group .task-list {
   border: 2px solid var(--strong);
   border-left-width: 6px;
@@ -3226,7 +3228,7 @@ p.label { margin-top: 0; }
 .field-hint { margin: 6px 0 22px; color: var(--muted); font-size: 14px; }
 
 /* Holidays on the calendar */
-.cal-pill.holiday { --soft: var(--sun-soft); --strong: color-mix(in srgb, var(--sun) 55%, var(--ink)); border-left: none; font-style: italic; }
+.cal-pill.holiday { --soft: var(--sun-soft); --strong: color-mix(in srgb, var(--sun) 30%, var(--ink)); border-left: none; font-style: italic; }
 .week-item.holiday { cursor: default; }
 .day-holiday {
   display: inline-flex;
@@ -4201,7 +4203,7 @@ button.menu-edit-row:hover { background: var(--soft); }
 .bell-count {
   position: absolute; top: -2px; right: -2px; min-width: 19px; height: 19px; padding: 0 5px;
   display: grid; place-items: center; border-radius: 999px; border: 2px solid var(--surface);
-  background: var(--error); color: #fff; font-size: 11px; font-weight: 700; line-height: 1;
+  background: var(--error); color: var(--on-ink); font-size: 11px; font-weight: 700; line-height: 1;
 }
 .bell-count[hidden] { display: none; }
 
@@ -4353,6 +4355,7 @@ html[data-mode="dark"] {
   --on-ink: #11131a;
   --late-soft: #3d1d26;
   --flag-soft: #2a1c1f;
+  --flag-strong: #ff8a73;
   --butter-faint: #262111;
   --ink-dark: color-mix(in srgb, var(--ink) 82%, black);
   --sun-soft: color-mix(in srgb, var(--sun) 24%, var(--surface));
@@ -4396,3 +4399,12 @@ html[data-mode="dark"] .mobile-bar { background: color-mix(in srgb, var(--surfac
 .tour-skip { margin: 0; font-size: 14px; }
 .tour-buttons .btn.small { padding: 8px 16px; }
 @media (prefers-reduced-motion: reduce) { .tour-spot, .tour-card { transition: none; animation: none; } }
+
+/* Light or dark, on the Colors and font page */
+.mode-switch { margin-top: 10px; }
+.mode-switch button { white-space: nowrap; }
+@media (max-width: 480px) {
+  .mode-switch { display: flex; width: 100%; }
+  .mode-switch button { flex: 1; justify-content: center; padding: 8px 8px; font-size: 14px; }
+  .mode-switch svg { display: none; }
+}
