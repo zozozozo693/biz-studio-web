@@ -114,6 +114,7 @@ const ICONS = {
   cart: '<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2 3h3l2.5 12h11l2-8H6"/>',
   flag: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4.5L17 13H5"/>',
   grip: '<circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   send: '<path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4z"/>',
   bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   tick: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
@@ -407,13 +408,44 @@ function applyLook() {
   const theme = currentTheme();
   const font = findFont(profile.font);
   const root = document.documentElement.style;
-  root.setProperty('--ink', theme.ink);
+  const dark = isDark();
+  // In dark mode the main color becomes a light version of itself (for text and buttons),
+  // and the soft glows become deep versions of themselves
+  root.setProperty('--ink', dark ? 'color-mix(in srgb, ' + theme.ink + ' 14%, #f3f5fa)' : theme.ink);
   root.setProperty('--sun', theme.sun);
-  root.setProperty('--glow-a', theme.glows[0]);
-  root.setProperty('--glow-b', theme.glows[1]);
-  root.setProperty('--glow-c', theme.glows[2]);
+  theme.glows.forEach(function (g, i) {
+    root.setProperty('--glow-' + 'abc'[i], dark ? 'color-mix(in srgb, ' + g + ' 16%, #11131a)' : g);
+  });
   root.setProperty('--font-head', font.family);
 }
+
+// =========================================
+// DARK MODE
+// 'light', 'dark', or 'auto' (match the device). Saved on this device for every business.
+// index.html turns it on before anything shows, so the page doesn't flash white first.
+// =========================================
+const DARK_KEY = 'bizStudio.darkMode';
+const DEVICE_DARK = window.matchMedia('(prefers-color-scheme: dark)');
+function darkSetting() {
+  try { return localStorage.getItem(DARK_KEY) || 'light'; } catch (error) { return 'light'; }
+}
+function isDark() {
+  const set = darkSetting();
+  return set === 'dark' || (set === 'auto' && DEVICE_DARK.matches);
+}
+function applyDarkMode() {
+  if (isDark()) document.documentElement.dataset.mode = 'dark';
+  else delete document.documentElement.dataset.mode;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', isDark() ? '#11131a' : '#f6f7fb');
+  applyLook();
+}
+function setDarkMode(value) {
+  try { localStorage.setItem(DARK_KEY, value); } catch (error) { /* fine */ }
+  applyDarkMode();
+}
+// When it matches the device, follow the device as it changes
+DEVICE_DARK.addEventListener('change', function () { if (darkSetting() === 'auto') applyDarkMode(); });
 
 // =========================================
 // GOALS
@@ -1015,6 +1047,27 @@ const EXTRA_TEXT = {
   "I couldn't find anything in your app for that. Try the web:": ["No encontré nada de eso en tu app. Prueba en la web:", "Je n'ai rien trouvé dans votre app. Essayez sur le web :", "应用里没找到相关内容。试试在网上搜：", "Không tìm thấy trong ứng dụng. Thử trên web:", "앱에서 찾지 못했어요. 웹에서 찾아보세요:", "Walang nakita sa app mo. Subukan sa web:", "В приложении ничего не нашлось. Поищите в интернете:", "アプリ内に見つかりませんでした。ウェブで探してみましょう：", "Não encontrei nada no seu app. Tente na web:", "In deiner App habe ich nichts gefunden. Versuch es im Web:", "Non ho trovato nulla nella tua app. Prova sul web:", "Tidak ada di aplikasimu. Coba di web:", "У застосунку нічого не знайшлося. Пошукайте в інтернеті:", "आपके ऐप में कुछ नहीं मिला। वेब पर खोजें:"],
   "Here's what I found:": ["Esto es lo que encontré:", "Voici ce que j'ai trouvé :", "找到了：", "Đây là kết quả:", "찾은 결과예요:", "Ito ang nakita ko:", "Вот что я нашла:", "見つかりました：", "Aqui está o que encontrei:", "Das habe ich gefunden:", "Ecco cosa ho trovato:", "Ini yang kutemukan:", "Ось що я знайшла:", "मुझे यह मिला:"],
   "I found {n} things:": ["Encontré {n} cosas:", "J'ai trouvé {n} éléments :", "找到了 {n} 项：", "Tìm thấy {n} mục:", "{n}개를 찾았어요:", "May {n} akong nakita:", "Нашлось: {n}", "{n}件見つかりました：", "Encontrei {n} coisas:", "Ich habe {n} Dinge gefunden:", "Ho trovato {n} cose:", "Aku menemukan {n} hal:", "Знайдено: {n}", "मुझे {n} चीज़ें मिलीं:"],
+  "Dark mode": ["Modo oscuro", "Mode sombre", "深色模式", "Chế độ tối", "다크 모드", "Dark mode", "Тёмная тема", "ダークモード", "Modo escuro", "Dunkler Modus", "Modalità scura", "Mode gelap", "Темна тема", "डार्क मोड"],
+  "Off": ["Desactivado", "Désactivé", "关闭", "Tắt", "끄기", "Off", "Выкл.", "オフ", "Desligado", "Aus", "Disattivata", "Mati", "Вимк.", "बंद"],
+  "On": ["Activado", "Activé", "开启", "Bật", "켜기", "On", "Вкл.", "オン", "Ligado", "An", "Attivata", "Nyala", "Увімк.", "चालू"],
+  "Match my device": ["Igual que mi dispositivo", "Comme mon appareil", "跟随设备", "Theo thiết bị", "기기 설정 따르기", "Sundan ang device ko", "Как на устройстве", "端末に合わせる", "Igual ao meu aparelho", "Wie mein Gerät", "Come il mio dispositivo", "Ikuti perangkat", "Як на пристрої", "मेरे डिवाइस जैसा"],
+  "Welcome to Biz Studio!": ["¡Bienvenido a Biz Studio!", "Bienvenue dans Biz Studio !", "欢迎来到 Biz Studio！", "Chào mừng đến với Biz Studio!", "Biz Studio에 오신 걸 환영해요!", "Maligayang pagdating sa Biz Studio!", "Добро пожаловать в Biz Studio!", "Biz Studioへようこそ！", "Bem-vindo ao Biz Studio!", "Willkommen bei Biz Studio!", "Benvenuto in Biz Studio!", "Selamat datang di Biz Studio!", "Ласкаво просимо до Biz Studio!", "Biz Studio में आपका स्वागत है!"],
+  "Here's a quick tour of where everything is. It only takes a minute.": ["Aquí tienes un recorrido rápido para ver dónde está todo. Solo toma un minuto.", "Voici une visite rapide pour savoir où tout se trouve. Ça ne prend qu'une minute.", "带你快速看看各项功能在哪里，只需一分钟。", "Đây là chuyến tham quan nhanh để biết mọi thứ ở đâu. Chỉ mất một phút.", "모든 게 어디 있는지 빠르게 둘러봐요. 1분이면 돼요.", "Mabilisang tour kung nasaan ang lahat. Isang minuto lang ito.", "Короткая экскурсия: где что находится. Это займёт минуту.", "どこに何があるか、さっと案内します。1分で終わります。", "Um tour rápido para mostrar onde está tudo. Leva só um minuto.", "Eine kurze Tour, wo alles ist. Dauert nur eine Minute.", "Un tour veloce per vedere dove si trova tutto. Ci vuole un minuto.", "Tur singkat untuk tahu letak semuanya. Hanya satu menit.", "Коротка екскурсія: де що знаходиться. Це займе хвилину.", "सब कुछ कहाँ है, इसका एक छोटा टूर। बस एक मिनट लगेगा।"],
+  "Start here each day. It shows what's due, your money and reminders.": ["Empieza aquí cada día. Muestra lo que vence, tu dinero y recordatorios.", "Commencez ici chaque jour. Vous y voyez les échéances, votre argent et les rappels.", "每天从这里开始。这里有要交的订单、收支和提醒。", "Bắt đầu ở đây mỗi ngày. Có việc đến hạn, tiền và lời nhắc.", "매일 여기서 시작하세요. 마감, 돈, 알림을 보여줘요.", "Dito magsimula araw-araw. Makikita ang mga due, pera at paalala.", "Начинайте здесь каждый день: сроки, деньги и напоминания.", "毎日ここから。締め切り、お金、リマインダーが見られます。", "Comece aqui todo dia. Mostra prazos, dinheiro e lembretes.", "Starte hier jeden Tag. Hier siehst du Fälliges, dein Geld und Erinnerungen.", "Inizia da qui ogni giorno. Mostra scadenze, soldi e promemoria.", "Mulai dari sini tiap hari. Ada tenggat, uang, dan pengingat.", "Починайте тут щодня: терміни, гроші й нагадування.", "हर दिन यहीं से शुरू करें। ड्यू चीज़ें, पैसे और रिमाइंडर यहाँ हैं।"],
+  "Tap here to open your menu. All your pages are in it.": ["Toca aquí para abrir tu menú. Ahí están todas tus páginas.", "Touchez ici pour ouvrir votre menu. Toutes vos pages s'y trouvent.", "点这里打开菜单，所有页面都在里面。", "Chạm vào đây để mở menu. Mọi trang đều ở đó.", "여기를 눌러 메뉴를 열어요. 모든 페이지가 있어요.", "I-tap dito para buksan ang menu. Nandito lahat ng page mo.", "Нажмите здесь, чтобы открыть меню. Там все ваши страницы.", "ここをタップするとメニューが開きます。全ページがあります。", "Toque aqui para abrir o menu. Todas as suas páginas estão nele.", "Tippe hier, um dein Menü zu öffnen. Dort sind alle Seiten.", "Tocca qui per aprire il menu. Ci sono tutte le tue pagine.", "Ketuk di sini untuk membuka menu. Semua halaman ada di sana.", "Натисніть тут, щоб відкрити меню. Там усі ваші сторінки.", "मेन्यू खोलने के लिए यहाँ टैप करें। आपके सारे पेज इसमें हैं।"],
+  "Add pages of your own, like a checklist, a goal tracker or your links.": ["Agrega tus propias páginas, como una lista, una meta o tus enlaces.", "Ajoutez vos propres pages : une liste, un suivi d'objectif ou vos liens.", "添加你自己的页面，比如清单、目标追踪或链接。", "Thêm trang riêng như danh sách, mục tiêu hoặc liên kết.", "체크리스트, 목표 기록, 링크 같은 페이지를 직접 추가해요.", "Magdagdag ng sariling page, tulad ng checklist, goal tracker o mga link.", "Добавляйте свои страницы: список, цель или ссылки.", "チェックリスト、目標、リンクなど自分のページを追加できます。", "Adicione suas páginas, como uma lista, uma meta ou seus links.", "Füge eigene Seiten hinzu, z. B. eine Checkliste, ein Ziel oder Links.", "Aggiungi pagine tue, come una lista, un obiettivo o i tuoi link.", "Tambah halaman sendiri, seperti daftar, target, atau tautan.", "Додавайте свої сторінки: список, мету чи посилання.", "अपने पेज जोड़ें, जैसे चेकलिस्ट, लक्ष्य ट्रैकर या लिंक।"],
+  "Search works like a chat. Ask how much you made, what to charge or who hasn't paid.": ["Buscar funciona como un chat. Pregunta cuánto ganaste, cuánto cobrar o quién no ha pagado.", "La recherche fonctionne comme un chat. Demandez combien vous avez gagné, quoi facturer ou qui n'a pas payé.", "搜索就像聊天。可以问赚了多少、该定什么价、谁还没付钱。", "Tìm kiếm giống như trò chuyện. Hỏi kiếm được bao nhiêu, nên tính giá nào, ai chưa trả.", "검색은 채팅처럼 써요. 얼마 벌었는지, 얼마 받을지, 누가 안 냈는지 물어보세요.", "Parang chat ang Search. Itanong kung magkano ang kinita, singil, o sino ang hindi pa nagbabayad.", "Поиск работает как чат: спросите, сколько заработали, сколько брать или кто не заплатил.", "検索はチャットのように使えます。稼ぎ、値段、未払いの人を聞いてみましょう。", "A pesquisa funciona como um chat. Pergunte quanto ganhou, quanto cobrar ou quem não pagou.", "Die Suche ist wie ein Chat. Frag, was du verdient hast, was du verlangen sollst oder wer nicht bezahlt hat.", "La ricerca funziona come una chat. Chiedi quanto hai guadagnato, quanto far pagare o chi non ha pagato.", "Pencarian bekerja seperti obrolan. Tanyakan penghasilan, harga, atau siapa yang belum bayar.", "Пошук працює як чат: запитайте, скільки заробили, скільки брати чи хто не заплатив.", "सर्च चैट की तरह है। पूछें कितना कमाया, कितना लें या किसने पैसे नहीं दिए।"],
+  "The bell shows what needs you today, like late orders.": ["La campana muestra lo que necesita tu atención hoy, como pedidos atrasados.", "La cloche montre ce qui vous attend aujourd'hui, comme les commandes en retard.", "铃铛会显示今天需要处理的事，比如逾期订单。", "Chuông cho thấy việc cần làm hôm nay, như đơn trễ.", "종 아이콘은 늦은 주문처럼 오늘 챙길 일을 보여줘요.", "Ipinapakita ng bell ang kailangan mo ngayon, tulad ng late na order.", "Колокольчик показывает, что нужно сегодня, например просроченные заказы.", "ベルは今日やること（遅れている注文など）を表示します。", "O sino mostra o que precisa de você hoje, como pedidos atrasados.", "Die Glocke zeigt, was heute ansteht, z. B. verspätete Bestellungen.", "La campanella mostra cosa ti serve oggi, come ordini in ritardo.", "Lonceng menunjukkan yang perlu diurus hari ini, seperti pesanan terlambat.", "Дзвіночок показує, що потрібно сьогодні, наприклад прострочені замовлення.", "घंटी दिखाती है कि आज क्या करना है, जैसे लेट ऑर्डर।"],
+  "Meet Pip": ["Te presento a Pip", "Voici Pip", "认识一下 Pip", "Làm quen với Pip", "Pip을 소개해요", "Kilalanin si Pip", "Знакомьтесь, Pip", "Pipです", "Conheça o Pip", "Das ist Pip", "Ecco Pip", "Kenalan dengan Pip", "Знайомтеся, Pip", "मिलिए Pip से"],
+  "Pip pops up with tips about your business. Tap Pip anytime for more.": ["Pip aparece con consejos para tu negocio. Toca a Pip cuando quieras para ver más.", "Pip apparaît avec des conseils pour votre entreprise. Touchez Pip à tout moment pour en voir plus.", "Pip 会弹出关于你生意的小建议。随时点 Pip 查看更多。", "Pip sẽ hiện mẹo cho việc kinh doanh. Chạm vào Pip bất cứ lúc nào để xem thêm.", "Pip이 사업 팁을 알려줘요. 언제든 Pip을 눌러 더 보세요.", "Lumalabas si Pip na may tips para sa negosyo mo. I-tap si Pip anumang oras.", "Pip подсказывает советы для бизнеса. Нажмите на Pip в любой момент.", "Pipがビジネスのヒントを教えてくれます。いつでもタップしてね。", "O Pip aparece com dicas para o seu negócio. Toque no Pip quando quiser.", "Pip zeigt Tipps für dein Geschäft. Tippe jederzeit auf Pip für mehr.", "Pip ti dà consigli sulla tua attività. Tocca Pip quando vuoi.", "Pip muncul dengan tips untuk usahamu. Ketuk Pip kapan saja.", "Pip підказує поради для бізнесу. Натисніть на Pip будь-коли.", "Pip आपके व्यवसाय के लिए सुझाव देता है। कभी भी Pip पर टैप करें।"],
+  "Drag your pages into any order. You can also right-click a page, or press and hold it on a phone.": ["Arrastra tus páginas en el orden que quieras. También puedes hacer clic derecho en una página, o mantenerla presionada en el teléfono.", "Faites glisser vos pages dans l'ordre voulu. Vous pouvez aussi faire un clic droit sur une page, ou la maintenir appuyée sur téléphone.", "把页面拖成你想要的顺序。也可以右键点页面，或在手机上长按。", "Kéo các trang theo thứ tự bạn muốn. Bạn cũng có thể nhấp chuột phải, hoặc nhấn giữ trên điện thoại.", "페이지를 원하는 순서로 끌어 놓으세요. 페이지를 우클릭하거나 휴대폰에서 길게 눌러도 돼요.", "I-drag ang mga page sa gusto mong ayos. Puwede ring i-right-click, o pindutin nang matagal sa phone.", "Перетаскивайте страницы в нужном порядке. Можно также нажать правой кнопкой или удерживать на телефоне.", "ページを好きな順に並べ替えられます。右クリックや、スマホでは長押しもできます。", "Arraste suas páginas na ordem que quiser. Também dá para clicar com o botão direito ou manter pressionado no celular.", "Zieh deine Seiten in jede Reihenfolge. Du kannst auch rechtsklicken oder am Handy lange drücken.", "Trascina le pagine nell'ordine che vuoi. Puoi anche fare clic destro, o tenere premuto sul telefono.", "Seret halaman ke urutan mana pun. Bisa juga klik kanan, atau tekan lama di ponsel.", "Перетягуйте сторінки в будь-якому порядку. Можна також клацнути правою кнопкою або утримувати на телефоні.", "पेजों को किसी भी क्रम में खींचें। आप राइट-क्लिक या फ़ोन पर दबाकर भी रख सकते हैं।"],
+  "Change your colors, turn on dark mode, or take this tour again.": ["Cambia tus colores, activa el modo oscuro o vuelve a hacer este recorrido.", "Changez vos couleurs, activez le mode sombre ou refaites cette visite.", "更改颜色、打开深色模式，或重新查看导览。", "Đổi màu, bật chế độ tối, hoặc xem lại chuyến tham quan.", "색을 바꾸고, 다크 모드를 켜거나, 이 안내를 다시 볼 수 있어요.", "Palitan ang kulay, i-on ang dark mode, o ulitin ang tour.", "Меняйте цвета, включайте тёмную тему или пройдите экскурсию снова.", "色の変更、ダークモード、このツアーのやり直しができます。", "Mude as cores, ative o modo escuro ou refaça este tour.", "Ändere Farben, schalte den dunklen Modus ein oder mach die Tour nochmal.", "Cambia i colori, attiva la modalità scura o rifai questo tour.", "Ganti warna, nyalakan mode gelap, atau ulangi tur ini.", "Змінюйте кольори, вмикайте темну тему або пройдіть екскурсію знову.", "रंग बदलें, डार्क मोड चालू करें, या यह टूर फिर से लें।"],
+  "You're all set!": ["¡Todo listo!", "Vous êtes prêt !", "一切就绪！", "Xong rồi!", "준비 완료!", "Handa ka na!", "Всё готово!", "準備完了！", "Tudo pronto!", "Alles bereit!", "Tutto pronto!", "Semua siap!", "Усе готово!", "आप तैयार हैं!"],
+  "You can take this tour again anytime in Settings.": ["Puedes repetir este recorrido cuando quieras en Ajustes.", "Vous pouvez refaire cette visite à tout moment dans les Réglages.", "随时可以在设置里重新查看这个导览。", "Bạn có thể xem lại bất cứ lúc nào trong Cài đặt.", "설정에서 언제든 다시 볼 수 있어요.", "Puwede mong ulitin ang tour anumang oras sa Settings.", "Пройти экскурсию снова можно в Настройках.", "設定からいつでももう一度見られます。", "Você pode refazer este tour quando quiser em Ajustes.", "Du kannst die Tour jederzeit in den Einstellungen wiederholen.", "Puoi rifare questo tour quando vuoi in Impostazioni.", "Tur ini bisa diulang kapan saja di Pengaturan.", "Пройти екскурсію знову можна в Налаштуваннях.", "आप यह टूर कभी भी सेटिंग्स में फिर से ले सकते हैं।"],
+  "Take the tour": ["Hacer el recorrido", "Faire la visite", "查看导览", "Xem hướng dẫn", "둘러보기", "Mag-tour", "Пройти экскурсию", "ツアーを見る", "Fazer o tour", "Tour starten", "Fai il tour", "Ikuti tur", "Пройти екскурсію", "टूर लें"],
+  "A quick look at where everything is": ["Un vistazo rápido a dónde está todo", "Un aperçu rapide de l'emplacement de tout", "快速看看各项功能在哪里", "Xem nhanh mọi thứ ở đâu", "모든 게 어디 있는지 빠르게 보기", "Mabilisang tingin kung nasaan ang lahat", "Быстро посмотреть, где что находится", "どこに何があるかをさっと確認", "Uma olhada rápida em onde está tudo", "Ein schneller Überblick, wo alles ist", "Uno sguardo veloce a dove si trova tutto", "Lihat sekilas letak semuanya", "Швидко подивитися, де що знаходиться", "सब कुछ कहाँ है, एक झलक"],
+  "Skip tour": ["Saltar recorrido", "Passer la visite", "跳过导览", "Bỏ qua", "건너뛰기", "Laktawan ang tour", "Пропустить", "スキップ", "Pular tour", "Tour überspringen", "Salta il tour", "Lewati tur", "Пропустити", "टूर छोड़ें"],
+  "Next": ["Siguiente", "Suivant", "下一步", "Tiếp", "다음", "Susunod", "Далее", "次へ", "Próximo", "Weiter", "Avanti", "Berikutnya", "Далі", "आगे"],
   "Add a section": ["Agregar una sección", "Ajouter une section", "添加栏目", "Thêm mục", "섹션 추가", "Magdagdag ng section", "Добавить раздел", "セクションを追加", "Adicionar seção", "Bereich hinzufügen", "Aggiungi una sezione", "Tambah bagian", "Додати розділ", "सेक्शन जोड़ें"],
   "From Biz Studio": ["De Biz Studio", "De Biz Studio", "来自 Biz Studio", "Từ Biz Studio", "Biz Studio에서", "Mula sa Biz Studio", "Из Biz Studio", "Biz Studio から", "Do Biz Studio", "Aus Biz Studio", "Da Biz Studio", "Dari Biz Studio", "З Biz Studio", "Biz Studio से"],
   "Pages that aren't in your menu yet. Tap one to add it.": ["Páginas que aún no están en tu menú. Toca una para agregarla.", "Les pages qui ne sont pas encore dans votre menu. Touchez-en une pour l'ajouter.", "还不在菜单里的页面。点一下就能添加。", "Các trang chưa có trong menu. Chạm vào để thêm.", "아직 메뉴에 없는 페이지예요. 눌러서 추가하세요.", "Mga page na wala pa sa menu mo. I-tap para idagdag.", "Страницы, которых ещё нет в меню. Нажмите, чтобы добавить.", "まだメニューにないページです。タップして追加。", "Páginas que ainda não estão no seu menu. Toque para adicionar.", "Seiten, die noch nicht in deinem Menü sind. Tippe zum Hinzufügen.", "Pagine non ancora nel tuo menu. Tocca per aggiungerla.", "Halaman yang belum ada di menu. Ketuk untuk menambah.", "Сторінки, яких ще немає в меню. Натисніть, щоб додати.", "जो पेज अभी मेन्यू में नहीं हैं। जोड़ने के लिए टैप करें।"],
@@ -2397,6 +2450,8 @@ function openApp() {
 
   showMenu();
   showPage();
+  // The first time on this device: a quick tour of where things are
+  if (!tourSeen()) setTimeout(startTour, 700);
 }
 
 // The small picture next to the logo in the menu
@@ -2422,6 +2477,7 @@ function findSection(id) {
 function makeMenuButton(section) {
   const button = document.createElement('button');
   button.className = 'nav-item ' + sectionColor(section.id);
+  button.dataset.section = section.id;
   if (section.id === currentSection) button.classList.add('active');
   button.innerHTML = '<span class="nav-icon">' + icon(section.icon) + '</span><span class="nav-text"></span>';
   button.querySelector('.nav-text').textContent = say(section.label);
@@ -3272,6 +3328,133 @@ function closeNotifications() {
 document.querySelectorAll('.bell-btn').forEach(function (b) {
   b.addEventListener('click', function () { openNotifications(b); });
 });
+
+// =========================================
+// THE QUICK TOUR
+// Dims the screen and points out one thing at a time, with Back, Next and Skip.
+// Shows once on each device the first time the app opens; Settings > Take the tour replays it.
+// Steps whose part of the screen isn't showing (like the side menu on phones) are skipped.
+// =========================================
+const TOUR_KEY = 'bizStudio.toured';
+const TOUR_STEPS = [
+  { title: 'Welcome to Biz Studio!', text: 'Here\'s a quick tour of where everything is. It only takes a minute.' },
+  { target: '#menu .nav-item', title: 'My Day', text: 'Start here each day. It shows what\'s due, your money and reminders.' },
+  { target: '#menu-toggle', title: 'Your menu', text: 'Tap here to open your menu. All your pages are in it.' },
+  { target: '.nav-add-page', title: 'Add a section', text: 'Add pages of your own, like a checklist, a goal tracker or your links.' },
+  { target: 'search', title: 'Search', text: 'Search works like a chat. Ask how much you made, what to charge or who hasn\'t paid.' },
+  { target: '.bell-float, .mobile-bar .bell-btn', title: 'Notifications', text: 'The bell shows what needs you today, like late orders.' },
+  { target: '.pip-buddy', title: 'Meet Pip', text: 'Pip pops up with tips about your business. Tap Pip anytime for more.' },
+  { target: '.nav-rearrange', title: 'Make it yours', text: 'Drag your pages into any order. You can also right-click a page, or press and hold it on a phone.' },
+  { target: 'settings', title: 'Settings', text: 'Change your colors, turn on dark mode, or take this tour again.' },
+  { title: 'You\'re all set!', text: 'You can take this tour again anytime in Settings.' },
+];
+
+function tourSeen() {
+  try { return localStorage.getItem(TOUR_KEY) === 'yes'; } catch (error) { return true; }
+}
+// Showing on screen (this also works for things fixed in place, like the bell)
+function isShowing(el) {
+  return !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+}
+function tourTarget(step) {
+  if (!step.target) return null;
+  let el = null;
+  if (step.target === 'search' || step.target === 'settings') {
+    const id = step.target === 'search' ? 'finder' : 'settings';
+    el = Array.from(document.querySelectorAll('#menu .nav-item')).find(function (b) { return b.dataset.section === id; }) || null;
+  } else {
+    el = Array.from(document.querySelectorAll(step.target)).find(isShowing) || null;
+  }
+  // On phones the side menu is tucked away, so its parts don't count as showing
+  if (el && el.closest('.sidebar') && PHONE_SCREEN.matches && !document.getElementById('app').classList.contains('menu-open')) return null;
+  return isShowing(el) ? el : null;
+}
+function startTour() {
+  closeTour();
+  closeMenuOptions();
+  closeNotifications();
+  closeMobileMenu();
+  const steps = TOUR_STEPS.filter(function (s) { return !s.target || tourTarget(s); });
+  let at = 0;
+  const layer = document.createElement('div');
+  layer.className = 'tour';
+  layer.innerHTML = '<div class="tour-spot" aria-hidden="true"></div>' +
+    '<div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title">' +
+      '<p class="tour-count"></p><h2 id="tour-title"></h2><p class="tour-text"></p>' +
+      '<div class="tour-buttons"><button type="button" class="link-btn tour-skip">Skip tour</button>' +
+      '<span class="tour-spacer"></span><button type="button" class="btn secondary small tour-back">Back</button>' +
+      '<button type="button" class="btn small tour-next"></button></div>' +
+    '</div>';
+  document.body.appendChild(layer);
+  const spot = layer.querySelector('.tour-spot');
+  const card = layer.querySelector('.tour-card');
+
+  function done() {
+    try { localStorage.setItem(TOUR_KEY, 'yes'); } catch (error) { /* fine */ }
+    closeTour();
+  }
+  function place() {
+    const step = steps[at];
+    const el = tourTarget(step);
+    card.classList.toggle('centered', !el);
+    spot.hidden = !el;
+    if (!el) { card.style.left = ''; card.style.top = ''; return; }
+    const r = el.getBoundingClientRect();
+    const pad = 6;
+    spot.style.left = (r.left - pad) + 'px';
+    spot.style.top = (r.top - pad) + 'px';
+    spot.style.width = (r.width + pad * 2) + 'px';
+    spot.style.height = (r.height + pad * 2) + 'px';
+    // The card goes beside the spotlight where there's room: right, then below, then above
+    const cw = card.offsetWidth, ch = card.offsetHeight, gap = 14, W = window.innerWidth, H = window.innerHeight;
+    let left, top;
+    if (r.right + gap + cw < W - 8 && r.width < W / 2) { left = r.right + gap; top = r.top + r.height / 2 - ch / 2; }
+    else if (r.bottom + gap + ch < H - 8) { left = r.left + r.width / 2 - cw / 2; top = r.bottom + gap; }
+    else { left = r.left + r.width / 2 - cw / 2; top = r.top - gap - ch; }
+    card.style.left = Math.max(8, Math.min(left, W - cw - 8)) + 'px';
+    card.style.top = Math.max(8, Math.min(top, H - ch - 8)) + 'px';
+  }
+  function draw() {
+    const step = steps[at];
+    const el = tourTarget(step);
+    if (el) el.scrollIntoView({ block: 'nearest' });
+    layer.querySelector('.tour-count').textContent = (at + 1) + ' of ' + steps.length;
+    layer.querySelector('#tour-title').textContent = step.title;
+    layer.querySelector('.tour-text').textContent = step.text;
+    layer.querySelector('.tour-back').hidden = at === 0;
+    layer.querySelector('.tour-next').textContent = at === steps.length - 1 ? 'Done' : 'Next';
+    place();
+    layer.querySelector('.tour-next').focus();
+  }
+  layer.querySelector('.tour-next').addEventListener('click', function () {
+    if (at === steps.length - 1) { done(); return; }
+    at++;
+    draw();
+  });
+  layer.querySelector('.tour-back').addEventListener('click', function () { if (at > 0) { at--; draw(); } });
+  layer.querySelector('.tour-skip').addEventListener('click', done);
+  layer.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') done();
+    if (e.key === 'ArrowRight') layer.querySelector('.tour-next').click();
+    if (e.key === 'ArrowLeft') layer.querySelector('.tour-back').click();
+    // Keep the keyboard inside the tour card
+    if (e.key === 'Tab') {
+      const buttons = Array.from(card.querySelectorAll('button')).filter(function (b) { return !b.hidden; });
+      const i = buttons.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); buttons[buttons.length - 1].focus(); }
+      else if (!e.shiftKey && i === buttons.length - 1) { e.preventDefault(); buttons[0].focus(); }
+    }
+  });
+  layer.onResize = place;
+  window.addEventListener('resize', place);
+  draw();
+}
+function closeTour() {
+  const layer = document.querySelector('.tour');
+  if (!layer) return;
+  window.removeEventListener('resize', layer.onResize);
+  layer.remove();
+}
 
 // Draws Pip in the corner (once), and decides whether to pop up
 function updateHelper() {
@@ -10392,6 +10575,15 @@ function showSettings(page) {
         <span class="row-swatch"><i style="background: var(--ink)"></i><i style="background: var(--sun)"></i></span>
         <span class="row-arrow">${icon('chevron')}</span>
       </button>
+      <div class="settings-row lilac lang-row">
+        <span class="nav-icon">${icon('moon')}</span>
+        <span class="row-text"><strong>Dark mode</strong></span>
+        <select id="dark-pick" class="input lang-select" aria-label="Dark mode">
+          <option value="light">Off</option>
+          <option value="dark">On</option>
+          <option value="auto">Match my device</option>
+        </select>
+      </div>
       <div class="settings-row mint lang-row">
         <span class="nav-icon">${icon('globe')}</span>
         <span class="row-text"><strong>Language</strong></span>
@@ -10402,6 +10594,11 @@ function showSettings(page) {
         <span class="row-text"><strong>Pip, your helper</strong><span class="row-value">Pops up with tips about your business</span></span>
         <span class="toggle"><input type="checkbox" id="helper-toggle"><span class="toggle-track"></span></span>
       </label>
+      <button class="settings-row sky" id="tour-row">
+        <span class="nav-icon">${icon('sparkle')}</span>
+        <span class="row-text"><strong>Take the tour</strong><span class="row-value">A quick look at where everything is</span></span>
+        <span class="row-arrow">${icon('chevron')}</span>
+      </button>
     </div>
 
     <h2 class="settings-group" id="details-group"></h2>
@@ -10487,6 +10684,12 @@ function showSettings(page) {
   });
 
   // Clicking a row opens that setup page
+  box.querySelector('#tour-row').addEventListener('click', startTour);
+
+  const darkPick = box.querySelector('#dark-pick');
+  darkPick.value = darkSetting();
+  darkPick.addEventListener('change', function () { setDarkMode(darkPick.value); });
+
   const langPick = box.querySelector('#lang-pick');
   LANGUAGES.forEach(function (l) {
     const o = document.createElement('option');
