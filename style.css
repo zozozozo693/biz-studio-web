@@ -4408,3 +4408,38 @@ html[data-mode="dark"] .mobile-bar { background: color-mix(in srgb, var(--surfac
   .mode-switch button { flex: 1; justify-content: center; padding: 8px 8px; font-size: 14px; }
   .mode-switch svg { display: none; }
 }
+
+/* =========================================
+   PINNED AND UNPINNED PAGES
+   ========================================= */
+.nav-row { position: relative; display: flex; align-items: center; }
+.nav-row .nav-item { flex: 1; min-width: 0; padding-right: 36px; }
+.pin-btn {
+  display: grid; place-items: center; width: 30px; height: 30px; flex-shrink: 0;
+  border: none; border-radius: 8px; background: none; color: var(--muted); cursor: pointer;
+}
+.pin-btn svg { width: 16px; height: 16px; }
+.pin-btn:hover, .pin-btn:focus-visible { background: var(--page); color: var(--ink); }
+.pin-btn.pinned svg { fill: currentColor; }
+/* In the menu: the pin sits at the right of the row and shows on hover or keyboard focus */
+.nav-row .pin-btn { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); opacity: 0; transition: opacity 0.12s ease; }
+.nav-row:hover .pin-btn, .nav-row:focus-within .pin-btn { opacity: 1; }
+@media (hover: none) { .nav-row .pin-btn { opacity: 0.6; } }
+
+/* More pages on My Day */
+.more-pages { margin-top: 30px; }
+.more-pages-help { margin: 2px 0 12px; color: var(--muted); font-size: 14px; }
+.more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 10px; }
+.more-tile {
+  display: flex; align-items: center; gap: 4px; padding: 4px 6px 4px 4px;
+  border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.more-tile:hover { border-color: var(--strong); transform: translateY(-1px); }
+.more-open {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 8px;
+  border: none; border-radius: 10px; background: none; color: var(--ink); font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+}
+.more-open .nav-icon { width: 34px; height: 34px; border-radius: 10px; }
+.more-name { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .more-tile { transition: none; } }
