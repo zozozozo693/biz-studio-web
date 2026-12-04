@@ -19,6 +19,9 @@
   --late-soft: #ffe0e4;   /* behind late things */
   --flag-soft: #fff4f2;   /* behind flagged tasks */
   --flag-strong: #c0331e;
+  --outline: var(--ink);         /* the thick "sticker" outlines on the logo, pictures and Pip's bubble */
+  --outline-shadow: var(--ink);
+  --pip-ink: #1d2a44;            /* Pip's outline and face, the same in both modes */
   --butter-faint: #fffbea;
 
   /* Fun colors: a soft background and a strong color for icons */
@@ -82,10 +85,10 @@ h1, h2, h3 {
   display: inline-block;
   align-self: flex-start;
   background: var(--surface);
-  border: 2.5px solid var(--ink);
+  border: 2.5px solid var(--outline);
   border-radius: 12px;
   padding: 4px 14px 6px;
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--outline-shadow);
   transform: rotate(-4deg);
 }
 
@@ -261,7 +264,7 @@ h1, h2, h3 {
 .type-card[aria-checked="true"] {
   border-color: var(--ink);
   background: var(--soft);
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--outline-shadow);
 }
 
 .type-icon {
@@ -508,7 +511,7 @@ h1, h2, h3 {
 .goal-card[aria-checked="true"] {
   border-color: var(--ink);
   background: var(--soft);
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--outline-shadow);
 }
 
 .goal-icon {
@@ -562,11 +565,11 @@ h1, h2, h3 {
 }
 
 .mini-window {
-  border: 2.5px solid var(--ink);
+  border: 2.5px solid var(--outline);
   border-radius: 18px;
   overflow: hidden;
   background: var(--surface);
-  box-shadow: 6px 6px 0 var(--ink);
+  box-shadow: 6px 6px 0 var(--outline-shadow);
   transform: rotate(1deg);
 }
 
@@ -576,9 +579,9 @@ h1, h2, h3 {
   gap: 6px;
   padding: 9px 12px;
   background: var(--sun-soft);
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--outline);
 }
-.mini-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--ink); }
+.mini-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--outline); }
 
 .mini-app { display: flex; min-height: 340px; font-size: 12px; }
 
@@ -589,7 +592,7 @@ h1, h2, h3 {
   border-right: 1px solid var(--line);
 }
 
-.logo-mini { margin: 4px 0 14px 6px; padding: 2px 8px 3px; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); max-width: 118px; }
+.logo-mini { margin: 4px 0 14px 6px; padding: 2px 8px 3px; border-width: 2px; box-shadow: 2px 2px 0 var(--outline-shadow); max-width: 118px; }
 .logo-mini .logo-word { font-size: 12px; }
 .logo-mini .logo-star { width: 14px; height: 14px; right: -7px; top: -7px; }
 
@@ -846,8 +849,8 @@ h1, h2, h3 {
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 50%;
-  border: 2.5px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
+  border: 2.5px solid var(--outline);
+  box-shadow: 2px 2px 0 var(--outline-shadow);
   background: var(--sun-soft);
   color: var(--ink);
   font-family: var(--font-head);
@@ -856,7 +859,7 @@ h1, h2, h3 {
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .avatar-sm { width: 40px; height: 40px; font-size: 15px; }
 .avatar-md { width: 64px; height: 64px; font-size: 22px; }
-.avatar-lg { width: 112px; height: 112px; font-size: 38px; border-width: 3px; box-shadow: 4px 4px 0 var(--ink); }
+.avatar-lg { width: 112px; height: 112px; font-size: 38px; border-width: 3px; box-shadow: 4px 4px 0 var(--outline-shadow); }
 
 /* Picture picker on the name page */
 .photo-label { margin-top: 18px; }
@@ -1359,7 +1362,7 @@ p.label { margin-top: 0; }
 .photo-edit svg { width: 18px; height: 18px; }
 .photo-edit:hover { background: var(--ink-dark); }
 
-.settings-logo { padding: 6px 20px 9px; border-width: 3px; box-shadow: 4px 4px 0 var(--ink); }
+.settings-logo { padding: 6px 20px 9px; border-width: 3px; box-shadow: 4px 4px 0 var(--outline-shadow); }
 .settings-logo .logo-word { font-size: 32px; }
 .settings-logo .logo-star { width: 30px; height: 30px; right: -14px; top: -14px; }
 
@@ -2375,9 +2378,9 @@ p.label { margin-top: 0; }
 .paper-logo span {
   display: inline-block;
   padding: 6px 18px;
-  border: 2.5px solid var(--ink);
+  border: 2.5px solid var(--outline);
   border-radius: 12px;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 4px 4px 0 var(--outline-shadow);
   font-family: 'Lora', serif;
   font-style: italic;
   font-weight: 700;
@@ -2558,7 +2561,7 @@ p.label { margin-top: 0; }
   color: var(--ink);
   font-family: var(--font-head);
   font-weight: 800;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--outline);
 }
 .biz-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .biz-avatar.add { border: 2px dashed var(--muted); background: var(--surface); color: var(--muted); }
@@ -2738,12 +2741,12 @@ p.label { margin-top: 0; }
 .pip-buddy:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 50%; }
 .pip-buddy:hover .pip-svg { transform: rotate(-8deg) scale(1.06); }
 .pip-svg { width: 100%; height: 100%; overflow: visible; transition: transform 0.2s ease; }
-.pip-body { fill: var(--sun); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
-.pip-eyes { fill: var(--ink); transform-origin: 50px 46px; animation: pip-blink 4.5s infinite; }
+.pip-body { fill: var(--sun); stroke: var(--pip-ink); stroke-width: 3; stroke-linejoin: round; }
+.pip-eyes { fill: var(--pip-ink); transform-origin: 50px 46px; animation: pip-blink 4.5s infinite; }
 .pip-shine { fill: #fff; }
 .pip-cheek { fill: #ff8fab; opacity: 0.55; }
-.pip-smile { fill: none; stroke: var(--ink); stroke-width: 2.8; stroke-linecap: round; }
-.pip.talking .pip-smile { d: path("M43 54.5c3.5 6 10.5 6 14 0z"); fill: var(--ink); }
+.pip-smile { fill: none; stroke: var(--pip-ink); stroke-width: 2.8; stroke-linecap: round; }
+.pip.talking .pip-smile { d: path("M43 54.5c3.5 6 10.5 6 14 0z"); fill: var(--pip-ink); }
 
 .pip-dot {
   position: absolute;
@@ -2763,8 +2766,8 @@ p.label { margin-top: 0; }
   padding: 16px 18px;
   border-radius: 20px 20px 6px 20px;
   background: var(--surface);
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  border: 2px solid var(--outline);
+  box-shadow: 4px 4px 0 var(--outline-shadow);
   animation: pip-pop 0.2s ease;
 }
 .pip-bubble.urgent { border-color: var(--error); box-shadow: 4px 4px 0 var(--error); }
@@ -4356,6 +4359,8 @@ html[data-mode="dark"] {
   --late-soft: #3d1d26;
   --flag-soft: #2a1c1f;
   --flag-strong: #ff8a73;
+  --outline: color-mix(in srgb, var(--ink) 45%, var(--surface));
+  --outline-shadow: rgba(0, 0, 0, 0.55);
   --butter-faint: #262111;
   --ink-dark: color-mix(in srgb, var(--ink) 82%, black);
   --sun-soft: color-mix(in srgb, var(--sun) 24%, var(--surface));
