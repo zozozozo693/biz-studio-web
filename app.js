@@ -116,6 +116,7 @@ const ICONS = {
   grip: '<circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/>',
   moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   send: '<path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4z"/>',
+  pin: '<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
   bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   tick: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/>',
@@ -1073,6 +1074,10 @@ const EXTRA_TEXT = {
   "Dark": ["Oscuro", "Sombre", "深色", "Tối", "어둡게", "Madilim", "Тёмная", "ダーク", "Escuro", "Dunkel", "Scuro", "Gelap", "Темна", "डार्क"],
   "Colors, font and dark mode": ["Colores, letra y modo oscuro", "Couleurs, police et mode sombre", "颜色、字体和深色模式", "Màu, phông chữ và chế độ tối", "색상, 글꼴, 다크 모드", "Kulay, font at dark mode", "Цвета, шрифт и тёмная тема", "色、フォント、ダークモード", "Cores, fonte e modo escuro", "Farben, Schrift und dunkler Modus", "Colori, carattere e modalità scura", "Warna, font, dan mode gelap", "Кольори, шрифт і темна тема", "रंग, फ़ॉन्ट और डार्क मोड"],
   "Change your colors and font, turn on dark mode, or take this tour again.": ["Cambia tus colores y letra, activa el modo oscuro o vuelve a hacer este recorrido.", "Changez vos couleurs et police, activez le mode sombre ou refaites cette visite.", "更改颜色和字体、打开深色模式，或重新查看导览。", "Đổi màu và phông chữ, bật chế độ tối, hoặc xem lại chuyến tham quan.", "색과 글꼴을 바꾸고, 다크 모드를 켜거나, 이 안내를 다시 볼 수 있어요.", "Palitan ang kulay at font, i-on ang dark mode, o ulitin ang tour.", "Меняйте цвета и шрифт, включайте тёмную тему или пройдите экскурсию снова.", "色とフォントの変更、ダークモード、このツアーのやり直しができます。", "Mude cores e fonte, ative o modo escuro ou refaça este tour.", "Ändere Farben und Schrift, schalte den dunklen Modus ein oder mach die Tour nochmal.", "Cambia colori e carattere, attiva la modalità scura o rifai questo tour.", "Ganti warna dan font, nyalakan mode gelap, atau ulangi tur ini.", "Змінюйте кольори й шрифт, вмикайте темну тему або пройдіть екскурсію знову.", "रंग और फ़ॉन्ट बदलें, डार्क मोड चालू करें, या यह टूर फिर से लें।"],
+  "More pages": ["Más páginas", "Autres pages", "更多页面", "Thêm trang", "더 많은 페이지", "Iba pang page", "Другие страницы", "その他のページ", "Mais páginas", "Weitere Seiten", "Altre pagine", "Halaman lain", "Інші сторінки", "और पेज"],
+  "Tap the pin to put one back in your menu.": ["Toca el pin para volver a ponerla en tu menú.", "Touchez l'épingle pour la remettre dans votre menu.", "点图钉即可放回菜单。", "Chạm vào ghim để đưa lại vào menu.", "핀을 누르면 메뉴로 돌아가요.", "I-tap ang pin para ibalik sa menu.", "Нажмите на булавку, чтобы вернуть в меню.", "ピンをタップするとメニューに戻ります。", "Toque no alfinete para voltar ao menu.", "Tippe auf die Nadel, um sie zurück ins Menü zu holen.", "Tocca la puntina per rimetterla nel menu.", "Ketuk pin untuk mengembalikannya ke menu.", "Натисніть на шпильку, щоб повернути в меню.", "मेन्यू में वापस रखने के लिए पिन पर टैप करें।"],
+  "Pin to menu": ["Fijar en el menú", "Épingler au menu", "固定到菜单", "Ghim vào menu", "메뉴에 고정", "I-pin sa menu", "Закрепить в меню", "メニューに固定", "Fixar no menu", "Ans Menü anheften", "Fissa nel menu", "Sematkan ke menu", "Закріпити в меню", "मेन्यू में पिन करें"],
+  "Unpin from menu": ["Quitar del menú fijo", "Désépingler du menu", "从菜单取消固定", "Bỏ ghim khỏi menu", "메뉴 고정 해제", "I-unpin sa menu", "Открепить от меню", "メニューの固定を外す", "Desafixar do menu", "Vom Menü lösen", "Rimuovi dal menu fisso", "Lepas sematan dari menu", "Відкріпити від меню", "मेन्यू से अनपिन करें"],
   "Add a section": ["Agregar una sección", "Ajouter une section", "添加栏目", "Thêm mục", "섹션 추가", "Magdagdag ng section", "Добавить раздел", "セクションを追加", "Adicionar seção", "Bereich hinzufügen", "Aggiungi una sezione", "Tambah bagian", "Додати розділ", "सेक्शन जोड़ें"],
   "From Biz Studio": ["De Biz Studio", "De Biz Studio", "来自 Biz Studio", "Từ Biz Studio", "Biz Studio에서", "Mula sa Biz Studio", "Из Biz Studio", "Biz Studio から", "Do Biz Studio", "Aus Biz Studio", "Da Biz Studio", "Dari Biz Studio", "З Biz Studio", "Biz Studio से"],
   "Pages that aren't in your menu yet. Tap one to add it.": ["Páginas que aún no están en tu menú. Toca una para agregarla.", "Les pages qui ne sont pas encore dans votre menu. Touchez-en une pour l'ajouter.", "还不在菜单里的页面。点一下就能添加。", "Các trang chưa có trong menu. Chạm vào để thêm.", "아직 메뉴에 없는 페이지예요. 눌러서 추가하세요.", "Mga page na wala pa sa menu mo. I-tap para idagdag.", "Страницы, которых ещё нет в меню. Нажмите, чтобы добавить.", "まだメニューにないページです。タップして追加。", "Páginas que ainda não estão no seu menu. Toque para adicionar.", "Seiten, die noch nicht in deinem Menü sind. Tippe zum Hinzufügen.", "Pagine non ancora nel tuo menu. Tocca per aggiungerla.", "Halaman yang belum ada di menu. Ketuk untuk menambah.", "Сторінки, яких ще немає в меню. Натисніть, щоб додати.", "जो पेज अभी मेन्यू में नहीं हैं। जोड़ने के लिए टैप करें।"],
@@ -2757,8 +2762,49 @@ function usesOrders() {
   return !hiddenSections().includes('orders');
 }
 
-function menuGroups() {
+// =========================================
+// PINNED AND UNPINNED PAGES
+// Pinned pages are in the side menu. Unpinned ones move to "More pages" on My Day.
+// Saved per business as custom().menu.unpinned: [ids]
+// =========================================
+function unpinnedSections() {
+  const list = (custom().menu || {}).unpinned || [];
   const hidden = hiddenSections();
+  return list.filter(function (id) { return findSection(id) && !hidden.includes(id) && id !== 'myday' && id !== 'settings'; });
+}
+function setPinned(id, pinned) {
+  const c = custom();
+  const menu = c.menu = c.menu || {};
+  menu.unpinned = (menu.unpinned || []).filter(function (x) { return x !== id; });
+  if (!pinned) menu.unpinned.push(id);
+  saveProfile();
+}
+function pinPage(id, pinned) {
+  const name = say(findSection(id).label);
+  setPinned(id, pinned);
+  showMenu();
+  showPage();
+  showUndo(pinned ? name + ' pinned to the menu' : name + ' moved to My Day', function () {
+    setPinned(id, !pinned);
+    showMenu();
+    showPage();
+  });
+}
+// The small pin button that goes next to a page in the menu or on a My Day tile
+function pinButton(id, pinned) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'pin-btn' + (pinned ? ' pinned' : '');
+  const name = say(findSection(id).label);
+  b.title = pinned ? 'Unpin from menu' : 'Pin to menu';
+  b.setAttribute('aria-label', (pinned ? 'Unpin ' : 'Pin ') + name);
+  b.innerHTML = icon('pin');
+  b.addEventListener('click', function (e) { e.stopPropagation(); pinPage(id, !pinned); });
+  return b;
+}
+
+function menuGroups() {
+  const hidden = hiddenSections().concat(unpinnedSections());
   // Their own order, from Your menu: one list under My Day
   const menu = custom().menu;
   if (menu && Array.isArray(menu.order)) {
@@ -2802,7 +2848,13 @@ function showMenu() {
       menu.appendChild(heading);
     }
     group.items.forEach(function (id) {
-      menu.appendChild(makeMenuButton(findSection(id)));
+      const button = makeMenuButton(findSection(id));
+      if (id === 'myday') { menu.appendChild(button); return; }
+      // Each page sits in a row with its pin button
+      const row = document.createElement('div');
+      row.className = 'nav-row';
+      row.append(button, pinButton(id, true));
+      menu.appendChild(row);
     });
   });
 
@@ -9475,6 +9527,32 @@ function showMyDay(page) {
   if (rebook) page.appendChild(rebook);
   page.appendChild(stickyBoard());
   showGoalTips(page);
+  morePagesBox(page);
+}
+
+// On My Day: the pages that aren't pinned to the menu, as tiles
+function morePagesBox(page) {
+  const ids = unpinnedSections();
+  if (!ids.length) return;
+  const box = document.createElement('section');
+  box.className = 'more-pages';
+  box.innerHTML = '<h2 class="tips-title">More pages</h2><p class="more-pages-help">Tap the pin to put one back in your menu.</p><div class="more-grid"></div>';
+  const grid = box.querySelector('.more-grid');
+  ids.forEach(function (id) {
+    const section = findSection(id);
+    const tile = document.createElement('div');
+    tile.className = 'more-tile ' + sectionColor(id);
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'more-open';
+    open.innerHTML = '<span class="nav-icon">' + icon(section.icon) + '</span><span class="more-name"></span>';
+    open.querySelector('.more-name').textContent = say(section.label);
+    if (section.own) open.querySelector('.more-name').dataset.ownWords = '';
+    open.addEventListener('click', function () { goTo(id); });
+    tile.append(open, pinButton(id, false));
+    grid.appendChild(tile);
+  });
+  page.appendChild(box);
 }
 
 // =========================================
